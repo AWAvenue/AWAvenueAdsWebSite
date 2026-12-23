@@ -194,6 +194,22 @@
   backdrop-filter: blur(8px);
 }
 
+/* 「⋯」菜单自带负边距，别压到旁边的季节开关 */
+.VPNavBarExtra + #awa-season-switch:not(:empty) {
+  margin-inline-start: 0.75rem;
+}
+
+/* 下雪时：雪花在卡片后面一直动，毛玻璃会逐帧重算，先关掉；页尾给窗口底部的积雪让出位置。 */
+.awa-snowing .Layout.homepage {
+  padding-bottom: 48px;
+}
+
+.awa-snowing .Layout.homepage :is(.VPFeature, .now-strip) {
+  position: relative;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .Layout.homepage .VPFeature .title {
   color: var(--vp-c-brand-1);
 }

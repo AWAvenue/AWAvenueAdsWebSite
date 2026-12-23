@@ -18,6 +18,7 @@ function tap() {
   }
   taps = 0
   blown.value = true
+  window.dispatchEvent(new Event('awa-blow')) // 季节彩蛋会跟着被吹动
 }
 </script>
 

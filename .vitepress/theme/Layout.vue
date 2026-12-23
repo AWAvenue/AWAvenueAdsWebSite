@@ -4,6 +4,7 @@ import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import HomeBadges from '../components/home/HomeBadges.vue'
 import HomeLogo from '../components/home/HomeLogo.vue'
+import HomeSeason from '../components/home/HomeSeason.vue'
 import HomeStatus from '../components/home/HomeStatus.vue'
 
 const { isDark } = useData()
@@ -33,6 +34,12 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
 
 <template>
   <DefaultTheme.Layout>
+    <template #nav-bar-content-after>
+      <div id="awa-season-switch"></div>
+    </template>
+    <template #home-hero-before>
+      <HomeSeason />
+    </template>
     <template #home-hero-image>
       <HomeLogo />
     </template>
