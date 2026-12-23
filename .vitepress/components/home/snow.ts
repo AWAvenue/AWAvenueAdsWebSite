@@ -1,6 +1,7 @@
 import type { SeasonHost } from './seasons'
+import { drawArms, drawLook, isChristmas, LEAF, pickLook, SANTA_HAT } from './snowman'
 
-// 冬天的雪：雪花积在现况条顶上和窗口底部，积雪可以抓起来滚成雪球、扔出去，叠起来就是雪人。
+// 冬天的雪：雪花积在现况条顶上和窗口底部，积雪可以抓起来滚成雪球、扔出去，叠起来就是雪人；一直滚能滚到整屏大。
 // 首页标题的笔画上也会积一点，鼠标快速扫过会抖落；圣诞前后 logo 戴帽子。
 // 几层画布：雪花在内容后面；现况条的积雪随页面滚动；窗口底部的积雪和雪球固定在最前面。
 
@@ -8,12 +9,29 @@ const CELL = 4 // 积雪每格宽度（px）
 const EDGE = 11 // 积雪两端圆角占几格
 const GRAVITY = 1800
 const MAX_BALLS = 6
-const LEAF =
-  'M45 61.5 23.3 56.6 36.4 54.7 24.8 43.4C27.5 42.6 29.3 41 29.5 38 29.8 33.5 27.6 30 25.8 26.7 30 30 35.5 34.6 39.6 33.2 41.3 32.6 41.8 31.4 42.3 30.2L48 39 54 24.2C56.5 27.2 61 27.6 65 23.6L69.3 18.7C68 23.2 66.6 28.6 68.3 31.8 69.4 33.6 71 34 73 34.2L62.7 47.3 73 47.5C71.2 50 71.3 52 74 53.8L84.5 60.3C79 61.5 73.4 63 71.8 66.6L70.8 69.3 55 65.3 59.3 76Z'
+const GIANT = 90 // 半径超过这个就是巨型雪球：抬不动，会把小雪球卷进去，点一下就塌
 
 const themes = {
-  dark: { snow: [233, 235, 242], shade: [218, 221, 232], edge: 'transparent', capShadow: 'rgba(20, 26, 56, 0.75)', flakes: ['#e4e8f2', '#e4e8f2'] },
-  light: { snow: [250, 251, 255], shade: [222, 229, 243], edge: 'rgba(96, 118, 164, 0.38)', capShadow: 'rgba(52, 72, 124, 0.7)', flakes: ['#ffffff', '#8ba1c9'] }
+  dark: {
+    snow: [233, 235, 242],
+    shade: [218, 221, 232],
+    edge: 'transparent',
+    print: 'rgba(120, 138, 184, 0.3)',
+    bubble: '#8ab4f0',
+    bubbleText: '#0c0d16',
+    capShadow: 'rgba(20, 26, 56, 0.75)',
+    flakes: ['#e4e8f2', '#e4e8f2']
+  },
+  light: {
+    snow: [250, 251, 255],
+    shade: [222, 229, 243],
+    edge: 'rgba(96, 118, 164, 0.38)',
+    print: 'rgba(120, 146, 200, 0.3)',
+    bubble: '#1e4a7f',
+    bubbleText: '#ffffff',
+    capShadow: 'rgba(52, 72, 124, 0.7)',
+    flakes: ['#ffffff', '#8ba1c9']
+  }
 }
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min)
@@ -47,6 +65,8 @@ interface Ball {
   angle: number
   pile?: Pile // 正停在哪堆雪上
   on?: Ball // 叠在哪个雪球上
+  look: number // 当雪人头时的打扮
+  age: number // 当上雪人头多久了
   el: HTMLElement
 }
 
@@ -93,7 +113,9 @@ class Pile {
     const peak = area / spread
     for (let i = Math.max(0, Math.ceil(center - reach)); i <= Math.min(this.heights.length - 1, center + reach); i++) {
       const room = 1 - this.heights[i] / (this.limits[i] || 1)
-      if (room > 0) this.heights[i] += peak * (1 - Math.abs(i - center) / reach) * Math.min(1, room * 1.6)
+      if (room <= 0) continue
+      const grown = this.heights[i] + peak * (1 - Math.abs(i - center) / reach) * Math.min(1, room * 1.6)
+      this.heights[i] = Math.min(grown, this.limits[i] * 1.2)
     }
   }
 
@@ -226,27 +248,19 @@ function findCaps(heading: HTMLElement, origin: DOMRect) {
   return caps
 }
 
-const HAT = `<svg viewBox="0 0 124 100" aria-hidden="true" style="position:absolute;width:44%;right:-13%;top:-20%;inset-inline-start:auto;overflow:visible;stroke:none;pointer-events:none;transform-origin:45% 85%;rotate:24deg;filter:drop-shadow(0 4px 5px rgba(7,8,15,.35))">
-<path fill="#c9435f" d="M20 76C22 44 38 12 66 9c24-2 41 14 45 38-8-8-16-10-23-7 8 12 11 24 11 36Z"/>
-<path fill="#a02f4b" d="M88 40c-7-9-17-13-29-12 13 4 23 14 28 26 3 8 4 15 4 22h8c0-12-3-24-11-36Z"/>
-<path fill="#e8ebf4" d="M14 72c-6 5-5 17 3 20 27 5 59 5 86 0 8-3 8-15 2-20-29 5-62 5-91 0Z"/>
-<path fill="#cfd5e6" d="M12 85c1 4 3 6 5 7 27 5 59 5 86 0 3-1 5-4 6-7-30 6-67 6-97 0Z"/>
-<circle fill="#e8ebf4" cx="112" cy="53" r="11"/><path fill="#cfd5e6" d="M102 57a11 11 0 0 0 21-3c-5 6-14 7-21 3Z"/></svg>`
+const HAT = `<svg viewBox="0 0 124 100" aria-hidden="true" style="position:absolute;width:44%;right:-13%;top:-20%;inset-inline-start:auto;overflow:visible;stroke:none;pointer-events:none;transform-origin:45% 85%;rotate:24deg;filter:drop-shadow(0 4px 5px rgba(7,8,15,.35))">${SANTA_HAT.map(([color, path]) => `<path fill="${color}" d="${path}"/>`).join('')}</svg>`
 
-/** 圣诞帽只戴到 1 月 6 日，之后雪照下。 */
-const hatWeather = (now = new Date()) => now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)
-
-/** 雪面质感：斜向的明暗起伏，一侧边缘清楚、另一侧用颗粒散开。 */
+/** 雪面质感：斜向的明暗起伏，一侧边缘清楚、另一侧用颗粒散开；四边无缝。 */
 function snowTexture({ snow, shade }: (typeof themes)['dark']) {
   const tile = document.createElement('canvas')
   tile.width = 720
-  tile.height = 160
+  tile.height = 240
   const ctx = tile.getContext('2d')!
   const image = ctx.createImageData(tile.width, tile.height)
   for (let y = 0; y < tile.height; y++) {
     for (let x = 0; x < tile.width; x++) {
       const turn = (x / tile.width) * Math.PI * 2
-      const wave = (3 * (x - y * 0.9)) / tile.width + 0.16 * Math.sin(turn) + 0.09 * Math.sin(turn * 2 + 1) + 0.02 * Math.sin(y * 0.09)
+      const wave = (3 * x) / tile.width - y / tile.height + 0.16 * Math.sin(turn) + 0.09 * Math.sin(turn * 2 + 1) + 0.02 * Math.sin((y / tile.height) * Math.PI * 8)
       const position = wave - Math.floor(wave)
       const amount = clamp((1 - position) * 1.35 - 0.3 + rand(-0.28, 0.28), 0, 1) * Math.min(1, position * 28)
       const at = (y * tile.width + x) * 4
@@ -258,7 +272,7 @@ function snowTexture({ snow, shade }: (typeof themes)['dark']) {
   return tile
 }
 
-export function start({ stage, layout, shelf }: SeasonHost) {
+export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
   const root = document.documentElement
   const make = (css: string, tag = 'canvas') => {
     const el = document.createElement(tag)
@@ -283,7 +297,7 @@ export function start({ stage, layout, shelf }: SeasonHost) {
   const heading = layout.querySelector<HTMLElement>('.VPHero .heading')
   const logo = layout.querySelector<HTMLElement>('.awa-logo')
   let hat: Element | undefined
-  if (logo && hatWeather()) {
+  if (logo && isChristmas()) {
     logo.insertAdjacentHTML('beforeend', HAT)
     hat = logo.lastElementChild!
     hat.animate([{ translate: '0 -60%', opacity: 0 }, { translate: '0 6%', opacity: 1, offset: 0.7 }, { translate: '0 0' }], { duration: 700, easing: 'ease-in' })
@@ -304,7 +318,8 @@ export function start({ stage, layout, shelf }: SeasonHost) {
   let shelfRoom = 0 // 积雪画布在顶边以上的高度
   let scroll = scrollY
   let maxRadius = 36
-  let held: { ball: Ball; x: number; y: number; vx: number; vy: number; t: number } | undefined
+  // dx、dy 是抓住的位置到球心的偏移；still 表示按下后还没挪动过；stack 是按下前的叠放关系
+  let held: { ball: Ball; x: number; y: number; dx: number; dy: number; vx: number; vy: number; t: number; still: boolean; stack: [Ball, Ball][] } | undefined
 
   const tiles = new Map<object, HTMLCanvasElement>()
   let theme = themes.light
@@ -341,7 +356,8 @@ export function start({ stage, layout, shelf }: SeasonHost) {
     width = root.clientWidth
     height = innerHeight
     ratio = Math.min(devicePixelRatio || 1, 2)
-    maxRadius = small ? 26 : 36
+    maxRadius = height * 0.52 // 直径比窗口略高
+    for (const ball of balls) ball.r = Math.min(ball.r, maxRadius)
     shelfTop = strip.top + scrollY
     shelfRoom = small ? 46 : 62
     shelfPile.layout(strip.left, strip.width, small ? 36 : 50)
@@ -415,55 +431,93 @@ export function start({ stage, layout, shelf }: SeasonHost) {
   }
 
   function shatter(ball: Ball) {
-    const count = Math.round(8 + ball.r * 0.8)
+    const giant = ball.r > GIANT
+    const count = Math.min(180, Math.round(8 + ball.r * 0.8))
     for (let i = 0; i < count; i++) {
-      const angle = rand(-Math.PI, 0)
+      const angle = giant ? rand(0, 6.28) : rand(-Math.PI, 0)
       const speed = rand(60, 330)
+      const from = ball.r * (giant ? Math.sqrt(Math.random()) * 0.95 : 0.6)
       chips.push({
-        x: ball.x + Math.cos(angle) * ball.r * 0.6,
-        y: ball.y + Math.sin(angle) * ball.r * 0.6,
+        x: ball.x + Math.cos(angle) * from,
+        y: ball.y + Math.sin(angle) * from,
         vx: Math.cos(angle) * speed + ball.vx * 0.3,
         vy: Math.sin(angle) * speed,
-        r: rand(1.2, 2 + ball.r * 0.12)
+        r: rand(1.2, 2 + Math.min(12, ball.r * 0.12))
       })
     }
     const pile = shelfPile.covers(ball.x) && ball.y < shelfPile.top ? shelfPile : groundPile
     pile.add(ball.x, ball.r * ball.r * 1.6, ball.r * 2.5)
+    if (giant) {
+      // 塌下来的雪盖到罩住的标题和现况条上
+      if (ball.y - ball.r < shelfPile.top) shelfPile.add(ball.x, ball.r * ball.r, ball.r * 1.5)
+      for (const cap of caps) {
+        const reach = Math.hypot(titleBox.x + cap.x - ball.x, titleBox.y - scroll + cap.tops[0] - ball.y)
+        if (reach < ball.r) cap.amount = 1
+      }
+    }
     removeBall(ball)
   }
 
   function newBall(x: number, y: number): Ball {
-    if (balls.length >= MAX_BALLS) shatter(balls.find(ball => !balls.some(other => other.on === ball)) ?? balls[0])
-    const ball: Ball = { x, y, vx: 0, vy: 0, r: 8, angle: 0, el: make(`${grab}position:fixed;z-index:15;left:0;top:0;border-radius:50%`, 'div') }
+    if (balls.length >= MAX_BALLS) {
+      const loose = balls.filter(ball => !balls.some(other => other.on === ball))
+      shatter(loose.reduce((small, ball) => (ball.r < small.r ? ball : small)))
+    }
+    const ball: Ball = { x, y, vx: 0, vy: 0, r: 8, angle: 0, look: 0, age: 0, el: make(`${grab}position:fixed;z-index:15;left:0;top:0;border-radius:50%`, 'div') }
     balls.push(ball)
     return ball
   }
+
+  /** 球心能到多靠边。大雪球可以探出窗口，不然越大越没地方滚。 */
+  const margin = (ball: Ball) => Math.min(ball.r, width * 0.2)
 
   /** 贴着雪面滚过 distance，沿途的雪粘到球上。 */
   function roll(ball: Ball, pile: Pile, distance: number) {
     ball.angle += distance / ball.r
     if (ball.r >= maxRadius) return
-    const taken = pile.scrape(ball.x, ball.r * 0.8, Math.min(0.5, Math.abs(distance) / 60))
-    ball.r = Math.min(maxRadius, Math.sqrt(ball.r ** 2 + (taken * 0.45) / Math.PI))
+    const deep = clamp(pile.height(ball.x) / 8, 0.4, 1) // 雪薄的地方长得慢一些
+    const taken = pile.scrape(ball.x, Math.min(ball.r * 0.8, 36), Math.min(0.5, Math.abs(distance) / 60) * Math.min(1, 40 / ball.r))
+    // 小的时候按粘到的雪算；另外每滚一段就厚一层，来回滚半分钟左右能到整屏
+    const layer = (Math.abs(distance) / (width * 0.6)) * (maxRadius / 17) * deep
+    ball.r = Math.min(maxRadius, Math.sqrt(ball.r ** 2 + (taken * 0.45) / Math.PI) + layer)
+    if (ball.r > GIANT) swallow(ball)
+  }
+
+  /** 巨型雪球把碰到的小雪球卷进去。 */
+  function swallow(ball: Ball) {
+    for (const other of [...balls]) {
+      if (other === ball || other === held?.ball || other.on === ball || other.r > ball.r / 2) continue
+      if (Math.hypot(other.x - ball.x, other.y - ball.y) > ball.r + other.r * 0.5) continue
+      ball.r = Math.min(maxRadius, Math.sqrt(ball.r ** 2 + other.r ** 2))
+      removeBall(other)
+    }
   }
 
   function moveHeld(dt: number) {
     if (!held) return
     const { ball } = held
-    const x = clamp(held.x, ball.r, width - ball.r)
-    const pile = shelfPile.covers(x) && held.y < shelfPile.top + 16 ? shelfPile : groundPile
+    const giant = ball.r > GIANT
+    const x = clamp(held.x + held.dx, margin(ball), width - margin(ball))
+    const want = held.y + held.dy
+    const ledge = shelfPile.top + 16
+    const onShelf = shelfPile.covers(x) && want < ledge && Math.min(ball.y, want) + ball.r <= ledge
+    const pile = onShelf ? shelfPile : groundPile
     const floor = pile.top - pile.height(x) - ball.r + 3
-    const y = Math.min(held.y, floor)
-    const dx = (x - ball.x) * Math.min(1, dt * 22)
+    const rolling = giant || want > floor - Math.max(6, ball.r * 0.25)
+    const y = rolling ? floor : want
+    // 越大越沉，跟手越慢
+    const pull = Math.min(1, dt * clamp(900 / ball.r, 5, 22))
+    const dx = (x - ball.x) * pull
     ball.x += dx
     ball.y += (y - ball.y) * Math.min(1, dt * 22)
-    if (held.y > floor - 6) roll(ball, pile, dx)
+    if (rolling) roll(ball, pile, dx)
     else ball.angle += (dx / ball.r) * 0.25
   }
 
   function moveBall(ball: Ball, dt: number) {
     if (ball.on) {
       const base = ball.on
+      ball.age += dt
       ball.x += (base.x - ball.x) * Math.min(1, dt * 12)
       ball.y = base.y - (base.r + ball.r) * 0.84
       ball.angle *= 1 - Math.min(1, dt * 6)
@@ -474,8 +528,9 @@ export function start({ stage, layout, shelf }: SeasonHost) {
     ball.vy += GRAVITY * dt
     ball.x += ball.vx * dt
     ball.y += ball.vy * dt
-    if (ball.x < ball.r || ball.x > width - ball.r) {
-      ball.x = clamp(ball.x, ball.r, width - ball.r)
+    const side = margin(ball)
+    if (ball.x < side || ball.x > width - side) {
+      ball.x = clamp(ball.x, side, width - side)
       ball.vx *= -0.4
     }
 
@@ -501,10 +556,13 @@ export function start({ stage, layout, shelf }: SeasonHost) {
       const dy = ball.y - other.y
       const gap = ball.r + other.r
       if (dx * dx + dy * dy >= gap * gap) continue
+      if (ball.r > GIANT && other.r < ball.r / 2) continue // 滚过去时由 swallow 处理
       const taken = balls.some(top => top.on === other)
       if (!taken && dy < -gap * 0.55 && Math.abs(dx) < other.r * 0.7 && ball.vy < 1000) {
         // 稳稳落在另一个雪球上：粘住
         ball.on = other
+        ball.look = pickLook(balls.filter(item => item !== ball && item.on).map(item => item.look))
+        ball.age = 0
         ball.vx = ball.vy = other.vx = 0
         return
       }
@@ -608,45 +666,63 @@ export function start({ stage, layout, shelf }: SeasonHost) {
     front.rotate(ball.angle)
     front.beginPath()
     // 不是正圆，滚起来才看得出在转
-    for (let i = 0; i <= 24; i++) {
-      const a = (i / 24) * Math.PI * 2
+    const sides = 24 + Math.round(ball.r / 4)
+    for (let i = 0; i <= sides; i++) {
+      const a = (i / sides) * Math.PI * 2
       const r = ball.r * (1 + 0.022 * Math.sin(a * 3) + 0.018 * Math.sin(a * 5 + 1))
       front.lineTo(Math.cos(a) * r, Math.sin(a) * r)
     }
     front.closePath()
     drawSnow(front)
-    front.restore()
-    // 背光面
-    const shadow = front.createRadialGradient(-ball.r * 0.3, -ball.r * 0.35, ball.r * 0.5, 0, 0, ball.r)
+    // 背光面：沿同一条轮廓填，光源不跟着球转
+    const lightX = ball.r * (-0.3 * Math.cos(ball.angle) - 0.35 * Math.sin(ball.angle))
+    const lightY = ball.r * (0.3 * Math.sin(ball.angle) - 0.35 * Math.cos(ball.angle))
+    const shadow = front.createRadialGradient(lightX, lightY, ball.r * 0.5, 0, 0, ball.r * 1.04)
     shadow.addColorStop(0, 'rgba(70, 86, 130, 0)')
-    shadow.addColorStop(1, 'rgba(70, 86, 130, 0.2)')
+    shadow.addColorStop(1, 'rgba(70, 86, 130, 0.22)')
     front.fillStyle = shadow
-    front.beginPath()
-    front.arc(0, 0, ball.r, 0, 6.2832)
     front.fill()
-
-    // 叠在最上面的那个是雪人的头，头顶一片枫叶
-    if (ball.on && !balls.some(other => other.on === ball)) {
-      const s = ball.r / 20
+    if (ball.r >= maxRadius) {
+      // 滚到整屏大：雪面上压出一片枫叶
+      const s = ball.r / 62
       front.scale(s, s)
-      front.fillStyle = '#262736'
-      for (const x of [-6, 6]) {
-        front.beginPath()
-        front.arc(x, -3, 2, 0, 6.2832)
-        front.fill()
-      }
-      front.fillStyle = '#e8925a'
-      front.beginPath()
-      front.moveTo(-1, 0)
-      front.lineTo(13, 4)
-      front.lineTo(-1, 5)
-      front.fill()
-      front.translate(2, -25)
-      front.rotate(0.25)
-      front.scale(0.3, 0.3)
       front.translate(-52, -48)
-      front.fillStyle = '#d9728c'
+      front.fillStyle = theme.print
       front.fill(leaf)
+    }
+    front.restore()
+    front.restore()
+  }
+
+  const isHead = (ball: Ball) => ball.on && !balls.some(other => other.on === ball)
+
+  /** 叠在最上面的是雪人的头：打扮、手臂，刚堆好时冒一句话。 */
+  function drawSnowman(head: Ball) {
+    const body = head.on!
+    front.save()
+    front.translate(body.x, body.y)
+    drawArms(front, body.r)
+    front.restore()
+    front.save()
+    front.translate(head.x, head.y)
+    drawLook(front, head.look, head.r)
+    const show = Math.min(1, (head.age - 0.5) * 4, (9 - head.age) * 2)
+    if (show > 0) {
+      front.globalAlpha = show
+      front.font = '600 14px system-ui, sans-serif'
+      const half = front.measureText(hint).width / 2 + 12
+      front.translate(clamp(0, half + 8 - head.x, width - half - 8 - head.x), -head.r * 2.3 - 26 + Math.sin(head.age * 4) * 3)
+      front.fillStyle = theme.bubble
+      front.beginPath()
+      front.roundRect(-half, -16, half * 2, 30, 15)
+      front.moveTo(-6, 13)
+      front.lineTo(0, 21)
+      front.lineTo(6, 13)
+      front.fill()
+      front.fillStyle = theme.bubbleText
+      front.textAlign = 'center'
+      front.textBaseline = 'middle'
+      front.fillText(hint, 0, 0)
     }
     front.restore()
   }
@@ -674,6 +750,7 @@ export function start({ stage, layout, shelf }: SeasonHost) {
 
     front.clearRect(0, 0, width, height)
     for (const ball of balls) drawBall(ball)
+    for (const ball of balls) if (isHead(ball)) drawSnowman(ball)
     groundPile.trace(front, 0, height)
     drawSnow(front)
     front.fillStyle = `rgb(${theme.snow})`
@@ -719,9 +796,11 @@ export function start({ stage, layout, shelf }: SeasonHost) {
     frame = requestAnimationFrame(tick)
   }
 
+  let paused = false // 小游戏开着时停下
+  let stopped = false
   function wake() {
     cancelAnimationFrame(frame)
-    if (document.hidden) return
+    if (document.hidden || paused || stopped) return
     last = performance.now()
     frame = requestAnimationFrame(tick)
   }
@@ -750,6 +829,7 @@ export function start({ stage, layout, shelf }: SeasonHost) {
       if (Math.hypot(vx, vy) > 350) shake(x, y, vx, 14)
     }
     pointer = { x, y, t }
+    if (held && Math.hypot(x - held.x, y - held.y) > 3) held.still = false
     if (held) Object.assign(held, { x, y, t, vx: held.vx * 0.5 + vx * 0.5, vy: held.vy * 0.5 + vy * 0.5 })
   }
 
@@ -763,20 +843,35 @@ export function start({ stage, layout, shelf }: SeasonHost) {
       ball = newBall(x, y)
       ;(target === shelfGrip ? shelfPile : groundPile).scrape(x, 14, 0.5)
     }
-    ball.on = ball.pile = undefined
-    for (const other of balls) if (other.on === ball) other.on = undefined
-    held = { ball, x, y, vx: 0, vy: 0, t: event.timeStamp }
+    const stack = balls.flatMap((item): [Ball, Ball][] => (item.on && (item === ball || item.on === ball) ? [[item, item.on]] : []))
+    for (const [item] of stack) item.on = undefined
+    ball.pile = undefined
+    held = { ball, x, y, dx: ball.x - x, dy: ball.y - y, vx: 0, vy: 0, t: event.timeStamp, still: true, stack }
     target.setPointerCapture(event.pointerId)
     root.style.cursor = target.style.cursor = 'grabbing'
   }
 
   function onUp(event: PointerEvent) {
     if (!held) return
-    const { ball, vx, vy, t } = held
+    const { ball, vx, vy, t, still: tapped, stack } = held
     const still = event.timeStamp - t > 90 // 停住再松手就是放下，不是扔
     ball.vx = still ? 0 : clamp(vx, -1300, 1300) * 0.8
     ball.vy = still ? 0 : clamp(vy, -1300, 1300) * 0.8
     held = undefined
+    if (tapped && event.type === 'pointerup') {
+      const [link] = stack
+      if (link) {
+        // 点一下雪人：叠放关系还原，出发去滑雪
+        for (const [item, base] of stack) item.on = base
+        paused = true
+        cancelAnimationFrame(frame)
+        const top = balls.find(item => isHead(item) && (item === link[0] || item.on === link[0])) ?? link[0]
+        play(top.look, () => {
+          paused = false
+          wake()
+        })
+      } else if (ball.r > GIANT) shatter(ball)
+    }
     root.style.cursor = ''
     ;(event.target as HTMLElement).style.cursor = 'grab'
   }
@@ -822,6 +917,7 @@ export function start({ stage, layout, shelf }: SeasonHost) {
   return () => {
     cancelAnimationFrame(frame)
     frame = 0
+    stopped = true
     resizer.disconnect()
     themeWatcher.disconnect()
     for (const [target, type, run] of listeners) target.removeEventListener(type, run)

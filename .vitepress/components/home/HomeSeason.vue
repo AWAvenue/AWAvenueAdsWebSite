@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useData } from 'vitepress'
 import { currentSeason, type Season } from './seasons'
 
 // 季节彩蛋的外壳：判断日期、按需加载、导航栏里的开关。系统要求减少动态效果时整个不出现。
+const SkiGame = defineAsyncComponent(() => import('./SkiGame.vue'))
+
 const { lang } = useData()
 const stage = ref<HTMLElement>()
 const season = shallowRef<Season>()
 const active = ref(false)
-const label = computed(() => {
-  const labels = season.value?.labels
-  return labels && (labels[lang.value] || labels['zh-CN'])[active.value ? 'on' : 'off']
-})
+const game = shallowRef<{ look: number; resume: () => void }>()
+const copy = computed(() => season.value && (season.value.labels[lang.value] || season.value.labels['zh-CN']))
+const label = computed(() => copy.value?.[active.value ? 'on' : 'off'])
 const storageKey = computed(() => `awa-season-${season.value?.id}`)
 
 let stop: (() => void) | undefined
@@ -23,7 +24,18 @@ async function start() {
   const layout = stage.value?.closest<HTMLElement>('.Layout')
   const shelf = layout?.querySelector<HTMLElement>('.now-strip')
   if (unmounted || stop || !active.value || !stage.value || !layout || !shelf) return
-  stop = module.start({ stage: stage.value, layout, shelf })
+  stop = module.start({
+    stage: stage.value,
+    layout,
+    shelf,
+    hint: copy.value!.hint,
+    play: (look, resume) => (game.value = { look, resume })
+  })
+}
+
+function leaveGame() {
+  game.value?.resume()
+  game.value = undefined
 }
 
 function halt() {
@@ -62,6 +74,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="stage" aria-hidden="true"></div>
+  <SkiGame v-if="game" :look="game.look" :lang="lang" @close="leaveGame" />
   <!-- 开关放进导航栏图标那一排，位置在 Layout.vue 里预留 -->
   <Teleport v-if="season" to="#awa-season-switch">
     <button class="season-switch" :class="{ active }" type="button" :title="label" :aria-label="label" @click="toggle">
