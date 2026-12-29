@@ -1,8 +1,19 @@
 ---
 layout: page
 pageClass: subscription-page
+title: 订阅规则
 ---
+
+<script setup>
+import SubscribeTool from './.vitepress/components/subscribe/SubscribeTool.vue'
+</script>
+
+<div class="awa-wrap">
 
 # 订阅秋风广告规则
 
-<SubscribeLinks />
+选工具，定范围，复制链接。选好的结果会留在地址栏里，可以直接发给别人。
+
+<SubscribeTool share />
+
+</div>

@@ -1,350 +1,919 @@
 /**
- * 暮色主题：取色自 logo 那张傍晚的天空。规格见仓库外的 DESIGN.md。
- * 深色是本体，浅色是它的「清晨版」。
- * 变量参考：https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
+ * 夜间是胶片：蓝灰的天、暖的灯。白天是印在纸上的蓝粉双色网点。
+ * 颜色、字体都在这里定，组件里只用 --awa-* 变量。规格见仓库外的 DESIGN.md。
  */
 
 /**
- * Colors
+ * Tokens
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-c-bg: #fbfafc;
-  --vp-c-bg-alt: #f4f2f7;
-  --vp-c-bg-soft: #f1eff5;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-divider: #e3dfea;
-  --vp-c-gutter: #e3dfea;
-  --vp-c-border: #cdc7d9;
+  --awa-bg: #f8f7f5; /* 纸 */
+  --awa-rise: #fff; /* 比纸高一层的面 */
+  --awa-ink: #1b3266;
+  --awa-soft: #566893;
+  --awa-line: rgba(27, 50, 102, 0.2);
+  --awa-hair: rgba(27, 50, 102, 0.1);
+  --awa-wash: rgba(27, 50, 102, 0.05);
+  --awa-link: #2a57b8;
+  --awa-cut: #cf4460; /* 印章红：步骤、进度、被拦下的 */
+  --awa-btn: #1b3266;
+  --awa-btn-ink: #f8f7f5;
+  --awa-block: #1b3266; /* 整块铺色：规则缩印、订阅卡 */
+  --awa-block-ink: #f8f7f5;
+  --awa-block-soft: #b9c6e4;
+  --awa-stamp: #cf4460;
 
-  --vp-c-text-1: #262736;
-  --vp-c-text-2: #5a5c72;
-  --vp-c-text-3: #8c8ea3;
+  --awa-hand: ZhuFeng, cursive;
+  --awa-serif: Song, 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --awa-pixel: Pixel, ui-monospace, Consolas, monospace;
+  --awa-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+}
 
-  --vp-c-brand-1: #235a9c;
-  --vp-c-brand-2: #2f6bb5;
-  --vp-c-brand-3: #1e4a7f;
-  --vp-c-brand-soft: rgba(30, 74, 127, 0.1);
-
-  --awa-pink: #b8506e;
-  --awa-mauve: #7a6690;
-  --awa-gradient: linear-gradient(120deg, #2f6bb5 20%, #7a6690 60%, #b8506e);
-  --awa-glass: rgba(255, 255, 255, 0.62);
+:root:lang(zh-TW) {
+  --awa-serif: SongTC, 'Noto Serif CJK TC', 'Source Han Serif TC', 'Songti TC', serif;
 }
 
 .dark {
-  --vp-c-bg: #0c0d16;
-  --vp-c-bg-alt: #12131f;
-  --vp-c-bg-soft: #1a1c2c;
-  --vp-c-bg-elv: #1e2033;
-  --vp-c-divider: #2a2c42;
-  --vp-c-gutter: #07080f;
-  --vp-c-border: #3a3d5a;
-
-  --vp-c-text-1: #e6e6f0;
-  --vp-c-text-2: #a4a6be;
-  --vp-c-text-3: #6e7190;
-
-  --vp-c-brand-1: #8ab4f0;
-  --vp-c-brand-2: #4a7fc8;
-  --vp-c-brand-3: #2f66b0;
-  --vp-c-brand-soft: rgba(74, 127, 200, 0.18);
-
-  --awa-pink: #f0b4c0;
-  --awa-mauve: #a892b8;
-  --awa-gradient: linear-gradient(120deg, #6fa3e8 20%, #b79ad0 60%, #f0b4c0);
-  --awa-glass: rgba(26, 28, 44, 0.58);
+  --awa-bg: #101418;
+  --awa-rise: #161c22;
+  --awa-ink: #ece9e4;
+  --awa-soft: #9ca7b3;
+  --awa-line: rgba(176, 200, 222, 0.22);
+  --awa-hair: rgba(176, 200, 222, 0.11);
+  --awa-wash: rgba(176, 200, 222, 0.07);
+  --awa-link: #9cc2ea;
+  --awa-cut: #eba3ad;
+  --awa-btn: #ece9e4;
+  --awa-btn-ink: #141a20;
+  --awa-block: #19222c;
+  --awa-block-ink: #ece9e4;
+  --awa-block-soft: #a3b0be;
+  --awa-stamp: #ffb977; /* 胶片相机的橙色日期 */
 }
 
 /**
- * Component: Button
+ * 接到默认主题的变量上：https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
  * -------------------------------------------------------------------------- */
 
-:root {
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #fff;
-  --vp-button-brand-bg: var(--vp-c-brand-3);
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: #fff;
-  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: #fff;
-  --vp-button-brand-active-bg: var(--vp-c-brand-3);
-}
+:root,
+.dark {
+  --vp-c-bg: var(--awa-bg);
+  --vp-c-bg-alt: var(--awa-bg);
+  --vp-c-bg-soft: var(--awa-rise);
+  --vp-c-bg-elv: var(--awa-rise);
+  --vp-c-divider: var(--awa-line);
+  --vp-c-gutter: var(--awa-hair);
+  --vp-c-border: var(--awa-line);
+  --vp-c-text-1: var(--awa-ink);
+  --vp-c-text-2: var(--awa-soft);
+  --vp-c-text-3: var(--awa-soft);
+  --vp-c-brand-1: var(--awa-link);
+  --vp-c-brand-2: var(--awa-link);
+  --vp-c-brand-3: var(--awa-btn);
+  --vp-c-brand-soft: var(--awa-wash);
 
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
+  --vp-nav-height: 64px;
+  --vp-layout-max-width: 1200px;
+  --vp-sidebar-bg-color: var(--awa-bg);
+  --vp-local-nav-bg-color: var(--awa-bg);
+  --vp-local-nav-divider-color: transparent;
 
-:root {
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: var(--awa-gradient);
-  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(74, 127, 200, 0.55) 35%, rgba(240, 180, 192, 0.5));
-  --vp-home-hero-image-filter: blur(56px);
-}
+  --vp-code-color: inherit;
+  --vp-code-bg: var(--awa-wash);
+  --vp-code-block-bg: var(--awa-rise);
+  --vp-code-block-divider-color: var(--awa-hair);
+  --vp-code-copy-code-bg: var(--awa-rise);
+  --vp-code-copy-code-hover-bg: var(--awa-rise);
+  --vp-code-copy-code-border-color: var(--awa-line);
+  --vp-code-copy-code-hover-border-color: var(--awa-ink);
 
-/**
- * Component: Custom Block
- * -------------------------------------------------------------------------- */
+  --vp-custom-block-tip-bg: transparent;
+  --vp-custom-block-tip-text: inherit;
+  --vp-custom-block-tip-code-bg: var(--awa-wash);
+  --vp-custom-block-danger-bg: transparent;
+  --vp-custom-block-danger-text: inherit;
 
-:root {
-  --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-text: var(--vp-c-text-1);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
-  --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
-}
-
-/**
- * Fonts：系统字体，零外链
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-font-family-base: system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI',
-    'Noto Sans CJK SC', sans-serif;
-  --vp-font-family-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --vp-font-family-base: system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif;
+  --vp-font-family-mono: var(--awa-mono);
 }
 
 :root:lang(zh-TW) {
   --vp-font-family-base: system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei UI', 'Noto Sans CJK TC', sans-serif;
 }
 
+/**
+ * Fonts：自带的子集，零外链。做法见 fonts/README.md
+ * -------------------------------------------------------------------------- */
+
 @font-face {
   font-family: ZhuFeng;
-  src: url('./ZhuFeng.subset.woff2') format('woff2');
+  src: url('./fonts/zhufeng.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* 拉丁字母单独一份，英文页不用下载中文 */
+@font-face {
+  font-family: Song;
+  src: url('./fonts/song-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+20-7E;
+}
+
+@font-face {
+  font-family: Song;
+  src: url('./fonts/song-sc.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+A0-FFFF;
+}
+
+@font-face {
+  font-family: SongTC;
+  src: url('./fonts/song-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+20-7E;
+}
+
+@font-face {
+  font-family: SongTC;
+  src: url('./fonts/song-tc.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+A0-FFFF;
+}
+
+@font-face {
+  font-family: Pixel;
+  src: url('./fonts/pixel.woff2') format('woff2');
   font-display: swap;
 }
 
 /**
- * 深浅色切换：从开关位置圆形展开（脚本在 Layout.vue，不支持时直接切）
+ * Base
  * -------------------------------------------------------------------------- */
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+body {
+  background-color: var(--awa-bg);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+  transition:
+    background-color 0.7s,
+    color 0.7s;
 }
 
-::view-transition-old(root),
-.dark::view-transition-new(root) {
-  z-index: 1;
+/* 夜间铺一层很淡的胶片颗粒。用图片：SVG 滤镜在长页面上要一直重算 */
+.dark :is(body, .site-header:not(.over), .print, .VPLocalNav::before) {
+  background-image: url('./grain.webp');
 }
 
-::view-transition-new(root),
-.dark::view-transition-old(root) {
-  z-index: 9999;
+h1,
+h2,
+h3 {
+  font-family: var(--awa-serif);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.22;
+}
+
+/* 跳到锚点时别被页首盖住 */
+:where([id]) {
+  scroll-margin-top: calc(var(--vp-nav-height) + 24px);
+}
+
+:where(a) {
+  color: var(--awa-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+:where(button, input) {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--awa-link);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 /**
- * Home
+ * 几个到处都用的小件
  * -------------------------------------------------------------------------- */
 
-.VPHome .main .name,
-.VPHome .main .text {
-  font-family: ZhuFeng, var(--vp-font-family-base);
+.awa-wrap {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
 }
 
-.Layout.homepage {
-  position: relative;
-  overflow: hidden;
+.awa-sect {
+  padding-block: clamp(72px, 10vw, 132px);
 }
 
-.Layout.homepage .main .name {
-  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.18));
+.awa-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25em);
+  gap: 16px 48px;
+  align-items: end;
+  margin-bottom: 40px;
 }
 
-/* 电线杆那张天空，胶片色调；上面平铺一层颗粒，往下渐隐到页面底色。
-   深浅色是同一张照片的两种调色。
-   别加 filter：模糊会把颗粒吃掉，滚动也更费。明暗用 opacity 调。 */
-.Layout.homepage::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url(./grain.webp), url(./homepage-background-bright.webp);
-  background-size: auto, cover;
-  background-position: center;
-  opacity: 0.8;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent 98%);
-  mask-image: linear-gradient(#000 45%, transparent 98%);
+.awa-head p {
+  color: var(--awa-soft);
+  text-wrap: balance;
 }
 
-.dark .Layout.homepage::before {
-  background-image: url(./grain.webp), url(./homepage-background.webp);
-  opacity: 0.7;
-}
-
-/* 高分屏按物理像素铺颗粒，不然会放大成斑点 */
-@media (min-resolution: 1.5dppx) {
-  .Layout.homepage::before {
-    background-size: 96px, cover;
-  }
-}
-
-.dark .Layout.homepage .main .tagline {
-  color: #c6c8d9;
-}
-
-@media (min-width: 768px) {
-  .Layout.homepage .VPNavBar .VPNavBarSearchButton {
-    background-color: var(--awa-glass);
-  }
-}
-
-.Layout.homepage .VPNavBar:not(.top) {
-  background-color: var(--awa-glass);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.Layout.homepage footer {
-  background: transparent;
-  border-color: var(--vp-c-divider);
-}
-
-.Layout.homepage .VPFeature {
-  border-color: color-mix(in srgb, var(--vp-c-divider) 70%, transparent);
-  background-color: var(--awa-glass);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-/* 「⋯」菜单自带负边距，别压到旁边的季节开关 */
-.VPNavBarExtra + #awa-season-switch:not(:empty) {
-  margin-inline-start: 0.75rem;
-}
-
-/* 下雪时：雪花在卡片后面一直动，毛玻璃会逐帧重算，先关掉；页尾给窗口底部的积雪让出位置。 */
-.awa-snowing .Layout.homepage {
-  padding-bottom: 48px;
-}
-
-.awa-snowing .Layout.homepage :is(.VPFeature, .now-strip) {
-  position: relative;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.Layout.homepage .VPFeature .title {
-  color: var(--vp-c-brand-1);
-}
-
-/**
- * 404
- * -------------------------------------------------------------------------- */
-
-.NotFound .code {
-  background: var(--awa-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.NotFound .link {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-/**
- * Quick Start
- * -------------------------------------------------------------------------- */
-
-.start-page .vp-doc > h1 + p {
-  max-width: 760px;
-  color: var(--vp-c-text-2);
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.start-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 24px 0;
-}
-
-.start-hero-actions a {
+.awa-btn {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 50px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  padding: 0 18px;
-  font-weight: 700;
+  border-radius: 3px;
+  padding: 0 28px;
+  font-weight: 600;
   text-decoration: none;
+  transition: transform 0.15s;
 }
 
-.start-hero-actions .start-primary-action {
-  border-color: var(--vp-c-brand-3);
-  color: #fff;
-  background: var(--vp-c-brand-3);
+.awa-btn:active {
+  transform: translateY(1px);
 }
 
-.start-hero-actions .start-primary-action:hover {
-  color: #fff;
-  background: var(--vp-c-brand-2);
+.awa-btn.solid {
+  background: var(--awa-btn);
+  color: var(--awa-btn-ink);
 }
 
-.start-hero-actions .start-secondary-action {
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-bg-soft);
+.awa-btn.line {
+  color: inherit;
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
-.start-tool-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0 24px;
+/* 步骤号 */
+.awa-step {
+  color: var(--awa-cut);
+  font: 24px/24px var(--awa-pixel);
+  -webkit-font-smoothing: none;
 }
 
-.start-tool-grid a {
+/* 一排互斥的选项。在铺色的卡片里用卡片的墨色 */
+.awa-seg {
+  --seg-line: var(--awa-line);
+  --seg-ink: var(--awa-soft);
+  --seg-on: var(--awa-btn);
+  --seg-on-ink: var(--awa-btn-ink);
   display: flex;
-  min-width: 0;
-  flex-direction: column;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 13px;
-  padding: 16px 18px;
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-bg-soft);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card .awa-seg {
+  --seg-line: rgba(185, 198, 228, 0.4);
+  --seg-ink: var(--awa-block-soft);
+  --seg-on: var(--awa-block-ink);
+  --seg-on-ink: var(--awa-block);
+}
+
+.awa-seg button {
+  min-height: 36px;
+  border-radius: 3px;
+  padding: 0 13px;
+  box-shadow: inset 0 0 0 1px var(--seg-line);
+  color: var(--seg-ink);
+  font-size: 14px;
+}
+
+.awa-seg [aria-pressed='true'] {
+  background: var(--seg-on);
+  box-shadow: none;
+  color: var(--seg-on-ink);
+  font-weight: 600;
+}
+
+/* 开关 */
+.awa-switch {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  opacity: 0.55;
+  transition: 0.2s;
+}
+
+.awa-switch::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s;
+}
+
+.awa-switch.on {
+  background: var(--awa-btn);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.awa-switch.on::after {
+  background: var(--awa-btn-ink);
+  transform: translateX(20px);
+}
+
+.awa-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/**
+ * 版面：页首固定 64px。侧栏和目录改成跟随滚动，走到页尾就停，不压住页尾。
+ * -------------------------------------------------------------------------- */
+
+.Layout .VPContent:not(.is-home) {
+  padding-top: var(--vp-nav-height);
+}
+
+.Layout .VPContent.is-home {
+  padding-top: 0;
+}
+
+.Layout .VPHome {
+  margin-bottom: 0;
+}
+
+.Layout .VPLocalNav.fixed {
+  display: none;
+}
+
+.Layout .VPLocalNav {
+  top: var(--vp-nav-height);
+  margin-top: var(--vp-nav-height);
+  border-bottom: 1px solid var(--awa-hair);
+}
+
+.Layout .VPLocalNav::before {
+  top: 0;
+}
+
+.Layout .VPLocalNav :is(.menu, .VPLocalNavOutlineDropdown > button) {
+  padding: 9px 24px;
+  color: var(--awa-soft);
+  font-size: 14px;
+}
+
+@media (max-width: 79.99rem) {
+  .Layout .VPLocalNav:not(.fixed) ~ .VPContent:not(.is-home) {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  .Layout:has(> .VPSidebar) {
+    --side: max(24px, (100% - var(--vp-layout-max-width)) / 2);
+    display: grid;
+    grid-template: auto auto 1fr auto / var(--side) 212px minmax(0, 1fr) var(--side);
+  }
+
+  .Layout:has(> .VPSidebar) > * {
+    grid-column: 1 / -1;
+  }
+
+  .Layout:has(> .VPSidebar) > :is(.VPLocalNav, .VPSidebar, .VPContent) {
+    grid-row: 3;
+  }
+
+  .Layout:has(> .VPSidebar) > .site-footer {
+    grid-row: 4;
+  }
+
+  .Layout > .VPLocalNav {
+    align-self: start;
+    padding-inline-start: 0;
+  }
+
+  .Layout > .VPSidebar {
+    grid-column: 2 !important;
+    position: sticky;
+    top: var(--vp-nav-height);
+    align-self: start;
+    width: auto;
+    max-height: calc(100vh - var(--vp-nav-height));
+    padding: 36px 0 24px;
+    background: none;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .Layout > .VPSidebar:hover {
+    scrollbar-color: var(--awa-line) transparent;
+  }
+
+  .Layout > .VPSidebar .curtain {
+    display: none;
+  }
+
+  .Layout > .VPSidebar .group {
+    width: auto;
+  }
+
+  .Layout > .VPContent.has-sidebar {
+    grid-column: 3 !important;
+    margin: 0;
+    padding-inline: 0;
+  }
+}
+
+@media (min-width: 60rem) and (max-width: 79.99rem) {
+  .Layout > .VPSidebar,
+  .Layout .VPLocalNav:not(.fixed) ~ .VPContent:not(.is-home) {
+    margin-top: var(--vp-nav-height);
+  }
+
+  .Layout > .VPSidebar {
+    padding-top: 60px;
+  }
+
+  .Layout .VPLocalNav:not(.fixed) ~ .VPContent:not(.is-home) {
+    padding-top: 40px;
+  }
+}
+
+@media (min-width: 80rem) {
+  .Layout > .VPSidebar {
+    margin-top: var(--vp-nav-height);
+  }
+}
+
+/**
+ * 侧栏
+ * -------------------------------------------------------------------------- */
+
+.VPSidebar .group {
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 20px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item .text {
+  padding: 0 0 6px;
+  font: 600 15px/1.5 var(--awa-serif);
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item {
+  border-left: 1px solid var(--awa-line);
+  padding-left: 14px;
+}
+
+.VPSidebar .VPSidebarItem.level-1 .text {
+  padding: 5px 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-link > .item > .link:hover .text {
+  color: var(--awa-ink);
+}
+
+.VPSidebar .VPSidebarItem .link {
   text-decoration: none;
-  transition:
-    border-color 0.18s ease,
-    transform 0.18s ease;
 }
 
-.start-tool-grid a:hover,
-.start-tool-grid a:focus-visible {
-  border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
+.VPSidebar .VPSidebarItem.level-1.is-active > .item {
+  border-left: 3px solid var(--awa-cut);
+  padding-left: 12px;
 }
 
-.start-tool-grid strong {
-  color: var(--vp-c-brand-1);
+.VPSidebar .VPSidebarItem.level-1.is-active > .item .link > .text {
+  color: var(--awa-ink);
+  font-weight: 600;
+}
+
+/**
+ * 正文栏与右侧目录
+ * -------------------------------------------------------------------------- */
+
+#VPContent .VPDoc {
+  padding: 36px 24px 72px;
+}
+
+#VPContent .VPDoc :is(.container, .content, .content-container) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 60rem) {
+  #VPContent .VPDoc {
+    padding: 44px 0 72px 56px;
+  }
+}
+
+#VPContent .VPDoc .content {
+  min-width: 0;
+}
+
+/* 没有侧栏的页面（排障）和页首页尾对齐同一条中轴 */
+@media (min-width: 60rem) {
+  #VPContent .VPDoc:not(.has-sidebar) {
+    width: min(1200px, 100% - 48px);
+    margin-inline: auto;
+    padding-left: 0;
+  }
+}
+
+.VPDoc:not(.has-sidebar) .vp-doc :is(p, li) {
+  max-width: 48em;
+}
+
+#VPContent .aside {
+  flex: none;
+  width: 232px;
+  padding-inline-start: 56px;
+}
+
+#VPContent .aside-curtain {
+  display: none;
+}
+
+#VPContent .aside-container {
+  position: sticky;
+  top: calc(var(--vp-nav-height) + 36px);
+  width: auto;
+  height: auto;
+  max-height: calc(100vh - var(--vp-nav-height) - 60px);
+  padding: 0;
+}
+
+#VPContent .aside-content {
+  min-height: 0;
+  padding: 0;
+}
+
+.VPDocAsideOutline .content {
+  border: 0;
+  padding: 0 !important;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.VPDocAsideOutline :is(.outline-title, .outline-marker) {
+  display: none;
+}
+
+.VPDocAsideOutline .outline-link {
+  border-left: 1px solid var(--awa-line);
+  padding: 5px 0 5px 14px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.VPDocAsideOutline .outline-link.active {
+  border-left: 3px solid var(--awa-cut);
+  padding-left: 12px;
+  color: var(--awa-ink);
+  font-weight: 600;
+}
+
+/**
+ * 正文
+ * -------------------------------------------------------------------------- */
+
+.vp-doc {
+  counter-reset: step;
+}
+
+.vp-doc h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* 标题下的第一段是导语 */
+.vp-doc h1 + p {
+  max-width: 38em;
+  margin: 12px 0 0;
+  color: var(--awa-soft);
+  font-size: 17px;
+}
+
+.vp-doc h2 {
+  margin: 60px 0 14px;
+  border: 0;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.vp-doc h3 {
+  margin: 36px 0 10px;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* 有先后顺序的小节：## 标题 {.step} */
+.vp-doc h2.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  counter-increment: step;
+}
+
+.vp-doc h2.step::before {
+  content: counter(step);
+  color: var(--awa-cut);
+  font: 24px/24px var(--awa-pixel);
+  -webkit-font-smoothing: none;
+}
+
+.vp-doc h2.step .header-anchor {
+  position: absolute;
+}
+
+.vp-doc p,
+.vp-doc summary {
+  margin: 12px 0;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.vp-doc a {
+  color: var(--awa-link);
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.vp-doc a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.vp-doc :is(ul, ol) {
+  margin: 12px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.vp-doc li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.vp-doc li + li {
+  margin-top: 6px;
+}
+
+.vp-doc ul > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.82em;
+  width: 6px;
+  height: 2px;
+  background: var(--awa-cut);
+}
+
+.vp-doc ol {
+  counter-reset: item;
+}
+
+.vp-doc ol[start='3'] {
+  counter-reset: item 2;
+}
+
+.vp-doc ol > li {
+  padding-left: 32px;
+  counter-increment: item;
+}
+
+.vp-doc ol > li + li {
+  margin-top: 10px;
+}
+
+.vp-doc ol > li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  color: var(--awa-cut);
+  font: 24px/28px var(--awa-pixel);
+  -webkit-font-smoothing: none;
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc table {
+  margin: 20px 0;
+}
+
+.vp-doc tr {
+  border-color: var(--awa-hair);
+  background: none !important;
+}
+
+.vp-doc :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--awa-hair);
+  padding: 11px 24px 11px 0;
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+.vp-doc th {
+  border-top: 1px solid var(--awa-line);
+  background: none;
+  color: var(--awa-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.vp-doc td:first-child {
+  font-weight: 600;
+}
+
+.vp-doc div[class*='language-'],
+.vp-block {
+  margin: 20px 0;
+  border: 1px solid var(--awa-line);
+  border-radius: 4px;
+}
+
+@media (max-width: 639px) {
+  .vp-doc div[class*='language-'] {
+    margin-inline: 0;
+  }
+}
+
+.vp-doc [class*='language-'] pre {
+  padding: 18px 0;
+}
+
+.vp-doc [class*='language-'] code {
+  padding: 0 22px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.vp-doc .custom-block {
+  margin: 20px 0;
+  border: 1px solid var(--awa-line);
+  border-radius: 4px;
+  padding: 15px 18px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.vp-doc .custom-block.danger {
+  border-left: 3px solid var(--awa-cut);
+}
+
+.vp-doc .custom-block :is(p, ul, ol) {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.vp-doc .custom-block :is(code, a) {
+  color: inherit;
+}
+
+.vp-doc .custom-block code {
+  background-color: var(--awa-wash);
+}
+
+.vp-doc .custom-block-title {
+  font-family: var(--awa-serif);
   font-size: 16px;
 }
 
-.start-tool-grid span {
-  margin-top: 4px;
-  color: var(--vp-c-text-2);
-  font-size: 13px;
+.vp-doc hr {
+  margin: 32px 0;
+  border-color: var(--awa-hair);
 }
 
-@media (max-width: 640px) {
-  .start-tool-grid {
-    grid-template-columns: 1fr;
+.vp-doc details:not(.custom-block) {
+  border-block: 1px solid var(--awa-hair);
+}
+
+/* 标题下的三格说明 */
+.vp-doc .spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 0;
+  border: 1px solid var(--awa-line);
+  border-radius: 4px;
+}
+
+.vp-doc .spec div {
+  padding: 14px 18px 15px;
+}
+
+.vp-doc .spec div + div {
+  border-left: 1px solid var(--awa-hair);
+}
+
+.vp-doc .spec dt {
+  color: var(--awa-soft);
+  font-size: 14px;
+}
+
+.vp-doc .spec dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 教程目录：左边名字，右边一句话 */
+.vp-doc .guides li {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  gap: 4px 20px;
+  margin: 0;
+  border-bottom: 1px solid var(--awa-hair);
+  padding: 12px 0;
+}
+
+.vp-doc .guides ul {
+  border-top: 1px solid var(--awa-line);
+}
+
+.vp-doc .guides li::before {
+  display: none;
+}
+
+.vp-doc .guides li > a:first-child {
+  font: 600 17px/1.6 var(--awa-serif);
+}
+
+@media (max-width: 760px) {
+  .vp-doc .spec,
+  .vp-doc .guides li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .start-hero-actions a {
-    width: 100%;
+  .vp-doc .spec div {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr);
+  }
+
+  .vp-doc .spec div + div {
+    border-top: 1px solid var(--awa-hair);
+    border-left: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .start-tool-grid a {
-    transition: none;
+.vp-doc .sponsors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.vp-doc .sponsors img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+  .vp-doc .sponsors {
+    grid-template-columns: minmax(0, 360px);
   }
 }
 
-/* Screenshots are kept with the instruction they illustrate. */
+/* 截图跟着它说明的步骤走 */
 .vp-doc .tutorial-screenshot {
   margin: 24px 0;
   text-align: center;
@@ -355,14 +924,158 @@
   max-width: 100%;
   height: auto;
   margin-inline: auto;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  border: 1px solid var(--awa-line);
+  border-radius: 4px;
 }
 
 .vp-doc .tutorial-screenshot figcaption {
   max-width: min(100%, 32em);
   margin: 8px auto 0;
-  color: var(--vp-c-text-2);
+  color: var(--awa-soft);
   font-size: 14px;
   line-height: 1.7;
+}
+
+/**
+ * 文末
+ * -------------------------------------------------------------------------- */
+
+.VPDocFooter .edit-link-button {
+  color: var(--awa-link);
+  font-weight: 400;
+}
+
+.VPDocFooter .prev-next {
+  padding-top: 0;
+}
+
+.VPLastUpdated time {
+  margin-left: 0.4em;
+}
+
+.VPDocFooter .pager-link {
+  border: 0;
+  border-radius: 0;
+  padding: 18px 0;
+  text-decoration: none;
+}
+
+.VPDocFooter .desc {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.VPDocFooter .title {
+  color: var(--awa-ink);
+  font: 600 18px/1.5 var(--awa-serif);
+}
+
+.VPDocFooter .pager-link:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/**
+ * 订阅页
+ * -------------------------------------------------------------------------- */
+
+.subscription-page .VPPage {
+  padding-block: 44px 72px;
+}
+
+.subscription-page h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.subscription-page h1 + p {
+  margin: 12px 0 36px;
+  color: var(--awa-soft);
+  font-size: 17px;
+}
+
+/**
+ * 搜索窗
+ * -------------------------------------------------------------------------- */
+
+.VPLocalSearchBox .shell {
+  border-radius: 4px;
+}
+
+.VPLocalSearchBox .search-bar,
+.VPLocalSearchBox .result {
+  border-width: 1px;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.VPLocalSearchBox .result .title {
+  text-decoration: none;
+}
+
+/**
+ * 404
+ * -------------------------------------------------------------------------- */
+
+.NotFound::before {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+  background: url('/pixel/404.svg') center / contain no-repeat;
+  content: '';
+}
+
+.NotFound .code {
+  color: var(--awa-cut);
+  font: 96px/1 var(--awa-pixel) !important;
+  -webkit-font-smoothing: none;
+}
+
+.NotFound .title {
+  font-family: var(--awa-serif);
+}
+
+.NotFound .divider {
+  background: var(--awa-line);
+}
+
+.NotFound .link {
+  border-color: var(--awa-ink);
+  border-radius: 3px;
+  color: var(--awa-ink);
+  text-decoration: none;
+}
+
+/**
+ * 手机与减少动态
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  /* 底部那排栏目占的位置 */
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .awa-wrap {
+    width: calc(100% - 40px);
+  }
+
+  .awa-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #VPContent .VPDoc {
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

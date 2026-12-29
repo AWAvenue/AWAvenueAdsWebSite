@@ -1,14 +1,22 @@
-# sing-box guide
+# sing-box
 
-The syntax below is for sing-box **1.14** and later. GUI clients: check the bundled core version first.
+Add it as a remote rule set and reject ad domains at the DNS level. On GUI clients, check the bundled core version first.
 
-## Get the rule link
+<dl class="spec">
+  <div><dt>Type</dt><dd>Remote rule set</dd></div>
+  <div><dt>Version</dt><dd>1.14 and later</dd></div>
+  <div><dt>Updates</dt><dd>Daily, automatic</dd></div>
+</dl>
 
-Choose sing-box and a profile in the [subscription builder](./Sub.html?tool=singbox) and copy the `.json` link. It's a source-format rule set, not a full config.
+<a id="get-the-rule-link"></a>
 
-## Merge into your config
+## Choose the scope {.step}
 
-The example uses the full-profile link; swap in yours. Merge each part into the matching place in your config without overwriting your existing DNS, inbounds, or outbounds.
+<RuleChoice />
+
+## Merge into your config {.step}
+
+Merge each part below into the matching place in your config without overwriting your existing DNS, inbounds, or outbounds.
 
 ```json
 {
@@ -53,7 +61,7 @@ The example uses the full-profile link; swap in yours. Merge each part into the 
 - To block at the connection level too, add `{"rule_set":"awa-ads","action":"reject"}` to `route.rules`.
 - If you switch to an `.srs` link, change `format` to `binary`.
 
-## Check and verify
+## Check and verify {.step}
 
 1. Run `sing-box check -c config.json` on the merged config.
 2. After starting, check the log for a successful rule set download. If you already have `experimental.cache_file`, set `enabled` so the rule set is cached locally and not re-downloaded on every start.

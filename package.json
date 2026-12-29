@@ -7,6 +7,8 @@
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview",
+    "snapshot": "node scripts/snapshot-rules.mjs",
+    "font-text": "node scripts/font-text.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "test:docs": "node --test scripts/check-docs.test.mjs",
     "lint": "prettier --write ."

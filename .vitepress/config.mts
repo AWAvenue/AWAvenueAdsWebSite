@@ -1,6 +1,9 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import locales from './locales'
 import { tokenizeSearch } from './search-tokenizer.mjs'
+
+const component = (path: string) => fileURLToPath(new URL(`./components/${path}`, import.meta.url))
 
 export default defineConfig({
   lastUpdated: true, // Git 页面修改时间
@@ -8,8 +11,8 @@ export default defineConfig({
   locales: locales.locales, // 国际化配置
   srcExclude: ['README.md'], // 排除 README.md 文件
   head: [
-    // 设置主题颜色
-    ['meta', { name: 'theme-color', content: '#0c0d16' }],
+    // 浏览器界面的颜色；切到浅色时由 SiteHeader.vue 改
+    ['meta', { name: 'theme-color', content: '#101418' }],
     // 谷歌分析 (Google Analytics) 代码
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-N86HQ8Z06L' }],
     [
@@ -94,15 +97,20 @@ export default defineConfig({
           }
         }
       }
-    },
-    footer: {
-      message:
-        '原创文档: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · 规则: <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE">GPLv3</a>', // 页脚消息
-      copyright:
-        'Copyright © 2027 <a href="https://t.me/AWAvenue" target="_blank" rel="noopener">秋风のとおり道</a> & <a href="https://awads.cc/" target="_blank" rel="noopener">秋风塬上</a>' // 版权信息
-    },
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/TG-Twilight/AWAvenue-Ads-Rule' } // GitHub 链接
-    ]
+    }
+  },
+  // 首页标题用的手写字体很小，提前下载，免得先闪一下系统字体
+  transformHead({ page, assets }) {
+    const font = assets.find(file => /zhufeng\.[\w-]+\.woff2$/.test(file))
+    if (font && /(^|\/)index\.html$/.test(page)) return [['link', { rel: 'preload', href: font, as: 'font', type: 'font/woff2', crossorigin: '' }]]
+  },
+  vite: {
+    resolve: {
+      // 页首和页尾换成自己的，其余沿用默认主题：https://vitepress.dev/guide/extending-default-theme#overriding-internal-components
+      alias: [
+        { find: /^.*\/VPNav\.vue$/, replacement: component('site/SiteHeader.vue') },
+        { find: /^.*\/VPFooter\.vue$/, replacement: component('site/SiteFooter.vue') }
+      ]
+    }
   }
 })

@@ -1,10 +1,18 @@
-# Surge guide
+# Surge / Surfboard
 
-Choose a format and profile in the [subscription builder](./Sub.html?tool=surgeRuleSet). Use **one** of the three methods below, not several. If your profile is hosted by someone else and can't be edited, the module is the easiest.
+Use **one** of the three methods, not several. If your profile is hosted by someone else and can't be edited, the module is the easiest.
+
+<dl class="spec">
+  <div><dt>Type</dt><dd>Rule set, or module</dd></div>
+  <div><dt>Module needs</dt><dd>iOS 5.14.0 / Mac 5.9.0 or later</dd></div>
+  <div><dt>Undo</dt><dd>Disable the module, or comment out a line</dd></div>
+</dl>
+
+<RuleChoice />
 
 ## RULE-SET {#rule-set}
 
-Choose **Surge / Surfboard RULE-SET**, copy the `.list` link, and add it under `[Rule]`, above `FINAL` and any broad allow rules (the example uses the full-profile link):
+Add it under `[Rule]`, above `FINAL` and any broad allow rules:
 
 ```ini
 [Rule]
@@ -13,7 +21,7 @@ RULE-SET,https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Fi
 
 ## DOMAIN-SET {#domain-set}
 
-Choose **Surge / Surfboard DOMAIN-SET**. It's a plain domain list and matches faster than RULE-SET:
+A plain domain list that matches faster than RULE-SET. It goes in the same place:
 
 ```ini
 [Rule]
@@ -24,17 +32,15 @@ RULE-SET and DOMAIN-SET files have different formats; their links aren't interch
 
 ## Surge module {#module}
 
-Requires Surge iOS 5.14.0 / Mac 5.9.0 or later.
+<RuleLink tool="surgeModule" />
 
-1. In the [builder](./Sub.html?tool=surgeModule), choose **Surge Module** and a profile, and copy the `.sgmodule` link.
-2. In Surge, open **Modules** → install from URL, paste the link, and enable it.
-3. The module only has domain block rules; no certificate or MitM needed.
+Open **Modules** → install from URL, paste the link, and enable it. The module only has domain block rules; no certificate or MitM needed.
 
 ## Check that it works
 
 - With Surge running in rule mode, the request log shows requests matched by AWAvenue Ads Rule with the **REJECT** policy.
 - If nothing matches, check rule order and whether the module is enabled.
-- When switching profiles, replace the old link instead of running two at once.
+- When changing the scope, replace the old link instead of running two at once.
 
 Surfboard users: use the [RULE-SET](https://getsurfboard.com/docs/profile-format/rule/ruleset/) or [DOMAIN-SET](https://getsurfboard.com/docs/profile-format/rule/domainset/) method.
 

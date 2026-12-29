@@ -12,14 +12,16 @@ export default defineConfig({
       description: zh_CN.description
     },
     zh_TW: {
-      label: '繁体中文',
+      label: '繁體中文',
       lang: zh_TW.lang,
+      title: zh_TW.title,
       themeConfig: zh_TW.themeConfig,
       description: zh_TW.description
     },
     en: {
       label: 'English',
       lang: en.lang,
+      title: en.title,
       themeConfig: en.themeConfig,
       description: en.description
     }

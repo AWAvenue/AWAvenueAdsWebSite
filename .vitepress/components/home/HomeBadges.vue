@@ -19,55 +19,31 @@ const trendshiftLink = 'https://trendshift.io/repositories/221045?utm_source=tre
 <template>
   <nav class="home-badges" :aria-label="labels.nav">
     <a :href="trendshiftLink" target="_blank" rel="noopener noreferrer">
-      <img :src="`/badges/trendshift-2026-09-${labels.file}.svg`" :alt="labels.month" width="250" height="55">
+      <img :src="`/badges/trendshift-2026-09-${labels.file}.svg`" :alt="labels.month" width="225" height="64" loading="lazy">
     </a>
     <a href="https://www.star-history.com/tg-twilight/awavenue-ads-rule" target="_blank" rel="noopener noreferrer">
       <img
         src="https://api.star-history.com/badge?repo=TG-Twilight/AWAvenue-Ads-Rule&theme=dark"
         :alt="labels.star"
-        width="195"
-        height="55"
+        width="225"
+        height="64"
+        loading="lazy"
       >
     </a>
   </nav>
 </template>
 
 <style scoped>
+/* 两枚徽章同比例（225×64），显示成一样大 */
 .home-badges {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin: 32px auto 0;
-  padding: 0 24px;
-  max-width: 1152px;
-}
-
-.home-badges a {
-  display: block;
-  flex: 0 0 auto;
-  max-width: 100%;
-  border-radius: 6px;
-}
-
-.home-badges a:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 4px;
+  gap: 12px 16px;
 }
 
 .home-badges img {
   display: block;
-  max-width: 100%;
-  width: auto;
+  width: 193px;
   height: 55px;
-  object-fit: contain;
-}
-
-@media (max-width: 767px) {
-  .home-badges {
-    flex-direction: column;
-  }
 }
 </style>

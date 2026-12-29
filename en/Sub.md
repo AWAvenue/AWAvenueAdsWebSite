@@ -1,8 +1,19 @@
 ---
 layout: page
 pageClass: subscription-page
+title: Subscribe
 ---
+
+<script setup>
+import SubscribeTool from '../.vitepress/components/subscribe/SubscribeTool.vue'
+</script>
+
+<div class="awa-wrap">
 
 # Subscribe to AWAvenue Ads Rule
 
-<SubscribeLinks />
+Pick a tool, set the scope, copy the link. Your choices stay in the address bar, so you can share the page as is.
+
+<SubscribeTool share />
+
+</div>

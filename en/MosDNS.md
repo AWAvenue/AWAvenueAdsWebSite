@@ -1,10 +1,18 @@
-# MosDNS v5 guide
+# MosDNS
 
-This is the YAML syntax for upstream MosDNS v5. Router plugin builds usually generate their own config; use the plugin's custom rule entry so updates don't overwrite your changes.
+Load the list with `domain_set` and answer matches with NXDOMAIN. This is the YAML syntax for upstream v5. Router plugin builds usually generate their own config; use the plugin's custom rule entry so updates don't overwrite your changes.
 
-## Download the domain list
+<dl class="spec">
+  <div><dt>Type</dt><dd>Domain list</dd></div>
+  <div><dt>Version</dt><dd>v5</dd></div>
+  <div><dt>Updates</dt><dd>Download again, then restart</dd></div>
+</dl>
 
-Choose **MosDNS v5** and a profile in the [subscription builder](./Sub.html?tool=mosdns) and copy the `.txt` link. Download it in your MosDNS config directory (the example uses the full-profile link):
+## Download the domain list {.step}
+
+<RuleChoice />
+
+In your MosDNS config directory:
 
 ```sh
 mkdir -p rules
@@ -13,7 +21,7 @@ curl -fL --retry 2 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-R
 
 Downloading to `.new` first keeps the old file if the download fails.
 
-## Add it to the config
+## Add it to the config {.step}
 
 Below is a minimal `config.yaml` that runs as-is, listening on `127.0.0.1:5353`. With an existing config, just merge `awa_domains` and the `matches` / `exec` step. Replace the upstream with your own DNS.
 
@@ -53,7 +61,7 @@ plugins:
 - Put the blocking step **before** cache and upstream forwarding.
 - `reject 3` returns NXDOMAIN.
 
-## Start and verify
+## Start and verify {.step}
 
 ```sh
 mosdns start -c config.yaml

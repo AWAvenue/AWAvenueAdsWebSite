@@ -538,7 +538,7 @@ onBeforeUnmount(() => {
   padding: 0;
   overflow: hidden;
   color: #fff;
-  background: #0c0d16;
+  background: #101418;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -570,9 +570,9 @@ canvas {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 8px 14px;
-  background: rgba(12, 13, 22, 0.6);
+  background: rgba(16, 20, 24, 0.66);
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -580,8 +580,9 @@ canvas {
 }
 
 .hud b {
-  font-size: 28px;
-  line-height: 1;
+  color: #ffb977;
+  font: 36px/28px var(--awa-pixel);
+  -webkit-font-smoothing: none;
 }
 
 .hud small {
@@ -625,9 +626,9 @@ canvas {
   margin: 0 auto;
   width: fit-content;
   max-width: 34em;
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 10px 18px;
-  background: rgba(12, 13, 22, 0.72);
+  background: rgba(16, 20, 24, 0.78);
   font-size: 15px;
   line-height: 1.6;
   text-align: center;
@@ -644,34 +645,30 @@ canvas {
   top: 50%;
   left: 50%;
   width: min(340px, calc(100% - 40px));
-  border-radius: 20px;
+  border-radius: 4px;
   padding: 26px 24px;
-  background: rgba(18, 19, 31, 0.92);
+  background: rgba(16, 20, 24, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(176, 200, 222, 0.22);
   text-align: center;
   transform: translate(-50%, -50%);
 }
 
 .result h2 {
-  font-size: 20px;
-  font-weight: 700;
+  font: 600 20px/1.5 var(--vp-font-family-base);
 }
 
 .result p {
   margin: 0;
-  color: #a4a6be;
+  color: #a3b0be;
   font-size: 14px;
   line-height: 1.8;
 }
 
 .result .score {
-  margin: 8px 0 2px;
-  background: linear-gradient(120deg, #6fa3e8 20%, #b79ad0 60%, #f0b4c0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: 56px;
-  font-weight: 750;
-  line-height: 1.15;
+  margin: 12px 0 8px;
+  color: #ffb977;
+  font: 72px/60px var(--awa-pixel);
+  -webkit-font-smoothing: none;
 }
 
 .result .record {
@@ -688,19 +685,20 @@ canvas {
 
 .result button {
   min-height: 44px;
-  border-radius: 22px;
+  border-radius: 3px;
   padding: 0 20px;
-  background: #2a2c42;
+  box-shadow: inset 0 0 0 1px rgba(176, 200, 222, 0.4);
   font-size: 15px;
   font-weight: 600;
 }
 
 .result .again {
-  background: #2f66b0;
+  background: #ece9e4;
+  color: #141a20;
 }
 
 button:focus-visible {
-  outline: 2px solid #8ab4f0;
+  outline: 2px solid #ffb977;
   outline-offset: 2px;
 }
 </style>

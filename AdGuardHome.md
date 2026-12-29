@@ -1,18 +1,26 @@
-# AdGuard Home：订阅、更新与验证
+# AdGuard Home
 
-本页假设 AdGuard Home 已经装好、能打开管理界面。还没装的话先看[官方入门文档](https://adguard-dns.io/kb/adguard-home/getting-started/)。
+在路由器、NAS 或服务器上过滤 DNS，接上它的设备都不用再装 App。还没装 AdGuard Home 的话，先看[官方入门文档](https://adguard-dns.io/kb/adguard-home/getting-started/)。
+
+<dl class="spec">
+  <div><dt>类型</dt><dd>DNS 黑名单</dd></div>
+  <div><dt>更新</dt><dd>按设置的间隔自动</dd></div>
+  <div><dt>撤回</dt><dd>停用这份列表</dd></div>
+</dl>
 
 ## 准备 {#prepare}
 
 记下原来的 DNS 设置（路由器 DHCP、上游 DNS、已有的允许规则），出问题时好改回去。建议先拿一台设备试，没问题再推到全家。
 
-## 添加订阅 {#import}
+## 添加订阅 {#import .step}
 
-两种方式选一种。推荐第一种：可以选四种方案，并且直接跟随规则仓库的发布。
+两种方式选一种。推荐第一种：能自己选范围，并且直接跟随规则仓库的发布。
 
 ### 方式一：订阅项目仓库（推荐） {#custom-list}
 
-1. 在[订阅生成器](./Sub.md)选 **AdGuard** 和想要的方案，复制**官方源（GitHub Raw）**链接。连不上 GitHub 再换备用来源。
+<RuleChoice tool="adguard" />
+
+1. 选好范围，复制上面的链接。连不上 GitHub 再换别的下载线路。
 2. 打开「过滤器 → DNS 黑名单」，点「添加黑名单 → 添加一个自定义列表」。
 3. 填个认得出的名称，粘贴链接，保存。
 
@@ -49,13 +57,7 @@
 
 列表显示已启用、规则数不为零。再到「设置 → 常规设置」确认「使用过滤器和 hosts 文件拦截域名」是开着的。
 
-## 更新 {#update}
-
-在 DNS 黑名单页点「检查更新」就会重新下载。自动更新间隔在「设置 → 常规设置」里改。
-
-下载失败时，先确认运行 AdGuard Home 的那台机器能打开这条链接；不行就从生成器复制同一方案的备用来源，**编辑原条目**换掉链接，别另加一条。
-
-## 让设备用上 AdGuard Home {#client-dns}
+## 让设备用上 AdGuard Home {#client-dns .step}
 
 把设备的 DNS 改成 AdGuard Home 的局域网地址，或者在路由器 DHCP 里统一下发。IPv6 的 DNS 也要一起改，并且别再填一个公共 DNS 当「备用」——设备经常会直接用备用的。
 
@@ -70,7 +72,7 @@ nslookup example.org
 
 两条都应该在「查询日志」里出现。第二条没出现，说明这台设备的 DNS 还没指过来。
 
-## 确认拦截生效 {#verify}
+## 确认拦截生效 {#verify .step}
 
 查一个列表里的广告域名，再查一个正常域名对照：
 
@@ -90,7 +92,13 @@ nslookup example.org 192.168.1.2
 
 改完规则后结果没变，多半是缓存：清一下 AdGuard Home 和设备的 DNS 缓存再试。
 
-## 误拦截与撤回 {#rollback}
+## 更新 {#update}
+
+在 DNS 黑名单页点「检查更新」就会重新下载。自动更新间隔在「设置 → 常规设置」里改。
+
+下载失败时，先确认运行 AdGuard Home 的那台机器能打开这条链接；不行就在上面换一条下载线路，复制后**编辑原条目**换掉链接，别另加一条。
+
+## 误拦与撤回 {#rollback}
 
 先停用秋风广告规则，重试出问题的操作。确认是它拦的，在查询日志里点那条记录的「解除拦截」，AdGuard Home 会自动在「自定义过滤规则」里加一条例外。也可以手写，例如 `@@||needed.example^`（换成实际的域名）。只放行确认有问题的那个域名。
 

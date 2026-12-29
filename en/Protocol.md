@@ -1,4 +1,4 @@
-# AWAvenue-Ads-Rule usage and licensing
+# Usage and licensing
 
 ## Rule license {#rules-license}
 
@@ -11,7 +11,7 @@ Original tutorials and text on this site are licensed under [CC BY-NC-SA 4.0](ht
 ## Good to know {#scope}
 
 - The rules block by domain. They can't remove ads served from the same domain as the content, or the empty space ads leave behind.
-- The privacy and unwanted categories can affect analytics, push, and updates. Choose what to include in the [builder](./Sub.md), and allow individual domains if something breaks.
+- The privacy and unwanted categories can affect analytics, push, and updates. Choose what to include on the [subscribe page](./Sub.md), and allow individual domains if something breaks.
 - The rules are provided as is, without warranty for blocking results or false positives. Follow the laws where you live.
 
 ## Feedback {#updates-feedback}

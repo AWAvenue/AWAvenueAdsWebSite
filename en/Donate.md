@@ -10,11 +10,7 @@ Donations are completely voluntary. Minors should make donations with the consen
 
 ### Donations will not grant you any privileges, but your donation will inspire us to continue maintaining the AWAvenue-Ads-Rule.
 
-<br>
-
 Since the creation of the AWAvenue-Ads-Rule, we have invested a lot of time and effort (such as blocking advertising domain names, testing interception, writing support documents, etc.) to maintain the effectiveness of the rules and have continued updating and maintaining them to this day.
-
-<br>
 
 ## Afdian (Supports Alipay, Weixin Pay)
 
@@ -26,8 +22,6 @@ Since the creation of the AWAvenue-Ads-Rule, we have invested a lot of time and 
 TMMaifAc5ixHDhjy2fYDP4wBxZHnnW7KK1
 ```
 
-<br>
-
 ## Donation List
 
 ### Special Thanks ❤️:<br>
@@ -37,8 +31,7 @@ TMMaifAc5ixHDhjy2fYDP4wBxZHnnW7KK1
 爱发电用户_ad127<br>
 爱发电用户_d9c01<br>
 CA<br>
-yclxio<br>
-<br>
+yclxio
 
 The following is a detailed list that will be updated periodically. Those who donate via Afdian will receive a thank-you message from me.
 

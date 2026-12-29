@@ -1,14 +1,22 @@
-# sing-box 使用教程
+# sing-box
 
-下面的写法适用于 sing-box **1.14** 及以后。图形客户端请先看一下内置核心的版本。
+作为远程规则集接入，在 DNS 层拒绝广告域名。图形客户端请先看一下内置核心的版本。
 
-## 取得规则链接
+<dl class="spec">
+  <div><dt>类型</dt><dd>远程规则集</dd></div>
+  <div><dt>版本</dt><dd>1.14 及以后</dd></div>
+  <div><dt>更新</dt><dd>每天自动</dd></div>
+</dl>
 
-在[订阅生成器](./Sub.html?tool=singbox)选 sing-box 和方案，复制 `.json` 链接。它是 source 格式的规则集，不是完整配置。
+<a id="取得规则链接"></a>
 
-## 合并配置
+## 选好范围 {.step}
 
-示例用的是完整版链接，换成你复制的即可。把各部分合并到现有配置的对应位置，不要覆盖原有的 DNS、入站和出站。
+<RuleChoice />
+
+## 合并配置 {.step}
+
+把下面各部分合并到现有配置的对应位置，不要覆盖原有的 DNS、入站和出站。
 
 ```json
 {
@@ -53,7 +61,7 @@
 - 想在连接层也拦一道，在 `route.rules` 里加 `{"rule_set":"awa-ads","action":"reject"}`。
 - 自己换成 `.srs` 链接的话，`format` 要改成 `binary`。
 
-## 检查并确认生效
+## 检查并确认生效 {.step}
 
 1. `sing-box check -c config.json` 检查合并后的配置。
 2. 启动后看日志，确认规则集下载成功。已有 `experimental.cache_file` 的话打开 `enabled`，规则集会缓存到本地，下次启动不用重新下载。

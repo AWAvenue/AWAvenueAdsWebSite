@@ -1,28 +1,28 @@
-::: tip Recommended for capable users to join our [AWAvenue Ads Rule](https://t.me/AWAvenueAdsRule), where all announcements will be prioritized on Telegram.
+# Community and feedback
 
-Note: The community group is only for user communication and feedback. Questions in the group cannot guarantee a 100% solution. **It is strictly forbidden to post violations in the group. After joining the group, please carefully read the group introduction and pinned content.**
+Announcements go to the Telegram channel first, so that's the one to follow.
 
-:::
+<a id="user-communication"></a>
+
+## Community
+
+- Telegram channel: [AWAvenue Ads Rule](https://t.me/AWAvenueAdsRule)
+- Telegram group: [秋風がく山道](https://t.me/AWAvenueAdsChat)
+- QQ group chat: [Guess if there is one?](https://youtu.be/dQw4w9WgXcQ)
+- QQ channel: [Guess again?](https://www.ubisoft.com/zh-tw/game/rainbow-six/siege)
+
+The group is there for users to talk and give feedback; not every question will get a solution. **Prohibited content is not allowed in the group. Please read the group description and the pinned messages after joining.**
+
 ## Feedback
 
-- [Github issues](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/issues) Welcome issues, if you need to make a pull request, please say hello in any communication group.
+Missed ads, false positives, and rule suggestions go to [GitHub Issues](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/issues). Please go through [troubleshooting](./Trouble.md) before you submit. If you want to open a pull request, say hello in the group first.
 
-::: danger We do not accept the following types of issues:
+::: danger Issues we do not accept
 
-1. Inquiries about usage, especially if covered in the usage tutorial.
-<br />
-2. Issues related to not being able to open/update rules due to network problems.
-<br />
-3. Rule enthusiasts who believe more is better, subscribing to rules in the tens of thousands and then providing feedback on false positives.
+1. How-to questions already answered in the guides or on the troubleshooting page.
+2. Rules that can't be opened or updated because of your network.
+3. Rule hoarders: people who believe more rules are always better, subscribe to them by the tens of thousands, and then report false positives.
 
-**The above types of issues will be closed on the first occurrence, and a direct ban will be applied on the second occurrence.**
+**The first such issue gets closed. The second gets a ban.**
 
 :::
-
-## User Communication
-
-- Telegram Channel: [AWAvenue Ads Rule](https://t.me/AWAvenueAdsRule)
-- Telegram Group: [秋風がく山道](https://t.me/AWAvenueAdsChat)
-- QQ Group Chat: [Guess if there is?](https://youtu.be/dQw4w9WgXcQ)
-- QQ Channel: [Guess again if there is?](https://www.ubisoft.com/zh-tw/game/rainbow-six/siege)
-

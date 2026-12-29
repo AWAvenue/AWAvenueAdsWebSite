@@ -1,35 +1,26 @@
 import { defineConfig } from 'vitepress'
-import { tutorialSidebar } from '../tutorials.mjs'
+import { siteSidebar } from '../tutorials.mjs'
 
 export default defineConfig({
   lang: 'en-US',
-  description: 'Eliminate All Malicious Ads',
+  title: 'AWAvenue Ads Rule',
+  description: 'Eliminate all malicious ads',
 
   themeConfig: {
     nav: nav(),
     notFound: { title: 'Page not found', quote: 'This page got blocked as an ad.', linkText: 'Back to home', linkLabel: 'Back to home' },
-    footer: {
-      message:
-        'Original documentation: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Rules: <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE">GPLv3</a>'
-    },
-    sidebar: tutorialSidebar('en'),
-    sidebarMenuLabel: 'Guide navigation',
+    sidebar: siteSidebar('en'),
+    sidebarMenuLabel: 'Contents',
     lastUpdated: { text: 'Page updated', formatOptions: { dateStyle: 'medium', forceLocale: true } },
-
-    editLink: {
-      pattern: 'https://github.com/AWAvenue/AWAvenueAdsWebSite/edit/main/:path',
-      text: 'Edit this page on GitHub'
-    }
+    editLink: { pattern: 'https://github.com/AWAvenue/AWAvenueAdsWebSite/edit/main/:path', text: 'Edit this page on GitHub' }
   }
 })
 
 function nav() {
   return [
-    { text: 'Donate', link: '/en/Donate.html' },
-    { text: 'Subscribe', link: '/en/Sub.html' },
-    { text: 'Thanks', link: '/en/Thank.html' },
-    { text: 'Communication', link: '/en/Support.html' },
-    { text: 'License', link: '/en/Protocol.html' },
-    { text: 'Knowledge', link: '/en/Knowledge.html' }
+    { text: 'Subscribe', link: '/en/Sub.html', activeMatch: '(^|/)Sub\\.md$' },
+    { text: 'Guides', link: '/en/Knowledge.html', activeMatch: '(^|/)(Knowledge|AdGuard|AdGuardHome|Coexist|Mihomo|QuantumultX|ShadowRocket|Loon|Surge|SingBox|MosDNS)\\.md$' },
+    { text: 'Help', link: '/en/Trouble.html', activeMatch: '(^|/)Trouble\\.md$' },
+    { text: 'About', link: '/en/About.html', activeMatch: '(^|/)(About|Support|Thank|Donate|Protocol)\\.md$' }
   ]
 }

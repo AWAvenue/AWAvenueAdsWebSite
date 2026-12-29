@@ -1,10 +1,18 @@
-# MosDNS v5 使用教程
+# MosDNS
 
-以下是原版 MosDNS v5 的 YAML 写法。路由器插件版本通常会自动生成配置，请用插件提供的自定义规则入口，不然更新时会被覆盖。
+用 `domain_set` 加载域名列表，命中就回 NXDOMAIN。以下是原版 v5 的 YAML 写法；路由器插件版本通常会自动生成配置，请用插件提供的自定义规则入口，不然更新时会被覆盖。
 
-## 下载域名列表
+<dl class="spec">
+  <div><dt>类型</dt><dd>域名列表</dd></div>
+  <div><dt>版本</dt><dd>v5</dd></div>
+  <div><dt>更新</dt><dd>重新下载后重启</dd></div>
+</dl>
 
-在[订阅生成器](./Sub.html?tool=mosdns)选 **MosDNS v5** 和方案，复制 `.txt` 链接。在 MosDNS 配置目录下载（示例是完整版链接）：
+## 下载域名列表 {.step}
+
+<RuleChoice />
+
+在 MosDNS 配置目录下载：
 
 ```sh
 mkdir -p rules
@@ -13,7 +21,7 @@ curl -fL --retry 2 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-R
 
 先下载到 `.new` 再改名，下载失败时旧文件还在。
 
-## 加入配置
+## 加入配置 {.step}
 
 下面是一个能直接跑起来的最小 `config.yaml`，监听本机 `127.0.0.1:5353`。已有配置的话，把 `awa_domains` 和那两行 `matches` / `exec` 合并进去即可。上游 DNS 换成你自己用的。
 
@@ -53,7 +61,7 @@ plugins:
 - 拦截那一步放在缓存和上游转发**之前**。
 - `reject 3` 返回 NXDOMAIN。
 
-## 启动与验证
+## 启动与验证 {.step}
 
 ```sh
 mosdns start -c config.yaml

@@ -1,4 +1,6 @@
-# Android: use AdGuard with a proxy client
+# Android coexistence
+
+Let AdGuard and a proxy client each do their job on the same phone.
 
 ## Why they conflict {#vpn}
 
@@ -12,7 +14,7 @@ apps → AdGuard (filtering) → 127.0.0.1 local proxy → proxy outbound
 
 This requires a proxy client that can run **without its VPN / TUN**. If yours can't, use AWAvenue Ads Rule directly inside the proxy client instead ([Mihomo](./Mihomo.md), [sing-box](./SingBox.md)) and skip AdGuard.
 
-## 1. Make the proxy client open a local port only {#local-proxy}
+## Make the proxy client open a local port only {#local-proxy .step}
 
 Back up your working config. Then turn off the proxy client's VPN / TUN and note the port it listens on.
 
@@ -32,7 +34,7 @@ Put it in the existing `inbounds` array and leave outbounds and routes as they a
 
 Listen on `127.0.0.1` only. Changing it to `0.0.0.0` opens your proxy to the whole LAN.
 
-## 2. Connect AdGuard to the local proxy {#exclude}
+## Connect AdGuard to the local proxy {#exclude .step}
 
 1. In **App management**, find **the proxy client itself** and turn off **Route traffic through AdGuard**. Otherwise its outbound traffic loops back into AdGuard.
 2. Under **Settings → Filtering → Network → Proxy → Proxy server**, add a proxy:
@@ -48,13 +50,13 @@ Listen on `127.0.0.1` only. Changing it to `0.0.0.0` opens your proxy to the who
 
 Reference: [AdGuard outbound proxy](https://adguard.com/kb/adguard-for-android/solving-problems/outbound-proxy/).
 
-## 3. Who handles DNS {#dns}
+## Who handles DNS {#dns .step}
 
 First add AWAvenue Ads Rule to DNS filters following the [AdGuard guide](./AdGuard.md#android-dns), use it alone for a while, and only then connect the proxy.
 
 Leave the proxy's DNS settings as they are. Don't turn off `dns.enable` to "let AdGuard handle DNS" — the proxy core still needs to resolve server names.
 
-## 4. Check and undo {#verify}
+## Check and undo {#verify .step}
 
 1. Open a few websites in the browser; they load.
 2. The proxy client's connection log shows traffic leaving through your server.

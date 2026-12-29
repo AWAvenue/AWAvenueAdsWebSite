@@ -3,7 +3,7 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallo
 import { useData } from 'vitepress'
 import { currentSeason, type Season } from './seasons'
 
-// 季节彩蛋的外壳：判断日期、按需加载、导航栏里的开关。系统要求减少动态效果时整个不出现。
+// 季节彩蛋的外壳：判断日期、按需加载、页首的开关。系统要求减少动态效果时整个不出现。
 const SkiGame = defineAsyncComponent(() => import('./SkiGame.vue'))
 
 const { lang } = useData()
@@ -22,7 +22,7 @@ async function start() {
   active.value = true
   const module = await season.value!.load()
   const layout = stage.value?.closest<HTMLElement>('.Layout')
-  const shelf = layout?.querySelector<HTMLElement>('.now-strip')
+  const shelf = layout?.querySelector<HTMLElement>('.picks')
   if (unmounted || stop || !active.value || !stage.value || !layout || !shelf) return
   stop = module.start({
     stage: stage.value,
@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="stage" aria-hidden="true"></div>
   <SkiGame v-if="game" :look="game.look" :lang="lang" @close="leaveGame" />
-  <!-- 开关放进导航栏图标那一排，位置在 Layout.vue 里预留 -->
+  <!-- 开关放进页首图标那一排，位置在 SiteHeader.vue 里预留 -->
   <Teleport v-if="season" to="#awa-season-switch">
     <button class="season-switch" :class="{ active }" type="button" :title="label" :aria-label="label" @click="toggle">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="season.icon" /></svg>
@@ -86,13 +86,14 @@ onBeforeUnmount(() => {
 <style scoped>
 .season-switch {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   place-items: center;
   overflow: hidden;
-  color: var(--vp-c-text-3);
+  border-radius: 3px;
+  color: inherit;
+  opacity: 0.5;
   animation: season-switch-in 0.4s ease-out;
-  transition: color 0.25s;
 }
 
 /* 出现时慢慢撑开，旁边的图标不会突然跳一下 */
@@ -104,12 +105,12 @@ onBeforeUnmount(() => {
 }
 
 .season-switch.active {
-  color: var(--vp-c-text-2);
+  opacity: 0.86;
 }
 
-.season-switch:hover,
-.season-switch:focus-visible {
-  color: var(--vp-c-text-1);
+.season-switch:hover {
+  background: var(--awa-wash);
+  opacity: 1;
 }
 
 .season-switch svg {
@@ -117,7 +118,7 @@ onBeforeUnmount(() => {
   height: 20px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

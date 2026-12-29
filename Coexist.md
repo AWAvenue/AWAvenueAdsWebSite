@@ -1,4 +1,6 @@
-# Android：AdGuard 与代理客户端共存
+# Android 共存
+
+让 AdGuard 和代理客户端在同一台手机上各干各的。
 
 ## 为什么会冲突 {#vpn}
 
@@ -12,7 +14,7 @@ Android 同一时间只允许一个 App 使用 VPN。AdGuard 和代理客户端�
 
 前提是你的代理客户端能**不开 VPN / TUN 单独运行**。不支持的话，换个思路：直接在代理客户端里用秋风广告规则（[Mihomo](./Mihomo.md)、[sing-box](./SingBox.md)），不用 AdGuard。
 
-## 1. 让代理客户端只开本机端口 {#local-proxy}
+## 让代理客户端只开本机端口 {#local-proxy .step}
 
 先备份能用的配置。然后关掉代理客户端的 VPN / TUN，记下它监听的端口。
 
@@ -32,7 +34,7 @@ Android 同一时间只允许一个 App 使用 VPN。AdGuard 和代理客户端�
 
 端口只监听 `127.0.0.1`，不要为了省事改成 `0.0.0.0`，那等于把代理开放给整个局域网。
 
-## 2. 在 AdGuard 里接上本机代理 {#exclude}
+## 在 AdGuard 里接上本机代理 {#exclude .step}
 
 1. 「应用管理」里找到**代理客户端本身**，关闭「通过 AdGuard 路由流量」。不关的话，代理出去的流量又会绕回 AdGuard，形成死循环。
 2. 「设置 → 过滤 → 网络 → 代理 → 代理服务器」添加一个代理：
@@ -48,13 +50,13 @@ Android 同一时间只允许一个 App 使用 VPN。AdGuard 和代理客户端�
 
 参考：[AdGuard 出站代理设置](https://adguard.com/kb/adguard-for-android/solving-problems/outbound-proxy/)。
 
-## 3. DNS 交给谁 {#dns}
+## DNS 交给谁 {#dns .step}
 
 先按 [AdGuard 教程](./AdGuard.md#android-dns)把秋风广告规则加进 DNS 过滤器，单独用一段时间确认没问题，再接代理。
 
 代理配置里的 DNS 设置保持原样，不要为了「让 AdGuard 管 DNS」就把 `dns.enable` 关掉——代理内核自己也要解析节点域名。
 
-## 4. 检查与撤回 {#verify}
+## 检查与撤回 {#verify .step}
 
 1. 浏览器打开几个网站，正常。
 2. 代理客户端的连接记录里能看到流量，出口是你的节点。

@@ -1,45 +1,25 @@
----
-pageClass: start-page
----
+# Quick start
 
-# 🧭 Quick Start
+AWAvenue Ads Rule cuts ads, analytics, and unwanted connections at the network level, so you don't need per-app rules. Three steps and you're done.
 
-AWAvenue Ads Rule blocks ads, analytics, and unwanted connections at the network level, so you don't need per-app rules. It works with the popular filtering and proxy tools on phones, computers, and routers.
+<a id="choose-your-tool"></a>
 
-<div class="start-hero-actions">
-  <a class="start-primary-action" href="/en/Sub.html">Build my subscription</a>
-  <a class="start-secondary-action" href="./Knowledge.html">Read the guides</a>
-</div>
+## Pick a tool, copy the link {.step}
 
-## Choose your tool
-
-<div class="start-tool-grid">
-  <a href="/en/Sub.html?tool=adguard"><strong>AdGuard</strong><span>AdGuard, AdGuard Home, AdGuard DNS</span></a>
-  <a href="/en/Sub.html?tool=clashClassical"><strong>Clash / Mihomo</strong><span>Rule providers, YAML or MRS</span></a>
-  <a href="/en/Sub.html?tool=quantumultX"><strong>Quantumult X</strong><span>Remote filter resource</span></a>
-  <a href="/en/Sub.html?tool=shadowrocket"><strong>Shadowrocket</strong><span>Module</span></a>
-  <a href="/en/Sub.html?tool=loon"><strong>Loon</strong><span>Plugin</span></a>
-  <a href="/en/Sub.html"><strong>Others</strong><span>Surge, sing-box, MosDNS, hosts, RouterOS, and more</span></a>
-</div>
+On the [subscribe page](./Sub.md), choose the tool you use and what to block, then copy the link. Not sure? Leave everything on.
 
 Accessibility auto-clickers such as GKD and browser extensions can't use these rules.
 
-## What it blocks
+## Import it {.step}
 
-| Category | Covers |
-|---|---|
-| Ads | Ad serving, bidding, creatives, and attribution |
-| Privacy | Analytics, telemetry, crash reporting, and fingerprinting |
-| Unwanted | Forced updates, P2P/PCDN, push, and remote configuration |
+Short import steps sit right next to the link. For the full version, find your tool in the [guides](./Knowledge.md).
 
-The builder asks whether to block privacy and unwanted; together that makes four profiles. If you only want ads gone without affecting push and updates, answer "no" to both for the ads-only profile.
+## Check that it works {.step}
 
-Domain rules can't remove ads served from the same domain as the content, or the empty space left behind; watch-an-ad-for-a-reward flows aren't considered.
+The rule count isn't zero, and after you open a few apps your tool's log shows blocked requests: it works. If not, go through [troubleshooting](./Trouble.md).
 
-## Current release and visit counter
+<a id="what-it-blocks"></a>
 
-<StartStatus />
+## What it blocks, and what it can't
 
-## Need help?
-
-Report missed ads, false positives, or rule suggestions on [GitHub Issues](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/issues); ask usage questions in the [community](./Support.md). Please glance at [usage and licensing](./Protocol.md) before subscribing.
+The categories and the listing criteria are on the [About page](./About.md#criteria). Please glance at [usage and licensing](./Protocol.md) before subscribing.

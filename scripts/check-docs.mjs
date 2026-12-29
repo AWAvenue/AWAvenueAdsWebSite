@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { resolve, join, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { missingGlyphs } from './font-text.mjs'
 import { tutorials, tutorialMap as defaultTutorialMap, tutorialLocales } from '../.vitepress/tutorials.mjs'
 
 const origin = 'https://awavenue.top'
@@ -159,5 +160,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.log(
       `Documentation check passed: ${result.pages} built HTML pages, ${result.references} internal references, ${result.routes} localized generator routes.`
     )
+    // 缺字只影响个别标题的字形，提醒即可
+    const missing = Object.entries(await missingGlyphs(process.cwd())).filter(([, text]) => text)
+    for (const [key, text] of missing) console.warn(`song-${key}.woff2 is missing: ${text} (see .vitepress/theme/fonts/README.md)`)
   }
 }

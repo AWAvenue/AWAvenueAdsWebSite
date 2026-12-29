@@ -1,18 +1,26 @@
-# AdGuard Home: subscribe, update, and verify
+# AdGuard Home
 
-This page assumes AdGuard Home is installed and you can open its admin UI. If not, start with the [official getting-started guide](https://adguard-dns.io/kb/adguard-home/getting-started/).
+Filter DNS on a router, NAS, or server, and every device behind it is covered without installing an app. Not set up yet? Start with the [official getting-started guide](https://adguard-dns.io/kb/adguard-home/getting-started/).
+
+<dl class="spec">
+  <div><dt>Type</dt><dd>DNS blocklist</dd></div>
+  <div><dt>Updates</dt><dd>Automatic, at the interval you set</dd></div>
+  <div><dt>Undo</dt><dd>Disable this list</dd></div>
+</dl>
 
 ## Prepare {#prepare}
 
 Write down your current DNS setup (router DHCP, upstream DNS, existing allow rules) so you can restore it. Try one device first before rolling it out to the whole network.
 
-## Add the subscription {#import}
+## Add the subscription {#import .step}
 
-Pick one of two ways. The first is recommended: it offers all four profiles and follows the rule repository's releases directly.
+Pick one of two ways. The first is recommended: you choose the scope, and it follows the rule repository's releases directly.
 
 ### Option 1: subscribe to the project repository (recommended) {#custom-list}
 
-1. In the [subscription builder](./Sub.md), choose **AdGuard** and a profile, then copy the **official source (GitHub Raw)** link. Use a fallback only if GitHub is unreachable.
+<RuleChoice tool="adguard" />
+
+1. Choose the scope and copy the link above. Use another download source only if GitHub is unreachable.
 2. Open **Filters → DNS blocklists** and click **Add blocklist → Add a custom list**.
 3. Enter a recognizable name, paste the link, and save.
 
@@ -49,13 +57,7 @@ The built-in entry is the full profile redistributed by AdGuard. It has only tha
 
 The list should be enabled with a non-zero rule count. Also make sure **Block domains using filters and hosts files** is on under **Settings → General settings**.
 
-## Update {#update}
-
-Click **Check for updates** on the DNS blocklists page to download again. Change the automatic update interval in **Settings → General settings**.
-
-If a download fails, check that the machine running AdGuard Home can open the link. If it can't, copy a fallback source for the same profile from the builder and **edit the existing entry** instead of adding another one.
-
-## Point your devices at AdGuard Home {#client-dns}
+## Point your devices at AdGuard Home {#client-dns .step}
 
 Set each device's DNS to AdGuard Home's LAN address, or hand it out through your router's DHCP. Change the IPv6 DNS too, and don't add a public DNS as a "secondary" — devices often use it anyway.
 
@@ -70,7 +72,7 @@ nslookup example.org
 
 Both should show up in the **Query log**. If the second doesn't, that device's DNS isn't pointing at AdGuard Home yet.
 
-## Check that blocking works {#verify}
+## Check that blocking works {#verify .step}
 
 Look up an ad domain from the list, plus a normal domain for comparison:
 
@@ -90,7 +92,13 @@ The first should show **Blocked** in the query log. Hover the question mark in t
 
 If results don't change after editing rules, it's usually cache: clear the DNS cache in AdGuard Home and on the device, then retry.
 
-## False positives and removal {#rollback}
+## Update {#update}
+
+Click **Check for updates** on the DNS blocklists page to download again. Change the automatic update interval in **Settings → General settings**.
+
+If a download fails, check that the machine running AdGuard Home can open the link. If it can't, choose another download source above, copy the link, and **edit the existing entry** instead of adding another one.
+
+## False positives and undo {#rollback}
 
 Disable AWAvenue Ads Rule and retry the action that broke. Once confirmed, click **Unblock** on that entry in the query log; AdGuard Home adds an exception under **Custom filtering rules**. You can also write one yourself, such as `@@||needed.example^` (with the real domain). Only allow the domain you confirmed.
 

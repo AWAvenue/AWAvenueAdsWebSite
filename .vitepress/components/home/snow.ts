@@ -1,9 +1,9 @@
 import type { SeasonHost } from './seasons'
 import { drawArms, drawLook, isChristmas, LEAF, pickLook, SANTA_HAT } from './snowman'
 
-// 冬天的雪：雪花积在现况条顶上和窗口底部，积雪可以抓起来滚成雪球、扔出去，叠起来就是雪人；一直滚能滚到整屏大。
-// 首页标题的笔画上也会积一点，鼠标快速扫过会抖落；圣诞前后 logo 戴帽子。
-// 几层画布：雪花在内容后面；现况条的积雪随页面滚动；窗口底部的积雪和雪球固定在最前面。
+// 冬天的雪：雪花积在工具格顶上和窗口底部，积雪可以抓起来滚成雪球、扔出去，叠起来就是雪人；一直滚能滚到整屏大。
+// 首页标题的笔画上也会积一点，鼠标快速扫过会抖落；圣诞前后页首的枫叶戴帽子。
+// 几层画布：雪花在路景前面、文字后面；工具格的积雪随页面滚动；窗口底部的积雪和雪球固定在最前面。
 
 const CELL = 4 // 积雪每格宽度（px）
 const EDGE = 11 // 积雪两端圆角占几格
@@ -17,8 +17,8 @@ const themes = {
     shade: [218, 221, 232],
     edge: 'transparent',
     print: 'rgba(120, 138, 184, 0.3)',
-    bubble: '#8ab4f0',
-    bubbleText: '#0c0d16',
+    bubble: '#ffb977',
+    bubbleText: '#141a20',
     capShadow: 'rgba(20, 26, 56, 0.75)',
     flakes: ['#e4e8f2', '#e4e8f2']
   },
@@ -27,10 +27,10 @@ const themes = {
     shade: [222, 229, 243],
     edge: 'rgba(96, 118, 164, 0.38)',
     print: 'rgba(120, 146, 200, 0.3)',
-    bubble: '#1e4a7f',
-    bubbleText: '#ffffff',
+    bubble: '#1b3266',
+    bubbleText: '#f8f7f5',
     capShadow: 'rgba(52, 72, 124, 0.7)',
-    flakes: ['#ffffff', '#8ba1c9']
+    flakes: ['#8ba1c9', '#6f87b8']
   }
 }
 
@@ -74,6 +74,7 @@ interface Ball {
 class Pile {
   left = 0
   top = 0 // 雪底所在的窗口纵坐标
+  open = true // 工具格还在窗口底部以下时关上，东西先落到地上
   heights = new Float32Array(0)
   limits = new Float32Array(0)
   private seed = rand(0, 100)
@@ -98,8 +99,12 @@ class Pile {
     })
   }
 
-  covers(x: number) {
+  spans(x: number) {
     return x >= this.left && x <= this.right
+  }
+
+  covers(x: number) {
+    return this.open && this.spans(x)
   }
 
   height(x: number) {
@@ -248,7 +253,7 @@ function findCaps(heading: HTMLElement, origin: DOMRect) {
   return caps
 }
 
-const HAT = `<svg viewBox="0 0 124 100" aria-hidden="true" style="position:absolute;width:44%;right:-13%;top:-20%;inset-inline-start:auto;overflow:visible;stroke:none;pointer-events:none;transform-origin:45% 85%;rotate:24deg;filter:drop-shadow(0 4px 5px rgba(7,8,15,.35))">${SANTA_HAT.map(([color, path]) => `<path fill="${color}" d="${path}"/>`).join('')}</svg>`
+const HAT = `<svg viewBox="0 0 124 100" aria-hidden="true" style="position:absolute;width:68%;right:-26%;top:-32%;overflow:visible;stroke:none;pointer-events:none;transform-origin:45% 85%;rotate:24deg;">${SANTA_HAT.map(([color, path]) => `<path fill="${color}" d="${path}"/>`).join('')}</svg>`
 
 /** 雪面质感：斜向的明暗起伏，一侧边缘清楚、另一侧用颗粒散开；四边无缝。 */
 function snowTexture({ snow, shade }: (typeof themes)['dark']) {
@@ -282,7 +287,7 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
   }
   const fade = 'pointer-events:none;opacity:0;transition:opacity .8s;'
   const grab = 'cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;'
-  const skyCanvas = make(`${fade}position:fixed;inset:0;width:100%;height:100%`) as HTMLCanvasElement
+  const skyCanvas = make(`${fade}position:fixed;z-index:1;inset:0;width:100%;height:100%`) as HTMLCanvasElement
   const shelfCanvas = make(`${fade}position:absolute;z-index:12`) as HTMLCanvasElement
   const frontCanvas = make(`${fade}position:fixed;z-index:13;inset:0;width:100%;height:100%`) as HTMLCanvasElement
   const titleCanvas = make(`${fade}position:absolute;z-index:12`) as HTMLCanvasElement
@@ -294,8 +299,9 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
   const shelfGrip = make(`${grab}position:absolute;z-index:14;height:0`, 'div')
   const groundGrip = make(`${grab}position:fixed;z-index:14;left:0;right:0;bottom:0;height:0`, 'div')
 
-  const heading = layout.querySelector<HTMLElement>('.VPHero .heading')
-  const logo = layout.querySelector<HTMLElement>('.awa-logo')
+  const heading = layout.querySelector<HTMLElement>('.hero h1')
+  const logo = layout.querySelector<HTMLElement>('.site-header .logo')
+  const tabs = layout.querySelector<HTMLElement>('.site-header nav')
   let hat: Element | undefined
   if (logo && isChristmas()) {
     logo.insertAdjacentHTML('beforeend', HAT)
@@ -314,7 +320,8 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
   let width = 0
   let height = 0
   let ratio = 1
-  let shelfTop = 0 // 现况条顶边在页面里的位置
+  let bar = 0 // 手机底部导航的高度，地上的雪堆在它上面
+  let shelfTop = 0 // 工具格顶边在页面里的位置
   let shelfRoom = 0 // 积雪画布在顶边以上的高度
   let scroll = scrollY
   let maxRadius = 36
@@ -356,6 +363,8 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
     width = root.clientWidth
     height = innerHeight
     ratio = Math.min(devicePixelRatio || 1, 2)
+    bar = tabs && getComputedStyle(tabs).position === 'fixed' ? tabs.offsetHeight : 0
+    groundGrip.style.bottom = `${bar}px`
     maxRadius = height * 0.52 // 直径比窗口略高
     for (const ball of balls) ball.r = Math.min(ball.r, maxRadius)
     shelfTop = strip.top + scrollY
@@ -448,7 +457,7 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
     const pile = shelfPile.covers(ball.x) && ball.y < shelfPile.top ? shelfPile : groundPile
     pile.add(ball.x, ball.r * ball.r * 1.6, ball.r * 2.5)
     if (giant) {
-      // 塌下来的雪盖到罩住的标题和现况条上
+      // 塌下来的雪盖到罩住的标题和工具格上
       if (ball.y - ball.r < shelfPile.top) shelfPile.add(ball.x, ball.r * ball.r, ball.r * 1.5)
       for (const cap of caps) {
         const reach = Math.hypot(titleBox.x + cap.x - ball.x, titleBox.y - scroll + cap.tops[0] - ball.y)
@@ -534,7 +543,8 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
       ball.vx *= -0.4
     }
 
-    const pile = shelfPile.covers(ball.x) && before < shelfPile.top + 12 ? shelfPile : groundPile
+    const onShelf = ball.pile === shelfPile ? shelfPile.spans(ball.x) : shelfPile.covers(ball.x)
+    const pile = onShelf && before < shelfPile.top + 12 ? shelfPile : groundPile
     const floor = pile.top - pile.height(ball.x) + 3
     ball.pile = undefined
     if (ball.y + ball.r >= floor) {
@@ -606,7 +616,7 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
       const pile = caught ? shelfPile : groundPile
       if (caught || flake.y >= groundPile.top - groundPile.height(flake.x)) {
         pile.add(flake.x, (caught ? 52 : 90) + flake.size * 26)
-        if (caught) groundPile.add(rand(0, width), 40) // 现况条挡住了一部分，底部中段补一点
+        if (caught) groundPile.add(rand(0, width), 40) // 工具格挡住了一部分，底部中段补一点
         Object.assign(flake, spawn(-8))
       } else if (flake.x < -10) flake.x = width + 8
       else if (flake.x > width + 10) flake.x = -8
@@ -751,7 +761,7 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
     front.clearRect(0, 0, width, height)
     for (const ball of balls) drawBall(ball)
     for (const ball of balls) if (isHead(ball)) drawSnowman(ball)
-    groundPile.trace(front, 0, height)
+    groundPile.trace(front, 0, groundPile.top)
     drawSnow(front)
     front.fillStyle = `rgb(${theme.snow})`
     for (const chip of chips) {
@@ -788,7 +798,8 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
     const moved = scrollY - scroll
     scroll += moved
     shelfPile.top = shelfTop - scroll
-    groundPile.top = height
+    groundPile.top = height - bar
+    shelfPile.open = shelfPile.top < groundPile.top
     if (moved) for (const ball of balls) if (ball.pile === shelfPile && ball !== held?.ball) ball.y -= moved
     step(dt, now / 1000)
     draw(now)
@@ -876,21 +887,6 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
     ;(event.target as HTMLElement).style.cursor = 'grab'
   }
 
-  // 连点 logo 吹走枫叶时，雪花、标题上的雪和帽子都跟着动
-  function onBlow() {
-    gust(width / 2, height / 2, 700, -160, width)
-    shake(width / 2, height / 2, 1400, Math.max(width, height))
-    hat?.animate(
-      [
-        { transform: 'none' },
-        { transform: 'translate(70%, -75%) rotate(70deg)', offset: 0.35, easing: 'ease-in-out' },
-        { transform: 'translate(0, -45%) rotate(-14deg)', offset: 0.75, easing: 'ease-in' },
-        { transform: 'none' }
-      ],
-      { duration: 1400, easing: 'ease-out' }
-    )
-  }
-
   const resizer = new ResizeObserver(resize)
   const themeWatcher = new MutationObserver(paint)
   const listeners: [EventTarget, string, (event: any) => void][] = [
@@ -899,8 +895,7 @@ export function start({ stage, layout, shelf, hint, play }: SeasonHost) {
     [window, 'pointermove', onMove],
     [window, 'pointerdown', onDown],
     [window, 'pointerup', onUp],
-    [window, 'pointercancel', onUp],
-    [window, 'awa-blow', onBlow]
+    [window, 'pointercancel', onUp]
   ]
 
   root.classList.add('awa-snowing')

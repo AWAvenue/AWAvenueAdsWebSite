@@ -4,7 +4,7 @@
 export interface SeasonHost {
   stage: HTMLElement // 画布放这里
   layout: HTMLElement // 首页根元素
-  shelf: HTMLElement // 现况条，可以往上面落东西
+  shelf: HTMLElement // 工具格，可以往上面落东西
   hint: string // 雪人头上冒出来的那句话
   play: (look: number, resume: () => void) => void // 打开小游戏，关掉后调用 resume
 }
