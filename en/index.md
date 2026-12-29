@@ -18,8 +18,8 @@ hero:
       link: /en/Donate
 
 features:
-  - title: Under a thousand rules
-    details: The whole list is under a thousand rules and a few dozen KB. Routers, old phones, and low-power boxes handle it easily.
+  - title: About a thousand rules
+    details: The whole list is about a thousand rules and a few dozen KB. Routers, old phones, and low-power boxes handle it easily.
   - title: Evidence first
     details: A domain is added only with a packet capture or a live test behind it. Looking like an ad is not enough; a false positive is worse than a miss.
   - title: Three categories

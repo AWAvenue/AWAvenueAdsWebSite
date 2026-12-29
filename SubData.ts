@@ -1,5 +1,5 @@
 export type VariantId = 'full' | 'ads' | 'noPrivacy' | 'noUnwelcome'
-export type SourceId = 'cxplay' | 'uura' | 'ghraw' | 'jsdelivr' | 'ghproxy'
+export type SourceId = 'cxplay' | 'uura' | 'ghraw' | 'jsdelivr'
 export type ToolGroup = 'popular' | 'proxy' | 'dns' | 'advanced'
 
 export type SubscriptionTool = {
@@ -191,17 +191,11 @@ export const sources: Array<{
     flat: true,
     domestic: true
   },
-    {
+  {
     id: 'cxplay',
     base: 'https://script.cx.ms/awavenue',
     flat: true,
     domestic: true
-  },
-{
-    id: 'ghproxy',
-    base: 'https://ghfast.top/https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main',
-    flat: false,
-    domestic: false
   }
 ]
 

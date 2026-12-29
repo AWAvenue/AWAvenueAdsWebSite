@@ -208,8 +208,7 @@ const copySets: Record<string, CopySet> = {
       ghraw: { name: 'GitHub Raw · 官方仓库', badge: '官方' },
       uura: { name: '王富贵镜像', badge: '国内推荐' },
       cxplay: { name: 'CXPLAY 镜像', badge: '社区镜像' },
-      jsdelivr: { name: 'jsDelivr', badge: 'CDN，可能晚几小时' },
-      ghproxy: { name: 'ghproxy', badge: 'GitHub 代理' }
+      jsdelivr: { name: 'jsDelivr', badge: 'CDN，可能晚几小时' }
     }
   },
   'zh-TW': {
@@ -244,8 +243,7 @@ const copySets: Record<string, CopySet> = {
       ghraw: { name: 'GitHub Raw · 官方儲存庫', badge: '官方' },
       uura: { name: '王富貴鏡像', badge: '中國大陸推薦' },
       cxplay: { name: 'CXPLAY 鏡像', badge: '社群鏡像站' },
-      jsdelivr: { name: 'jsDelivr', badge: 'CDN，可能晚幾小時' },
-      ghproxy: { name: 'ghproxy', badge: 'GitHub 代理' }
+      jsdelivr: { name: 'jsDelivr', badge: 'CDN，可能晚幾小時' }
     }
   },
   'en-US': {
@@ -280,8 +278,7 @@ const copySets: Record<string, CopySet> = {
       ghraw: { name: 'GitHub Raw · Official repository', badge: 'Official' },
       uura: { name: 'Uura mirror', badge: 'Best in mainland China' },
       cxplay: { name: 'CXPLAY mirror', badge: 'Community mirror' },
-      jsdelivr: { name: 'jsDelivr', badge: 'CDN, may lag a few hours' },
-      ghproxy: { name: 'ghproxy', badge: 'GitHub proxy' }
+      jsdelivr: { name: 'jsDelivr', badge: 'CDN, may lag a few hours' }
     }
   }
 }

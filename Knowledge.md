@@ -49,6 +49,8 @@
 
 `AWAvenue-Ads-Rule-Geosite*.txt`，是 [domain-list-community](https://github.com/v2fly/domain-list-community) 的源文本格式（裸域名与 `full:`），需要自己编译成 `geosite.dat` 才能被 Xray / V2Ray 加载。
 
+不想自己编译的话，用 [elysias123/geosite](https://github.com/elysias123/geosite) 做好的 `geosite.dat`，分类写 `geosite:category-ads-AWAvenueAdsRule`，里面只有秋风广告规则，每天自动更新。
+
 ### AdGuard Replenish 补充规则 {#adguard-replenish}
 
 `AWAvenue-Ads-Rule-Replenish.txt` 是给 AdGuard 用的激进补充列表，只有一个版本。它含有 URL 路径规则，要放进 AdGuard 的[自定义过滤器](./AdGuard.md#android-custom)；放进 AdGuard Home 只有域名部分会生效。

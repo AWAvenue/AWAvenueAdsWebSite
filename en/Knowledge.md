@@ -49,6 +49,8 @@ The builder also offers these formats.
 
 `AWAvenue-Ads-Rule-Geosite*.txt` is source text for [domain-list-community](https://github.com/v2fly/domain-list-community) (bare domains and `full:`). Compile it into `geosite.dat` before Xray or V2Ray can load it.
 
+If you would rather not compile it, use the prebuilt `geosite.dat` from [elysias123/geosite](https://github.com/elysias123/geosite) with `geosite:category-ads-AWAvenueAdsRule`. That category contains AWAvenue only and is updated daily.
+
 ### AdGuard Replenish {#adguard-replenish}
 
 `AWAvenue-Ads-Rule-Replenish.txt` is an aggressive supplementary list for AdGuard, with a single version. It contains URL path rules, so add it as an AdGuard [custom filter](./AdGuard.md#android-custom); in AdGuard Home only its domain rules take effect.

@@ -10,7 +10,7 @@ export type RuleStats = {
   unwelcome: number
 }
 
-const snapshot: RuleStats = { version: '1.7.9', updated: '2026-11-15', ads: 650, privacy: 224, unwelcome: 97 }
+const snapshot: RuleStats = { version: '1.8.0', updated: '2026-12-29', ads: 685, privacy: 235, unwelcome: 98 }
 
 const base = 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Adblock'
 
