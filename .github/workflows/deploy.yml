@@ -68,3 +68,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # EdgeOne 站（doc.awads.cc）自己只在推送时构建；每日定时和手动运行时，用部署钩子通知它一起重建
+  edgeone:
+    if: github.event_name != 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    name: Trigger EdgeOne
+    permissions: {}
+    steps:
+      - name: Call EdgeOne deploy hook
+        env:
+          HOOK: ${{ secrets.EDGEONE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::未配置 EDGEONE_DEPLOY_HOOK，EdgeOne 站本次不会重建"
+            exit 0
+          fi
+          curl -fsS -o /dev/null --retry 3 --max-time 30 -X POST "$HOOK"
