@@ -51,6 +51,8 @@ The builder also offers these formats.
 
 If you would rather not compile it, use the prebuilt `geosite.dat` from [elysias123/geosite](https://github.com/elysias123/geosite) with `geosite:category-ads-AWAvenueAdsRule`. That category contains AWAvenue only and is updated daily.
 
+For an all-in-one collection, use `geosite:category-ads-all` from [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat). It merges several ad lists, including our Ads category.
+
 ### AdGuard Replenish {#adguard-replenish}
 
 `AWAvenue-Ads-Rule-Replenish.txt` is an aggressive supplementary list for AdGuard, with a single version. It contains URL path rules, so add it as an AdGuard [custom filter](./AdGuard.md#android-custom); in AdGuard Home only its domain rules take effect.

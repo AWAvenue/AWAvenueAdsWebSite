@@ -51,6 +51,8 @@
 
 不想自行編譯的話，用 [elysias123/geosite](https://github.com/elysias123/geosite) 做好的 `geosite.dat`，分類寫 `geosite:category-ads-AWAvenueAdsRule`，裡面只有秋風廣告規則，每天自動更新。
 
+想要大而全的合集，用 [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat) 的 `geosite:category-ads-all`，它合併了多家廣告清單，秋風廣告規則的廣告類也在其中。
+
 ### AdGuard Replenish 補充規則 {#adguard-replenish}
 
 `AWAvenue-Ads-Rule-Replenish.txt` 是給 AdGuard 用的激進補充清單，只有一個版本。它含有 URL 路徑規則，要放進 AdGuard 的[自訂過濾器](./AdGuard.md#android-custom)；放進 AdGuard Home 只有網域部分會生效。
