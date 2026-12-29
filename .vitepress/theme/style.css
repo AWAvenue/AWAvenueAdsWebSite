@@ -152,28 +152,41 @@
   filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.18));
 }
 
-/* 同一张天空，虚化后垫在首页底下；往下渐隐到页面底色，正文区不受干扰。 */
+/* 电线杆那张天空，胶片色调；上面平铺一层颗粒，往下渐隐到页面底色。
+   深浅色是同一张照片的两种调色。
+   别加 filter：模糊会把颗粒吃掉，滚动也更费。明暗用 opacity 调。 */
 .Layout.homepage::before {
-  --margin: -20px;
   content: '';
   position: fixed;
-  top: var(--margin);
-  right: var(--margin);
-  bottom: var(--margin);
-  left: var(--margin);
-  background-image: url(./homepage-background-bright.webp);
-  background-size: cover;
+  inset: 0;
+  background-image: url(./grain.webp), url(./homepage-background-bright.webp);
+  background-size: auto, cover;
   background-position: center;
-  opacity: 0.32;
-  filter: blur(10px);
-  -webkit-mask-image: linear-gradient(#000 35%, transparent 96%);
-  mask-image: linear-gradient(#000 35%, transparent 96%);
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 98%);
+  mask-image: linear-gradient(#000 45%, transparent 98%);
 }
 
 .dark .Layout.homepage::before {
-  background-image: url(./homepage-background.webp);
-  opacity: 0.9;
-  filter: blur(10px) brightness(0.62);
+  background-image: url(./grain.webp), url(./homepage-background.webp);
+  opacity: 0.7;
+}
+
+/* 高分屏按物理像素铺颗粒，不然会放大成斑点 */
+@media (min-resolution: 1.5dppx) {
+  .Layout.homepage::before {
+    background-size: 96px, cover;
+  }
+}
+
+.dark .Layout.homepage .main .tagline {
+  color: #c6c8d9;
+}
+
+@media (min-width: 768px) {
+  .Layout.homepage .VPNavBar .VPNavBarSearchButton {
+    background-color: var(--awa-glass);
+  }
 }
 
 .Layout.homepage .VPNavBar:not(.top) {
