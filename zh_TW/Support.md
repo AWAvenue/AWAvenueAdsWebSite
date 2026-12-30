@@ -8,8 +8,6 @@
 
 - Telegram 頻道：[AWAvenue Ads Rule](https://t.me/AWAvenueAdsRule)
 - Telegram 群組：[秋風がく山道](https://t.me/AWAvenueAdsChat)
-- QQ 群聊：[你猜有沒有？](https://youtu.be/dQw4w9WgXcQ)
-- QQ 頻道：[你再猜有沒有？](https://www.ubisoft.com/zh-tw/game/rainbow-six/siege)
 
 交流群組只為使用者交流和回報而設，群內提問並不能保證 100% 解決。**群內禁止發布違規內容，入群後請仔細查看群組簡介和置頂內容。**
 

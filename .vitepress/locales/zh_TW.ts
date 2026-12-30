@@ -4,7 +4,7 @@ import { siteSidebar } from '../tutorials.mjs'
 export default defineConfig({
   lang: 'zh-TW',
   title: '秋風廣告規則',
-  description: '消除所有不良廣告',
+  description: '專注清理中文網路中行動端的流氓廣告，在網路層斷開請求。手機、電視、路由器都能用，訂閱一次，之後自動更新。',
 
   themeConfig: {
     nav: nav(),

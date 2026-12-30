@@ -8,7 +8,7 @@ title: Subscribe
 import SubscribeTool from '../.vitepress/components/subscribe/SubscribeTool.vue'
 </script>
 
-<div class="awa-wrap">
+<main class="awa-wrap">
 
 # Subscribe to AWAvenue Ads Rule
 
@@ -16,4 +16,4 @@ Pick a tool, set the scope, copy the link. Your choices stay in the address bar,
 
 <SubscribeTool share />
 
-</div>
+</main>

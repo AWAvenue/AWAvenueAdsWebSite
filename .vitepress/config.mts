@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import locales from './locales'
 import { tokenizeSearch } from './search-tokenizer.mjs'
+import { describe, origin, shareTags, writeRobots } from './seo'
 
 const component = (path: string) => fileURLToPath(new URL(`./components/${path}`, import.meta.url))
 
@@ -11,8 +12,9 @@ export default defineConfig({
   locales: locales.locales, // 国际化配置
   srcExclude: ['README.md'], // 排除 README.md 文件
   head: [
-    // 浏览器界面的颜色；切到浅色时由 SiteHeader.vue 改
-    ['meta', { name: 'theme-color', content: '#101418' }],
+    // 浏览器界面的颜色；手动切换深浅色时由 SiteHeader.vue 改。media 要写在最前面，VitePress 按第一个属性去重
+    ['meta', { media: '(prefers-color-scheme: light)', name: 'theme-color', content: '#f8f7f5' }],
+    ['meta', { media: '(prefers-color-scheme: dark)', name: 'theme-color', content: '#101418' }],
     // 谷歌分析 (Google Analytics) 代码
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-N86HQ8Z06L' }],
     [
@@ -99,11 +101,20 @@ export default defineConfig({
       }
     }
   },
-  // 首页标题用的手写字体很小，提前下载，免得先闪一下系统字体
-  transformHead({ page, assets }) {
-    const font = assets.find(file => /zhufeng\.[\w-]+\.woff2$/.test(file))
-    if (font && /(^|\/)index\.html$/.test(page)) return [['link', { rel: 'preload', href: font, as: 'font', type: 'font/woff2', crossorigin: '' }]]
+  // 首页大标题的字体提前下载，免得先闪一下系统字体。中文是竹风体，英文是思源宋体的拉丁部分
+  transformHead(context) {
+    const { page, assets } = context
+    const tags = shareTags(context)
+    const name = page.startsWith('en/') ? 'song-latin' : 'zhufeng'
+    const font = /(^|\/)index\.md$/.test(page) && assets.find(file => file.includes(`/${name}.`))
+    if (font) tags.push(['link', { rel: 'preload', href: font, as: 'font', type: 'font/woff2', crossorigin: '' }])
+    return tags
   },
+  transformPageData: describe,
+  // Cloudflare 的 Rocket Loader 会把脚本推迟到首次绘制之后，深色访客会先看到一下白底；这个属性让它别碰
+  transformHtml: html => html.replaceAll('<script', '<script data-cfasync="false"'),
+  sitemap: { hostname: origin },
+  buildEnd: writeRobots,
   vite: {
     resolve: {
       // 页首和页尾换成自己的，其余沿用默认主题：https://vitepress.dev/guide/extending-default-theme#overriding-internal-components

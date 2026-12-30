@@ -4,7 +4,7 @@ import { siteSidebar } from '../tutorials.mjs'
 export default defineConfig({
   lang: 'en-US',
   title: 'AWAvenue Ads Rule',
-  description: 'Eliminate all malicious ads',
+  description: 'Clears rogue ads out of Chinese mobile apps by cutting their requests at the network layer. Works on phones, TVs and routers.',
 
   themeConfig: {
     nav: nav(),

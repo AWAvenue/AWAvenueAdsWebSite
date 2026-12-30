@@ -167,36 +167,12 @@ export const tools: SubscriptionTool[] = [
   }
 ]
 
-export const sources: Array<{
-  id: SourceId
-  base: string
-  flat: boolean
-  domestic: boolean
-}> = [
-  {
-    id: 'ghraw',
-    base: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main',
-    flat: false,
-    domestic: false
-  },
-  {
-    id: 'jsdelivr',
-    base: 'https://gcore.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main',
-    flat: false,
-    domestic: false
-  },
-  {
-    id: 'uura',
-    base: 'https://cdn.uura.cn/AWAvenue',
-    flat: true,
-    domestic: true
-  },
-  {
-    id: 'cxplay',
-    base: 'https://script.cx.ms/awavenue',
-    flat: true,
-    domestic: true
-  }
+// 顺序就是页面上的顺序：官方仓库在前，然后是国内能直连的镜像，jsDelivr 有缓存延迟放最后
+export const sources: Array<{ id: SourceId; base: string; flat: boolean }> = [
+  { id: 'ghraw', base: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main', flat: false },
+  { id: 'uura', base: 'https://cdn.uura.cn/AWAvenue', flat: true },
+  { id: 'cxplay', base: 'https://script.cx.ms/awavenue', flat: true },
+  { id: 'jsdelivr', base: 'https://gcore.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main', flat: false }
 ]
 
 export function getTool(toolId: string) {

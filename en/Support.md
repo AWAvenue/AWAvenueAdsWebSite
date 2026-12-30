@@ -8,8 +8,6 @@ Announcements go to the Telegram channel first, so that's the one to follow.
 
 - Telegram channel: [AWAvenue Ads Rule](https://t.me/AWAvenueAdsRule)
 - Telegram group: [秋風がく山道](https://t.me/AWAvenueAdsChat)
-- QQ group chat: [Guess if there is one?](https://youtu.be/dQw4w9WgXcQ)
-- QQ channel: [Guess again?](https://www.ubisoft.com/zh-tw/game/rainbow-six/siege)
 
 The group is there for users to talk and give feedback; not every question will get a solution. **Prohibited content is not allowed in the group. Please read the group description and the pinned messages after joining.**
 

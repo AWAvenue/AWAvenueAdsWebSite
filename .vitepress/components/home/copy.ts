@@ -14,6 +14,7 @@ export type HomeCopy = {
   limits: { title: string; rows: Array<{ name: string; text: string }> }
   fame: string
   trouble: { title: string; body: string; more: string; problems: Problem[] }
+  donate: { title: string; body: string; go: string }
   end: string
 }
 
@@ -23,15 +24,15 @@ export const copies: Record<LocaleKey, HomeCopy> = {
     hero: {
       name: '秋风广告规则',
       say: '干掉所有无良广告',
-      lede: '一份一千条左右的域名规则，在网络层断开广告请求。手机、电视、路由器都能用，订阅一次，此后自动更新。',
-      subscribe: '取得订阅链接',
+      lede: '专注清理中文网络中移动端的流氓广告，在网络层断开请求。手机、电视、路由器都能用，订阅一次，此后自动更新。',
+      subscribe: '订阅规则',
       guides: '查看教程',
       stamp: '规则上次更新的日期',
       stampUnit: '条'
     },
     cut: {
       title: '广告从哪里来，就在哪里断开',
-      body: 'App 里的广告要先联网取素材。秋风广告规则收录了这些素材、竞价与上报用的域名，过滤工具照着名单拒绝连接，广告便加载不出来。'
+      body: '摇一摇、牛皮癣、未经允许就私自下载几十兆素材的，统统算无良广告。它们都要先联网，过滤工具照着秋风广告规则的名单拒绝连接，广告便加载不出来。'
     },
     subscribe: { title: '订阅规则', body: '选工具，定范围，复制链接。三步都在这里，不用来回翻页。' },
     print: { title: '整份规则，一页就能印完', body: count => `一段墨就是一条规则，${count} 条全在这里，只有几十 KB。旧手机、低配路由器都带得动。` },
@@ -54,7 +55,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         { name: '只是名字像广告的域名', text: '没有抓包或实测证据就不收，宁漏勿杀' }
       ]
     },
-    fame: '也是 AdGuard Chinese Filter、anti-AD 等过滤列表的上游。',
+    fame: '也是众多优秀广告规则与相关项目的上游。',
     trouble: {
       title: '出了问题，照着查',
       body: '大多数情况两三步就能定位。仍未解决再提交反馈，附上域名与复现步骤。',
@@ -85,22 +86,23 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         }
       ]
     },
+    donate: { title: '规则免费，捐赠随缘', body: '抓域名、测拦截、写教程，都要花时间。觉得好用，就请我们喝杯咖啡吧。', go: '前往捐赠' },
     end: '山路尽头的积云，也就是 logo 里的那片天空'
   },
   zh_TW: {
     road: { scene: '傍晚的鄉間小路，電線杆和路燈', lamp: '開關路燈（切換深淺色）' },
     hero: {
       name: '秋風廣告規則',
-      say: '消除所有不良廣告',
-      lede: '一份約一千條的網域規則，在網路層斷開廣告請求。手機、電視、路由器都能用，訂閱一次，之後自動更新。',
-      subscribe: '取得訂閱連結',
+      say: '消除所有無良廣告',
+      lede: '專注清理中文網路中行動端的流氓廣告，在網路層斷開請求。手機、電視、路由器都能用，訂閱一次，之後自動更新。',
+      subscribe: '訂閱規則',
       guides: '查看教學',
       stamp: '規則上次更新的日期',
       stampUnit: '條'
     },
     cut: {
       title: '廣告從哪裡來，就在哪裡斷開',
-      body: '應用程式裡的廣告要先連網取素材。秋風廣告規則收錄了這些素材、競價與回傳用的網域，過濾工具照著名單拒絕連線，廣告便載入不出來。'
+      body: '搖一搖、牛皮癬、未經允許就私自下載幾十 MB 素材的，統統算無良廣告。它們都要先連網，過濾工具照著秋風廣告規則的名單拒絕連線，廣告便載入不出來。'
     },
     subscribe: { title: '訂閱規則', body: '選工具，定範圍，複製連結。三步都在這裡，不用來回翻頁。' },
     print: { title: '整份規則，一頁就能印完', body: count => `一段墨就是一條規則，${count} 條全在這裡，只有幾十 KB。舊手機、低階路由器都帶得動。` },
@@ -123,7 +125,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         { name: '只是名字像廣告的網域', text: '沒有封包擷取或實測證據就不收，寧漏勿殺' }
       ]
     },
-    fame: '也是 AdGuard Chinese Filter、anti-AD 等過濾清單的上游。',
+    fame: '也是眾多優秀廣告規則與相關專案的上游。',
     trouble: {
       title: '出了問題，照著查',
       body: '大多數情況兩三步就能找到原因。仍未解決再回報，附上網域與重現步驟。',
@@ -154,6 +156,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         }
       ]
     },
+    donate: { title: '規則免費，捐贈隨緣', body: '抓網域、測攔截、寫教學，都要花時間。覺得好用，就請我們喝杯咖啡吧。', go: '前往捐贈' },
     end: '山路盡頭的積雲，也就是 logo 裡的那片天空'
   },
   en: {
@@ -161,15 +164,15 @@ export const copies: Record<LocaleKey, HomeCopy> = {
     hero: {
       name: 'AWAvenue Ads Rule',
       say: 'Eliminate all malicious ads',
-      lede: 'About a thousand domain rules that cut ad requests off at the network layer. They work on phones, TVs and routers. Subscribe once, and updates arrive on their own.',
-      subscribe: 'Get the link',
+      lede: 'Clears rogue ads out of Chinese mobile apps by cutting their requests at the network layer. Works on phones, TVs and routers. Subscribe once, and updates arrive on their own.',
+      subscribe: 'Get the rules',
       guides: 'Read the guides',
       stamp: 'Date of the last rule update',
       stampUnit: 'rules'
     },
     cut: {
       title: 'Cut the ad off where it comes from',
-      body: 'An ad inside an app has to fetch its creative first. AWAvenue Ads Rule lists the domains used for creatives, bidding and reporting. Your filter refuses those connections, and the ad never loads.'
+      body: 'Shake-to-open ads, ads plastered everywhere, ads that quietly download tens of megabytes: all malicious. They need the network first. Your filter checks AWAvenue Ads Rule, refuses the connection, and the ad never loads.'
     },
     subscribe: { title: 'Subscribe', body: 'Pick a tool, set the scope, copy the link. All three steps are right here.' },
     print: {
@@ -195,7 +198,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         { name: 'Domains that only look like ads', text: 'No packet capture or live test, no entry. A miss beats a false positive' }
       ]
     },
-    fame: 'Also an upstream of AdGuard Chinese Filter, anti-AD and other filter lists.',
+    fame: 'Also an upstream of many excellent ad-blocking lists and related projects.',
     trouble: {
       title: 'If something goes wrong',
       body: 'Two or three steps usually find the cause. If not, send a report with the domain and how to reproduce it.',
@@ -226,6 +229,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         }
       ]
     },
+    donate: { title: 'Free rules, optional coffee', body: 'Capturing domains, testing blocks and writing guides all take time. If the rules help you, buy us a coffee.', go: 'Donate' },
     end: 'Cumulus over the end of a mountain road, the sky in our logo'
   }
 }

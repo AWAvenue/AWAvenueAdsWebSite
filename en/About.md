@@ -1,8 +1,18 @@
 # About AWAvenue Ads Rule
 
-AWAvenue Ads Rule (秋风广告规则) is a list of domain rules that cuts ad requests at the network level. It's a personal project, maintained at leisure; issues and pull requests are welcome. It is also an upstream of AdGuard Chinese Filter, anti-AD, and other filter lists.
+AWAvenue Ads Rule (秋风广告规则) is a list of domain rules that cuts ad requests at the network level. It is also an upstream of many excellent ad-blocking lists and related projects. It's a personal project, maintained at leisure; issues are welcome.
 
 <SiteStatus />
+
+## What we focus on {#focus}
+
+The list is mostly about clearing rogue ads out of mobile apps on the Chinese internet. What makes an ad rogue?
+
+- **Shake to open**: tilt the phone slightly and it throws you into another app.
+- **Plastered everywhere**: launch screens, pop-ups, feeds, the end of every article.
+- **Silent downloads**: fetching several or even tens of megabytes of ad creatives without asking.
+
+These and the rest of their kind are what we call malicious ads.
 
 ## What gets listed {#criteria}
 
@@ -34,7 +44,7 @@ To submit a domain, use the [domain contribution template](https://github.com/TG
 
 ## More
 
+- [Donate](./Donate.md): the rules are free, the coffee is optional
 - [Community and feedback](./Support.md): the Telegram channel, the group, and what to know before opening an issue
 - [Thanks](./Thank.md): people and organizations who have helped
-- [Donate](./Donate.md): Afdian, USDT, and the list of supporters
 - [Usage and licensing](./Protocol.md): rules under GPLv3, original documentation under CC BY-NC-SA 4.0

@@ -120,8 +120,14 @@ li a:hover {
     grid-template-columns: 1fr 1fr;
   }
 
-  .columns > p {
+  .columns > :is(p, div:last-child) {
     grid-column: 1 / -1;
+  }
+
+  .columns > div:last-child ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
   }
 
   .legal span:last-child {

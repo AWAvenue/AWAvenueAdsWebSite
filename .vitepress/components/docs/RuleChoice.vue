@@ -40,10 +40,10 @@ const fill = () => {
 
 onMounted(async () => {
   if (props.tool) return
+  watch([variant, () => choice.source], fill) // 写在 await 前面，离开页面时才会跟着停
   await nextTick()
   collect()
   fill()
-  watch([variant, () => choice.source], fill)
 })
 </script>
 

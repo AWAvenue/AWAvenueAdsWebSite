@@ -47,7 +47,7 @@ watch(
 )
 
 // 手机浏览器地址栏跟着纸色或夜色走
-const tint = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#101418' : '#f8f7f5')
+const tint = () => document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute('content', isDark.value ? '#101418' : '#f8f7f5'))
 watch(isDark, tint)
 
 onMounted(() => {
@@ -186,8 +186,9 @@ nav a[aria-current] {
   opacity: 1;
 }
 
+/* 用背景画线：外阴影在 1.5 倍这类屏幕上会从侧边漏出一条 */
 nav a[aria-current] {
-  box-shadow: 0 1px 0 currentColor;
+  background: linear-gradient(currentColor, currentColor) bottom / 100% 1px no-repeat;
 }
 
 .tools {

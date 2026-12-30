@@ -8,7 +8,7 @@ title: 订阅规则
 import SubscribeTool from './.vitepress/components/subscribe/SubscribeTool.vue'
 </script>
 
-<div class="awa-wrap">
+<main class="awa-wrap">
 
 # 订阅秋风广告规则
 
@@ -16,4 +16,4 @@ import SubscribeTool from './.vitepress/components/subscribe/SubscribeTool.vue'
 
 <SubscribeTool share />
 
-</div>
+</main>

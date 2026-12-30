@@ -49,12 +49,12 @@ function readHash() {
   if (anchors.includes(name)) pick(name)
 }
 
-const copied = ref(false)
-let copiedTimer: ReturnType<typeof setTimeout> | undefined
+const state = ref<'idle' | 'copied' | 'failed'>('idle')
+let stateTimer: ReturnType<typeof setTimeout> | undefined
 async function take() {
-  copied.value = await copyText(lines.value.join('\n') + '\n')
-  clearTimeout(copiedTimer)
-  copiedTimer = setTimeout(() => (copied.value = false), 1800)
+  state.value = (await copyText(lines.value.join('\n') + '\n')) ? 'copied' : 'failed'
+  clearTimeout(stateTimer)
+  stateTimer = setTimeout(() => (state.value = 'idle'), state.value === 'copied' ? 1800 : 6000)
 }
 
 onMounted(() => {
@@ -73,7 +73,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   removeEventListener('hashchange', readHash)
   clearTimeout(changedTimer)
-  clearTimeout(copiedTimer)
+  clearTimeout(stateTimer)
 })
 </script>
 
@@ -87,8 +87,9 @@ onBeforeUnmount(() => {
     <pre tabindex="0"><code><span v-for="(line, i) in lines" :key="i" :class="{ changed: changed.includes(i) }">{{ parts(line)[0] }}<i>{{ parts(line)[1] }}</i>{{ parts(line)[2] }}{{ '\n' }}</span></code></pre>
     <div class="foot">
       <span>{{ names.plans[variant] }} · {{ total }} {{ names.unit }}</span>
-      <button type="button" @click="take">{{ copied ? names.copied : copy.copyConfig }}</button>
-      <span class="awa-sr" role="status">{{ copied ? names.copied : '' }}</span>
+      <button type="button" @click="take">{{ state === 'copied' ? names.copied : copy.copyConfig }}</button>
+      <span class="awa-sr" role="status">{{ state === 'copied' ? names.copied : '' }}</span>
+      <p v-if="state === 'failed'" role="alert">{{ copy.copyFailed }}</p>
     </div>
   </div>
 </template>
@@ -138,11 +139,17 @@ pre .changed i {
 
 .foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
   padding: 12px 18px;
   color: var(--awa-soft);
   font-size: 14px;
+}
+
+.foot p {
+  width: 100%;
+  margin: 0;
 }
 
 .foot button {

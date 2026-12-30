@@ -39,10 +39,11 @@ function pickTool(name: string) {
 const storageKey = 'awa-sub'
 let restored = false
 
-/** 首次挂载时调用：先读地址栏，再读本机记录。 */
+/** 挂载时调用：先读本机记录，再读地址栏。 */
 export function restoreChoice() {
   const params = new URLSearchParams(location.search)
-  if (!restored) {
+  const arriving = !restored
+  if (arriving) {
     restored = true
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null') ?? { format: localStorage.getItem('awa-sub-tool') }
@@ -54,7 +55,9 @@ export function restoreChoice() {
     } catch {}
   }
   const tool = params.get('tool')
-  if (tool && pickTool(tool)) {
+  if (!tool || !pickTool(tool)) return
+  // 别人发来的链接照它的范围；站内点过来的只指定工具，访客已经选好的范围不动
+  if (arriving || params.has('privacy') || params.has('unwelcome')) {
     choice.privacy = params.get('privacy') !== 'keep'
     choice.unwelcome = params.get('unwelcome') !== 'keep'
   }

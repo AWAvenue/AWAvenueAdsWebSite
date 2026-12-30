@@ -55,9 +55,9 @@ const guideGroups = [
 
 const aboutPages = [
   { id: 'About', labels: ['关于本项目', 'About the project', '關於本專案'] },
+  { id: 'Donate', labels: ['捐赠', 'Donate', '捐贈'] },
   { id: 'Support', labels: ['交流与反馈', 'Community and feedback', '交流與回報'] },
   { id: 'Thank', labels: ['鸣谢', 'Thanks', '感謝名單'] },
-  { id: 'Donate', labels: ['捐赠', 'Donate', '捐贈'] },
   { id: 'Protocol', labels: ['使用说明与许可', 'Usage and licensing', '使用說明與授權'] }
 ]
 

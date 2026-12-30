@@ -21,7 +21,7 @@ export const copies: Record<LocaleKey, SiteCopy> = {
     nav: '主导航',
     theme: '开关路灯（切换深浅色）',
     language: '切换语言',
-    about: '秋风广告规则（AWAvenue-Ads-Rule）。个人项目，随缘维护，欢迎 Issue 与 PR。',
+    about: '秋风广告规则（AWAvenue-Ads-Rule）属于个人项目，随缘维护，欢迎 Issue。',
     columns: [
       {
         title: '使用',
@@ -42,9 +42,9 @@ export const copies: Record<LocaleKey, SiteCopy> = {
       {
         title: '项目',
         links: [
+          { text: '捐赠', link: '/Donate.html' },
           { text: '收录标准', link: '/About.html#criteria' },
           { text: '更新日志', link: `${repo}/blob/main/assets/README_Update.md` },
-          { text: '捐赠', link: '/Donate.html' },
           { text: '鸣谢', link: '/Thank.html' }
         ]
       }
@@ -57,7 +57,7 @@ export const copies: Record<LocaleKey, SiteCopy> = {
     nav: '主選單',
     theme: '開關路燈（切換深淺色）',
     language: '切換語言',
-    about: '秋風廣告規則（AWAvenue-Ads-Rule）。個人專案，隨緣維護，歡迎 Issue 與 PR。',
+    about: '秋風廣告規則（AWAvenue-Ads-Rule）屬於個人專案，隨緣維護，歡迎 Issue。',
     columns: [
       {
         title: '使用',
@@ -78,9 +78,9 @@ export const copies: Record<LocaleKey, SiteCopy> = {
       {
         title: '專案',
         links: [
+          { text: '捐贈', link: '/Donate.html' },
           { text: '收錄標準', link: '/About.html#criteria' },
           { text: '更新日誌', link: `${repo}/blob/main/assets/README_Update.md` },
-          { text: '捐贈', link: '/Donate.html' },
           { text: '感謝名單', link: '/Thank.html' }
         ]
       }
@@ -93,7 +93,7 @@ export const copies: Record<LocaleKey, SiteCopy> = {
     nav: 'Main navigation',
     theme: 'Switch the street lamp (light or dark theme)',
     language: 'Change language',
-    about: '秋风广告规则 (AWAvenue-Ads-Rule). A personal project, maintained at leisure. Issues and pull requests are welcome.',
+    about: '秋风广告规则 (AWAvenue-Ads-Rule) is a personal project, maintained at leisure. Issues are welcome.',
     columns: [
       {
         title: 'Use',
@@ -114,9 +114,9 @@ export const copies: Record<LocaleKey, SiteCopy> = {
       {
         title: 'Project',
         links: [
+          { text: 'Donate', link: '/Donate.html' },
           { text: 'What gets listed', link: '/About.html#criteria' },
           { text: 'Changelog', link: `${repo}/blob/main/assets/README_Update.md` },
-          { text: 'Donate', link: '/Donate.html' },
           { text: 'Thanks', link: '/Thank.html' }
         ]
       }

@@ -26,7 +26,6 @@ const single = computed(() => choice.format === 'adguardReplenish')
 const link = computed(() => linkOf(choice.format))
 const guide = computed(() => path(guideOf(card.value, choice.format)))
 const steps = computed(() => importOf(copy.value, choice.card, choice.format))
-const orderedSources = computed(() => [sources[0], ...sources.slice(1).sort((a, b) => Number(b.domestic) - Number(a.domestic))])
 const isOn = (kind: Kind) => kind === 'ads' || choice[kind]
 
 // 条数滚到新值
@@ -112,6 +111,8 @@ let themeWatcher: MutationObserver | undefined
 
 onMounted(() => {
   restoreChoice()
+  // 带着选择进来的，地址栏先补齐，直接复制就能发给别人
+  if (props.share && (location.search || choice.card !== 'adguard' || !choice.privacy || !choice.unwelcome)) shareChoice()
   watch(
     choice,
     () => {
@@ -224,7 +225,7 @@ onBeforeUnmount(() => {
         <p v-if="state === 'failed'" class="failed" role="alert">{{ copy.copyFailed }}</p>
         <span class="awa-sr" role="status">{{ state === 'copied' ? copy.copied : '' }}</span>
         <div class="awa-seg" role="group" :aria-label="copy.sourceLabel">
-          <button v-for="source in orderedSources" :key="source.id" type="button" :aria-pressed="source.id === choice.source" @click="choice.source = source.id">
+          <button v-for="source in sources" :key="source.id" type="button" :aria-pressed="source.id === choice.source" @click="choice.source = source.id">
             {{ copy.sources[source.id] }}
           </button>
         </div>
@@ -287,6 +288,7 @@ onBeforeUnmount(() => {
   background: var(--awa-bg);
   font-size: 14px;
   line-height: 1.3;
+  word-break: keep-all;
   transition: background-color 0.2s;
 }
 
@@ -390,6 +392,7 @@ onBeforeUnmount(() => {
   color: var(--awa-soft);
   font-size: 13px;
   line-height: 1.45;
+  word-break: keep-all;
 }
 
 .switch.off :is(em, b) {
@@ -473,6 +476,7 @@ onBeforeUnmount(() => {
   gap: 16px;
   padding: 28px 30px 26px;
   background: var(--awa-rise);
+  word-break: keep-all;
 }
 
 .next h3 {
@@ -531,8 +535,11 @@ onBeforeUnmount(() => {
     margin: 0;
   }
 
+  /* 名字有一行有两行，图标从上沿对齐才在一条线上 */
   .picks button {
     height: 104px;
+    align-content: start;
+    padding-top: 13px;
     font-size: 12px;
   }
 

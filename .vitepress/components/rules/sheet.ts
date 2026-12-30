@@ -43,15 +43,16 @@ const sameTail = (a: number[], b: number[]) => {
   return true
 }
 
-/** 去掉协议、路径、端口和 AdGuard 语法，只留域名。 */
-export const cleanDomain = (text: string) =>
-  text
-    .trim()
+/** 从粘贴的一行里找出域名：网址、日志、hosts、AdGuard、Clash、Dnsmasq 的写法都认，中文句号当点。 */
+export function cleanDomain(text: string) {
+  const parts = text
     .toLowerCase()
-    .replace(/^\|\||\^.*$/g, '')
-    .replace(/^\w+:\/\//, '')
-    .replace(/[/:?#].*$/, '')
-    .replace(/^\.+|\.+$/g, '')
+    .replace(/[。．]/g, '.')
+    .split(/[\s,|^$@/:?#="'`;]+/)
+    .map(part => part.replace(/^[*+.-]+|[*+.-]+$/g, ''))
+    .filter(Boolean)
+  return parts.find(part => /\.[^.\d][^.]*$/.test(part)) ?? parts[0] ?? ''
+}
 
 export type Answer = { hit?: { rule: Rule; by: string }; near: Rule[] }
 

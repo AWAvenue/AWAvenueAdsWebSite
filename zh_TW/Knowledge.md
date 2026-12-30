@@ -57,7 +57,7 @@ outline: [2, 3]
 
 <RuleLink tool="smartdns" />
 
-內容是 `address /網域/#`，用 `conf-file` 引入。它是設定片段，不能當成 `domain-set` 的純網域清單。參閱 [SmartDNS 設定說明](https://pymumu.github.io/smartdns/config/)。
+內容是 `address /網域/#`，用 `conf-file` 引入。它是設定片段，不能當成 `domain-set` 的純網域清單。參閱 [SmartDNS 設定說明](https://smartdns.github.io/smartdns/configuration/)。
 
 ### RouterOS AdList {#routeros-adlist}
 

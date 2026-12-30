@@ -3,7 +3,7 @@ import { siteSidebar } from '../tutorials.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
-  description: '干掉所有无良广告',
+  description: '专注清理中文网络中移动端的流氓广告，在网络层断开请求。手机、电视、路由器都能用，订阅一次，此后自动更新。',
 
   themeConfig: {
     nav: nav(),

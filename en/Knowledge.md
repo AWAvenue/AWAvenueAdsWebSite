@@ -57,7 +57,7 @@ The file contains `address=/domain/#` lines. Drop it into dnsmasq's `conf-dir` o
 
 <RuleLink tool="smartdns" />
 
-The file contains `address /domain/#` lines; include it with `conf-file`. It is a config fragment, not a plain domain list for `domain-set`. See the [SmartDNS configuration](https://pymumu.github.io/smartdns/config/).
+The file contains `address /domain/#` lines; include it with `conf-file`. It is a config fragment, not a plain domain list for `domain-set`. See the [SmartDNS configuration](https://smartdns.github.io/smartdns/en/configuration/).
 
 ### RouterOS AdList {#routeros-adlist}
 

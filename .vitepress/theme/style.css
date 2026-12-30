@@ -170,6 +170,7 @@ body {
   background-image: url('./grain.webp');
 }
 
+/* keep-all：中文只在标点处换行，不把一个词拆到两行。只给标题和短句用，长段落会参差 */
 h1,
 h2,
 h3 {
@@ -177,6 +178,7 @@ h3 {
   font-weight: 600;
   line-height: 1.3;
   text-wrap: balance;
+  word-break: keep-all;
 }
 
 h2 {
@@ -231,6 +233,7 @@ h2 {
 .awa-head p {
   color: var(--awa-soft);
   text-wrap: balance;
+  word-break: keep-all;
 }
 
 .awa-btn {
@@ -590,6 +593,7 @@ h2 {
   line-height: 1.5;
   text-decoration: none;
   white-space: normal;
+  word-break: keep-all;
 }
 
 .VPDocAsideOutline .outline-link.active {
@@ -761,6 +765,7 @@ h2 {
 
 .vp-doc td:first-child {
   font-weight: 600;
+  word-break: keep-all;
 }
 
 .vp-doc div[class*='language-'],
@@ -862,6 +867,7 @@ h2 {
   margin: 0;
   border-bottom: 1px solid var(--awa-hair);
   padding: 12px 0;
+  word-break: keep-all;
 }
 
 .vp-doc .guides ul {
@@ -911,6 +917,17 @@ h2 {
   .vp-doc .sponsors {
     grid-template-columns: minmax(0, 360px);
   }
+}
+
+/* 收款地址要看得到全部，好核对 */
+.vp-doc .address code {
+  padding-right: 64px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.vp-doc .address .lang {
+  display: none;
 }
 
 /* 截图跟着它说明的步骤走 */
@@ -993,6 +1010,7 @@ h2 {
   margin: 12px 0 36px;
   color: var(--awa-soft);
   font-size: 17px;
+  word-break: keep-all;
 }
 
 /**
