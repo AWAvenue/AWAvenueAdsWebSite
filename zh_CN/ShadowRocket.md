@@ -1,6 +1,10 @@
+---
+title: Shadowrocket（小火箭）去广告模块与规则
+---
+
 # Shadowrocket
 
-作为模块接入。模块只有域名拦截规则，不需要证书或 MitM。
+把秋风广告规则作为去广告模块接入 Shadowrocket（小火箭）。模块只有域名拦截规则，不需要证书或 MitM。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>模块</dd></div>

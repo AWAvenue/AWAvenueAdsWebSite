@@ -1,6 +1,10 @@
+---
+title: Quantumult X（圈X）去廣告分流規則
+---
+
 # Quantumult X
 
-當成遠端分流資源接入，命中的請求交給 reject。
+把秋風廣告規則當成遠端分流資源接入 Quantumult X（圈X），命中的請求交給 reject。
 
 <dl class="spec">
   <div><dt>類型</dt><dd>分流資源，不是重寫</dd></div>

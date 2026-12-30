@@ -1,7 +1,7 @@
 ---
 layout: page
 pageClass: subscription-page
-title: Subscribe
+title: Blocklist subscription links for AdGuard, Clash, hosts and more
 ---
 
 <script setup>

@@ -1,3 +1,7 @@
+---
+title: 'Troubleshooting: ads still showing, or something broke'
+---
+
 <script setup>
 import DomainCheck from '../.vitepress/components/rules/DomainCheck.vue'
 </script>

@@ -1,6 +1,10 @@
+---
+title: MosDNS v5 ad-blocking domain list
+---
+
 # MosDNS
 
-Load the list with `domain_set` and answer matches with NXDOMAIN. This is the YAML syntax for upstream v5. Router plugin builds usually generate their own config; use the plugin's custom rule entry so updates don't overwrite your changes.
+Load AWAvenue Ads Rule in MosDNS with `domain_set` and answer matches with NXDOMAIN. This is the YAML syntax for upstream v5. Router plugin builds usually generate their own config; use the plugin's custom rule entry so updates don't overwrite your changes.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Domain list</dd></div>

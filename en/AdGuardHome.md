@@ -1,6 +1,10 @@
+---
+title: AdGuard Home blocklist setup
+---
+
 # AdGuard Home
 
-Filter DNS on a router, NAS, or server, and every device behind it is covered without installing an app. Not set up yet? Start with the [official getting-started guide](https://adguard-dns.io/kb/adguard-home/getting-started/).
+Add AWAvenue Ads Rule to AdGuard Home to filter DNS on a router, NAS, or server, and every device behind it is covered without installing an app. Not set up yet? Start with the [official getting-started guide](https://adguard-dns.io/kb/adguard-home/getting-started/).
 
 <dl class="spec">
   <div><dt>Type</dt><dd>DNS blocklist</dd></div>

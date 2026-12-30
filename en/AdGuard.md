@@ -1,3 +1,7 @@
+---
+title: AdGuard ad-blocking list setup
+---
+
 # AdGuard
 
 Add AWAvenue Ads Rule to AdGuard's DNS filters. HTTPS filtering isn't needed.

@@ -1,7 +1,7 @@
 ---
 layout: page
 pageClass: subscription-page
-title: 订阅规则
+title: 广告规则订阅链接：AdGuard、Clash、hosts 等
 ---
 
 <script setup>

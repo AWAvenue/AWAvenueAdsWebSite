@@ -1,6 +1,10 @@
+---
+title: Shadowrocket ad-blocking module
+---
+
 # Shadowrocket
 
-Add it as a module. The module only has domain block rules; no certificate or MitM needed.
+Add AWAvenue Ads Rule to Shadowrocket as an ad-blocking module. The module only has domain block rules; no certificate or MitM needed.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Module</dd></div>

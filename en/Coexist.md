@@ -1,6 +1,10 @@
+---
+title: Run AdGuard alongside Clash or another proxy on Android
+---
+
 # Android coexistence
 
-Let AdGuard and a proxy client each do their job on the same phone.
+Let AdGuard and a proxy client such as Clash or sing-box each do their job on the same phone.
 
 ## Why they conflict {#vpn}
 

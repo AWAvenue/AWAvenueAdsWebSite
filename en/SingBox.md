@@ -1,6 +1,10 @@
+---
+title: sing-box ad-blocking rule set
+---
+
 # sing-box
 
-Add it as a remote rule set and reject ad domains at the DNS level. On GUI clients, check the bundled core version first.
+Add AWAvenue Ads Rule to sing-box as a remote rule set and reject ad domains at the DNS level. On GUI clients, check the bundled core version first.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Remote rule set</dd></div>

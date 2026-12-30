@@ -1,10 +1,14 @@
+---
+title: 排障：广告还在、误拦截怎么办
+---
+
 <script setup>
 import DomainCheck from '../.vitepress/components/rules/DomainCheck.vue'
 </script>
 
 # 排障
 
-大多数情况两三步就能定位：先看日志，再查域名，最后对照症状。
+广告还在，或者某个功能不能用了？大多数情况两三步就能定位：先看日志，再查域名，最后对照症状。
 
 ## 查域名 {#lookup}
 

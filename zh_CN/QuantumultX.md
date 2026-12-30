@@ -1,6 +1,10 @@
+---
+title: Quantumult X（圈X）去广告分流规则
+---
+
 # Quantumult X
 
-作为远程分流资源接入，命中的请求交给 reject。
+把秋风广告规则作为远程分流资源接入 Quantumult X（圈X），命中的请求交给 reject。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>分流资源，不是重写</dd></div>

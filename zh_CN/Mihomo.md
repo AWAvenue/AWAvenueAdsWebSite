@@ -1,6 +1,10 @@
+---
+title: Clash / Mihomo 去广告规则集订阅教程
+---
+
 # Clash / Mihomo
 
-把秋风广告规则作为规则集接入，命中的请求直接拒绝。适用于 Mihomo 内核的客户端。
+把秋风广告规则作为去广告规则集接入 Clash / Mihomo，命中的请求直接拒绝。适用于 Mihomo 内核的客户端。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>规则集，不是代理订阅</dd></div>

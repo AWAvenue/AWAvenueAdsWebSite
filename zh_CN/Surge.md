@@ -1,6 +1,10 @@
+---
+title: Surge / Surfboard 去广告规则与模块
+---
+
 # Surge / Surfboard
 
-三种方式**选一种**，不要重复导入。用的是别人托管、不能编辑的配置，选模块最省事。
+在 Surge 或 Surfboard 里用秋风广告规则去广告，三种方式**选一种**，不要重复导入。用的是别人托管、不能编辑的配置，选模块最省事。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>规则集，或模块</dd></div>

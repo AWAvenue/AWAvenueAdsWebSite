@@ -1,6 +1,10 @@
+---
+title: AdGuard Home 廣告過濾規則訂閱教學
+---
+
 # AdGuard Home
 
-在路由器、NAS 或伺服器上過濾 DNS，接上它的裝置都不用再裝 App。還沒安裝 AdGuard Home 的話，先看[官方入門文件](https://adguard-dns.io/kb/adguard-home/getting-started/)。
+把秋風廣告規則加進 AdGuard Home，在路由器、NAS 或伺服器上過濾 DNS，接上它的裝置都不用再裝 App。還沒安裝 AdGuard Home 的話，先看[官方入門文件](https://adguard-dns.io/kb/adguard-home/getting-started/)。
 
 <dl class="spec">
   <div><dt>類型</dt><dd>DNS 封鎖清單</dd></div>

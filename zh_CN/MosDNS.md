@@ -1,6 +1,10 @@
+---
+title: MosDNS v5 去广告规则配置
+---
+
 # MosDNS
 
-用 `domain_set` 加载域名列表，命中就回 NXDOMAIN。以下是原版 v5 的 YAML 写法；路由器插件版本通常会自动生成配置，请用插件提供的自定义规则入口，不然更新时会被覆盖。
+在 MosDNS 里用 `domain_set` 加载秋风广告规则，命中就回 NXDOMAIN。以下是原版 v5 的 YAML 写法；路由器插件版本通常会自动生成配置，请用插件提供的自定义规则入口，不然更新时会被覆盖。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>域名列表</dd></div>

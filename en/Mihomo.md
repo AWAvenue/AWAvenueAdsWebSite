@@ -1,6 +1,10 @@
+---
+title: Clash / Mihomo ad-blocking rule provider
+---
+
 # Clash / Mihomo
 
-Add AWAvenue Ads Rule as a rule provider and reject whatever matches. For clients running the Mihomo core.
+Add AWAvenue Ads Rule to Clash / Mihomo as a rule provider and reject whatever matches. For clients running the Mihomo core.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Rule provider, not a proxy subscription</dd></div>

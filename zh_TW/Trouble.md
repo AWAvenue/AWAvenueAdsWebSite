@@ -1,10 +1,14 @@
+---
+title: 疑難排解：廣告還在、誤攔截怎麼辦
+---
+
 <script setup>
 import DomainCheck from '../.vitepress/components/rules/DomainCheck.vue'
 </script>
 
 # 疑難排解
 
-大多數情況兩三步就能找到原因：先看紀錄，再查網域，最後對照症狀。
+廣告還在，或者某個功能不能用了？大多數情況兩三步就能找到原因：先看紀錄，再查網域，最後對照症狀。
 
 ## 查網域 {#lookup}
 

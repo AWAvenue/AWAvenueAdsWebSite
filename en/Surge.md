@@ -1,6 +1,10 @@
+---
+title: Surge / Surfboard ad-blocking rules and module
+---
+
 # Surge / Surfboard
 
-Use **one** of the three methods, not several. If your profile is hosted by someone else and can't be edited, the module is the easiest.
+Block ads in Surge or Surfboard with AWAvenue Ads Rule. Use **one** of the three methods, not several. If your profile is hosted by someone else and can't be edited, the module is the easiest.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Rule set, or module</dd></div>

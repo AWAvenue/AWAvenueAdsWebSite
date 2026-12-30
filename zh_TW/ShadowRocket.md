@@ -1,6 +1,10 @@
+---
+title: Shadowrocket（小火箭）去廣告模組與規則
+---
+
 # Shadowrocket
 
-當成模組接入。模組只有網域攔截規則，不需要憑證或 MitM。
+把秋風廣告規則當成去廣告模組接入 Shadowrocket（小火箭）。模組只有網域攔截規則，不需要憑證或 MitM。
 
 <dl class="spec">
   <div><dt>類型</dt><dd>模組</dd></div>

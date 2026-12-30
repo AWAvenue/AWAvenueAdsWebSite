@@ -1,6 +1,10 @@
+---
+title: AdGuard 去廣告規則訂閱教學
+---
+
 # AdGuard
 
-把秋風廣告規則加進 AdGuard 的 DNS 過濾器，不需要開啟 HTTPS 過濾。
+把秋風廣告規則加進 AdGuard 的 DNS 過濾器來去廣告，不需要開啟 HTTPS 過濾。
 
 <dl class="spec">
   <div><dt>類型</dt><dd>DNS 過濾器</dd></div>

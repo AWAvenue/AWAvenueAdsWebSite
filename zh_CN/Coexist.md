@@ -1,6 +1,10 @@
+---
+title: AdGuard 与 Clash 等代理共存（Android VPN 冲突）
+---
+
 # Android 共存
 
-让 AdGuard 和代理客户端在同一台手机上各干各的。
+让 AdGuard 和 Clash、sing-box 等代理客户端在同一台手机上各干各的。
 
 ## 为什么会冲突 {#vpn}
 

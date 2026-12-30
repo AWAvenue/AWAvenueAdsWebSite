@@ -1,6 +1,10 @@
+---
+title: Surge / Surfboard 去廣告規則與模組
+---
+
 # Surge / Surfboard
 
-三種方式**選一種**，不要重複匯入。用的是別人託管、無法編輯的設定檔，選模組最省事。
+在 Surge 或 Surfboard 裡用秋風廣告規則去廣告，三種方式**選一種**，不要重複匯入。用的是別人託管、無法編輯的設定檔，選模組最省事。
 
 <dl class="spec">
   <div><dt>類型</dt><dd>規則集，或模組</dd></div>

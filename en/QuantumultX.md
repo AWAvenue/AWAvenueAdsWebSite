@@ -1,6 +1,10 @@
+---
+title: Quantumult X ad-blocking filter
+---
+
 # Quantumult X
 
-Add it as a remote filter resource and send matches to reject.
+Add AWAvenue Ads Rule to Quantumult X as a remote filter resource and send matches to reject.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Filter resource, not a rewrite</dd></div>

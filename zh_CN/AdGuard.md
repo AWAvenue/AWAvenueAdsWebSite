@@ -1,6 +1,10 @@
+---
+title: AdGuard 去广告规则订阅教程
+---
+
 # AdGuard
 
-把秋风广告规则加进 AdGuard 的 DNS 过滤器，不需要开 HTTPS 过滤。
+把秋风广告规则加进 AdGuard 的 DNS 过滤器来去广告，不需要开 HTTPS 过滤。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>DNS 过滤器</dd></div>

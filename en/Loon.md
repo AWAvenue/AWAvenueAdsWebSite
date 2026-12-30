@@ -1,6 +1,10 @@
+---
+title: Loon ad-blocking plugin
+---
+
 # Loon
 
-Add it as a plugin. The plugin only has domain block rules; no certificate or MitM needed.
+Add AWAvenue Ads Rule to Loon as an ad-blocking plugin. The plugin only has domain block rules; no certificate or MitM needed.
 
 <dl class="spec">
   <div><dt>Type</dt><dd>Plugin</dd></div>

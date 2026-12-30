@@ -1,6 +1,10 @@
+---
+title: AdGuard Home 广告过滤规则订阅教程
+---
+
 # AdGuard Home
 
-在路由器、NAS 或服务器上过滤 DNS，接上它的设备都不用再装 App。还没装 AdGuard Home 的话，先看[官方入门文档](https://adguard-dns.io/kb/adguard-home/getting-started/)。
+把秋风广告规则加进 AdGuard Home，在路由器、NAS 或服务器上过滤 DNS，接上它的设备都不用再装 App。还没装 AdGuard Home 的话，先看[官方入门文档](https://adguard-dns.io/kb/adguard-home/getting-started/)。
 
 <dl class="spec">
   <div><dt>类型</dt><dd>DNS 黑名单</dd></div>

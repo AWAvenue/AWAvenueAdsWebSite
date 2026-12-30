@@ -1,6 +1,10 @@
+---
+title: MosDNS v5 去廣告規則設定
+---
+
 # MosDNS
 
-用 `domain_set` 載入網域清單，命中就回 NXDOMAIN。以下是原版 v5 的 YAML 寫法；路由器外掛版本通常會自動產生設定，請使用外掛提供的自訂規則入口，否則更新時會被覆蓋。
+在 MosDNS 裡用 `domain_set` 載入秋風廣告規則，命中就回 NXDOMAIN。以下是原版 v5 的 YAML 寫法；路由器外掛版本通常會自動產生設定，請使用外掛提供的自訂規則入口，否則更新時會被覆蓋。
 
 <dl class="spec">
   <div><dt>類型</dt><dd>網域清單</dd></div>
