@@ -276,9 +276,14 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
-/* 下雪时积雪要从上沿冒出来 */
+/* 下雪时积雪从上沿堆起来，让出一段 */
 .awa-snowing .picks {
+  margin-top: 34px;
   overflow: visible;
+}
+
+.awa-snowing .out {
+  margin-top: 26px;
 }
 
 .picks button {

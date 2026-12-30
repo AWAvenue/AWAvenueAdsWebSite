@@ -1,314 +1,319 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { createRun, ground, slopeAt } from './skiRun'
-import { drawArms, drawLook, LEAF } from './snowman'
+import { LEAF } from '../shared/leaf'
+import type { Skier } from './seasons'
+import { AMBER } from './skiProps'
+import { createRun, SHIELD_COST } from './skiRun'
+import { SkiScene } from './skiScene'
+import { papers } from './snow/paper'
 
-// 冬日限定小游戏「滑雪大逃亡」：点首页的雪人进来。规则在 skiRun.ts，这里只管画面和操作。
-const props = defineProps<{ look: number; lang: string }>()
+// 冬日限定小游戏「滑雪大逃亡」：点雪人旁边的滑雪板进来。规则在 skiRun.ts，画面在 skiScene.ts 与 skiProps.ts，这里管操作、计分牌和文案。
+const props = defineProps<{ skier: Skier; lang: string }>()
 const emit = defineEmits<{ close: [] }>()
 
 const copies = {
   'zh-CN': {
     title: '滑雪大逃亡',
-    tip: '点按或空格起跳，空中按住后空翻。踩扁弹窗算拦截。',
-    blocked: '已拦截',
+    place: '枫叶崖',
+    tips: {
+      start: '点按或按空格起跳，从上面踩扁弹窗就算拦截',
+      cliff: '前面是断崖！冲出去按住不放，能连翻好几圈',
+      flip: '空中按住可以后空翻，稳稳落地会加速',
+      eagle: '跳起来搭上老鹰，按住往上飞，松开往下滑',
+      wire: '跳到电线上，能一路滑过去',
+      clear: '吃到这个叉，眼前的弹窗全部关掉',
+      shield: '枫叶攒满了，下次撞上弹窗不会摔'
+    },
+    blocked: '拦截',
+    flips: '空翻',
+    leap: '冲出断崖',
+    wire: '踩上电线',
+    cloud: '踏云而行',
+    grind: '一路滑过',
+    eagle: '搭上老鹰',
+    flown: '飞行',
+    leaves: '枫叶',
+    distance: '距离',
+    cleared: '全部关闭',
+    saved: '枫叶挡下',
+    passed: '超过最佳',
+    paused: '歇一会儿',
+    resume: '接着滑',
     over: '被广告淹没了',
-    score: '得分',
+    ranks: ['先热热身', '拦得漂亮', '弹窗克星', '雪山传说'],
     best: '最佳',
     record: '新纪录！',
-    flips: '空翻',
     again: '再滑一次',
     close: '回首页',
-    ads: ['恭喜中奖', '立即下载', '开屏 5 秒', '摇一摇', '红包到账', '一键加速']
+    ads: { plain: ['恭喜中奖', '立即下载', '红包到账', '一键加速', '限时秒杀', '内存不足'], shake: '摇一摇', float: '领取红包', splash: '开屏广告', skip: '跳过' }
   },
   'zh-TW': {
     title: '滑雪大逃亡',
-    tip: '點一下或按空白鍵起跳，在空中按住可以後空翻。踩扁彈窗就算攔截。',
-    blocked: '已攔截',
+    place: '楓葉崖',
+    tips: {
+      start: '點一下或按空白鍵起跳，從上面踩扁彈窗就算攔截',
+      cliff: '前面是斷崖！衝出去按住不放，可以連翻好幾圈',
+      flip: '在空中按住可以後空翻，穩穩落地會加速',
+      eagle: '跳起來搭上老鷹，按住往上飛，放開往下滑',
+      wire: '跳到電線上，可以一路滑過去',
+      clear: '吃到這個叉，眼前的彈窗全部關掉',
+      shield: '楓葉集滿了，下次撞上彈窗不會摔倒'
+    },
+    blocked: '攔截',
+    flips: '空翻',
+    leap: '衝出斷崖',
+    wire: '踩上電線',
+    cloud: '踏雲而行',
+    grind: '一路滑過',
+    eagle: '搭上老鷹',
+    flown: '飛行',
+    leaves: '楓葉',
+    distance: '距離',
+    cleared: '全部關閉',
+    saved: '楓葉擋下',
+    passed: '超越最佳',
+    paused: '休息一下',
+    resume: '繼續滑',
     over: '被廣告淹沒了',
-    score: '得分',
+    ranks: ['先暖暖身', '攔得漂亮', '彈窗剋星', '雪山傳說'],
     best: '最佳',
     record: '新紀錄！',
-    flips: '空翻',
     again: '再滑一次',
     close: '回首頁',
-    ads: ['恭喜中獎', '立即下載', '倒數 5 秒', '搖一搖', '限時優惠', '一鍵加速']
+    ads: { plain: ['恭喜中獎', '立即下載', '好禮相送', '一鍵加速', '限時特賣', '空間不足'], shake: '搖一搖', float: '領取好禮', splash: '開屏廣告', skip: '略過' }
   },
   'en-US': {
     title: 'Ski Escape',
-    tip: 'Tap or press Space to jump, hold in the air to backflip. Stomp a popup to block it.',
+    place: 'Maple Bluffs',
+    tips: {
+      start: 'Tap or press Space to jump. Stomp a popup from above to block it',
+      cliff: 'Cliff ahead! Fly off and keep holding for a string of flips',
+      flip: 'Hold in the air to backflip. Land it clean for a speed boost',
+      eagle: 'Jump to grab the eagle. Hold to climb, let go to glide',
+      wire: 'Jump onto the power line and ride it',
+      clear: 'Grab the X to close every popup in sight',
+      shield: 'Leaves are full: the next crash is on them'
+    },
     blocked: 'Blocked',
+    flips: 'Flips',
+    leap: 'Off the cliff',
+    wire: 'On the wire',
+    cloud: 'Cloud ride',
+    grind: 'Long slide',
+    eagle: 'Eagle ride',
+    flown: 'Flown',
+    leaves: 'Leaves',
+    distance: 'Distance',
+    cleared: 'All closed',
+    saved: 'Saved by maple',
+    passed: 'New best distance',
+    paused: 'Paused',
+    resume: 'Keep skiing',
     over: 'Buried in ads',
-    score: 'Score',
+    ranks: ['Just warming up', 'Nicely blocked', 'Popup crusher', 'Mountain legend'],
     best: 'Best',
     record: 'New record!',
-    flips: 'Flips',
     again: 'Ski again',
     close: 'Back to home',
-    ads: ['You won!', 'Download', 'Skip in 5s', 'Shake me', 'Free gift', 'Boost now']
+    ads: {
+      plain: ['You won!', 'Download', 'Free gift', 'Boost now', 'Flash sale', 'Low storage'],
+      shake: 'Shake me',
+      float: 'Claim gift',
+      splash: 'Splash ad',
+      skip: 'Skip'
+    }
   }
 } as const
+type Tip = keyof (typeof copies)['zh-CN']['tips']
 
 const copy = computed(() => copies[props.lang as keyof typeof copies] || copies['zh-CN'])
 const dialog = ref<HTMLDialogElement>()
 const canvas = ref<HTMLCanvasElement>()
-const hud = reactive({ metres: 0, blocked: 0, leaves: 0, flips: 0, score: 0, best: 0, over: false, record: false, tip: true })
+const hud = reactive({
+  metres: 0,
+  points: 0,
+  charge: 0,
+  shield: false,
+  times: 1,
+  combo: 0,
+  comboLeft: 0,
+  best: 0,
+  tip: '' as Tip | '',
+  paused: false,
+  over: false,
+  record: false
+})
+const end = reactive({ score: 0, rows: [] as [string, string][], rank: '' })
 const bestKey = 'awa-ski-best'
-
-interface Bit {
-  x: number
-  y: number
-  vx: number
-  vy: number
-  r: number
-  life: number
-  color: string
-}
+const farKey = 'awa-ski-far'
 
 let run = createRun()
+let scene: SkiScene
 let holding = false
 let frame = 0
 let last = 0
 let rest = 0
 let clock = 0
 let endedAt = 0
-let camera = 0 // 镜头纵向位置，跟随时稍微滞后
-let shake = 0
-let bits: Bit[] = []
-let notes: { x: number; y: number; text: string; t: number }[] = []
+let far = 0 // 以前滑得最远多少米
+let passed = false
+let tipLeft = 0
+const told = new Set<Tip>()
 
-const TAU = Math.PI * 2
-const rand = (min: number, max: number) => min + Math.random() * (max - min)
-/** 固定的伪随机：同一个位置每帧画出来都一样。 */
-const hash = (n: number) => {
-  const value = Math.sin(n * 127.1) * 43758.5453
-  return value - Math.floor(value)
+const load = (key: string) => {
+  try {
+    return Number(localStorage.getItem(key)) || 0
+  } catch {
+    return 0
+  }
 }
-const stars = Array.from({ length: 70 }, (_, i) => [hash(i + 1), hash(i + 101) * 0.6, 0.5 + hash(i + 201) * 0.9])
-const flakes = Array.from({ length: 60 }, (_, i) => [hash(i + 301), hash(i + 401), 0.6 + hash(i + 501)])
+const save = (key: string, value: number) => {
+  try {
+    localStorage.setItem(key, String(value))
+  } catch {}
+}
+
+function tell(tip: Tip, seconds = 3.4) {
+  if (told.has(tip) || (hud.tip && tip !== 'start')) return
+  told.add(tip)
+  hud.tip = tip
+  tipLeft = seconds
+}
 
 function restart() {
   run = createRun()
-  camera = run.state.y
-  holding = false
-  endedAt = rest = shake = 0
-  bits = []
-  notes = []
-  Object.assign(hud, { over: false, record: false, tip: true, metres: 0, blocked: 0, leaves: 0, flips: 0 })
+  scene.reset(run)
+  far = load(farKey)
+  holding = passed = false
+  endedAt = rest = 0
+  Object.assign(hud, { over: false, record: false, paused: false, metres: 0, points: 0, tip: '' })
+  tell('start', 5)
   canvas.value?.focus()
 }
 
 function finish() {
+  const { state } = run
   endedAt = clock
-  hud.score = run.score()
-  hud.flips = run.state.flips
-  hud.record = hud.score > hud.best
-  if (hud.record) {
-    hud.best = hud.score
-    try {
-      localStorage.setItem(bestKey, String(hud.best))
-    } catch {}
-  }
+  end.score = run.score()
+  end.rank = copy.value.ranks[[600, 2200, 6000].filter(line => end.score >= line).length]
+  end.rows = [
+    [copy.value.distance, `${run.metres()} m`],
+    [copy.value.blocked, String(state.blocked)],
+    [copy.value.flips, String(state.flips)],
+    [copy.value.flown, `${Math.round(state.flown / 40)} m`],
+    [copy.value.leaves, String(state.leaves)]
+  ]
+  hud.record = end.score > hud.best
+  if (hud.record) save(bestKey, (hud.best = end.score))
+  if (run.metres() > far) save(farKey, run.metres())
+  hud.tip = ''
   hud.over = true
 }
 
 function press() {
-  if (hud.over) return
+  if (hud.over || hud.paused) return
   holding = true
-  if (run.press()) hud.tip = run.state.x < 1600
+  run.press()
+}
+
+function pause() {
+  if (hud.over) return
+  holding = false
+  hud.paused = true
+}
+
+function resume() {
+  hud.paused = false
+  canvas.value?.focus()
 }
 
 function onKey(event: KeyboardEvent) {
+  if (event.code === 'KeyP' && !event.repeat) return hud.paused ? resume() : pause()
   if (!['Space', 'ArrowUp', 'KeyW'].includes(event.code) || (event.target as HTMLElement).closest('button')) return
   event.preventDefault()
   if (event.repeat) return
-  if (hud.over && clock - endedAt > 0.6) restart()
+  if (hud.paused) resume()
+  else if (hud.over) clock - endedAt > 0.6 && restart()
   else press()
 }
 
 const release = () => (holding = false)
 
-function burst(x: number, y: number, count: number, color: string, power = 220) {
-  for (let i = 0; i < count; i++) {
-    bits.push({ x, y, vx: rand(-power, power) + run.state.speed * 0.5, vy: rand(-power * 1.3, 40), r: rand(1.5, 4.5), life: rand(0.4, 0.9), color })
-  }
-}
-
 function react() {
   const { state } = run
-  for (const event of state.events.splice(0)) {
-    if (event === 'land') burst(state.x, state.y, 8, '#e9ebf2', 120)
-    if (event === 'crash') {
-      burst(state.x, state.y - 10, 26, '#e9ebf2')
-      shake = 0.35
+  const snow = papers.dark.snow
+  for (const { type, gain, count, x, y } of state.events.splice(0)) {
+    const plus = gain ? ` +${gain}` : ''
+    if (type === 'land') scene.burst(x, y, 8, snow, 120, state.speed * 0.5)
+    if (type === 'crash') {
+      scene.burst(x, y - 10, 30, snow, 260)
+      scene.shake = 0.35
     }
-    if (event === 'block' || event === 'smash') {
-      burst(state.x, state.y - 10, 14, event === 'smash' ? '#f0b4c0' : '#8ab4f0')
-      notes.push({ x: state.x, y: state.y - 70, text: `${copy.value.blocked} +1`, t: 0 })
+    if (type === 'block' || type === 'smash') {
+      scene.burst(x, y - 10, 14, type === 'smash' ? '#f0b4c0' : '#8ab4f0', 220, state.speed * 0.5)
+      scene.note(x, y - 70, copy.value.blocked + plus)
     }
-    if (event === 'flip') {
-      burst(state.x, state.y, 18, '#f0b4c0', 160)
-      notes.push({ x: state.x, y: state.y - 90, text: `${copy.value.flips} ×${state.flips}`, t: 0 })
+    if (type === 'flip') {
+      scene.burst(x, y, 20, AMBER, 170, state.speed * 0.5)
+      scene.note(x, y - 96, `${copy.value.flips}${count > 1 ? ` ×${count}` : ''}${plus}`, count > 1)
     }
-    if (event === 'leaf') burst(state.x + 10, state.y - 40, 3, '#d9728c', 90)
-    if (event === 'over') finish()
+    if (type === 'leap' || type === 'wire' || type === 'cloud' || type === 'grind') scene.note(x, y - 78, copy.value[type] + plus)
+    if (type === 'cloud') scene.burst(x, y, 12, '#ffffff', 130, state.speed * 0.4)
+    if (type === 'eagle') {
+      scene.burst(x, y - 60, 16, '#fbf7ee', 190, state.speed * 0.6)
+      scene.note(x, y - 130, copy.value.eagle + plus, true)
+    }
+    if (type === 'leaf') scene.burst(x + 10, y - 40, 3, '#d9728c', 90, state.speed)
+    if (type === 'shield') {
+      scene.burst(x, y - 40, 18, '#d9728c', 180, state.speed)
+      tell('shield')
+    }
+    if (type === 'save') {
+      scene.burst(x, y - 40, 34, '#d9728c', 300)
+      scene.note(x, y - 90, copy.value.saved, true)
+    }
+    if (type === 'clear') {
+      scene.flash = 1
+      scene.note(x, y - 110, copy.value.cleared + plus, true)
+    }
+    if (type === 'over') finish()
   }
 }
 
 function update(dt: number) {
-  clock += dt
   rest += dt
   while (rest >= 1 / 120) {
     run.step(1 / 120, holding)
     rest -= 1 / 120
   }
   react()
+  scene.update(run, dt)
   const { state } = run
-  camera += (state.y - camera) * Math.min(1, dt * 7)
-  shake = Math.max(0, shake - dt)
-  if (!state.air && !state.over && Math.random() < dt * 60) {
-    bits.push({ x: state.x - 16, y: state.y, vx: state.speed * 0.4, vy: rand(-90, -20), r: rand(1, 3), life: 0.5, color: state.boost > 0 ? '#f0b4c0' : '#e9ebf2' })
+  Object.assign(hud, {
+    metres: run.metres(),
+    points: state.points,
+    charge: state.charge,
+    shield: state.shield,
+    combo: state.combo,
+    times: run.times(),
+    comboLeft: state.comboLeft / 2.8
+  })
+  if (state.over) return
+  if (!passed && far > 60 && hud.metres > far) {
+    passed = true
+    scene.note(state.x, state.y - 110, copy.value.passed, true)
   }
-  for (const bit of bits) {
-    bit.life -= dt
-    bit.vy += 600 * dt
-    bit.x += bit.vx * dt
-    bit.y += bit.vy * dt
-  }
-  bits = bits.filter(bit => bit.life > 0)
-  for (const note of notes) note.t += dt
-  notes = notes.filter(note => note.t < 1)
-  hud.metres = run.metres()
-  hud.blocked = state.blocked
-  hud.leaves = state.leaves
-  if (state.x > 2600) hud.tip = false
-}
-
-// —— 画面 ——
-
-const leafPath = new Path2D(LEAF)
-const skiPath = new Path2D('M-32-2H28Q36-3 39-10')
-const treeSnow = new Path2D('M0-112 14-87Q4-93-2-86-8-92-13-88ZM-24-48Q-10-56 0-49 12-56 25-48L19-58Q0-64-19-58Z')
-const treePath = new Path2D('M0-112 22-72H13L32-36H19L40 0H-40L-19-36H-32L-13-72H-22Z')
-
-function paintPopup(ctx: CanvasRenderingContext2D, w: number, h: number, label: number) {
-  const accent = ['#d9728c', '#2f66b0', '#e8925a', '#7a6690', '#c9435f', '#3f8f7a'][label]
-  ctx.fillStyle = '#fbfafc'
-  ctx.beginPath()
-  ctx.roundRect(-w / 2, -h, w, h, 6)
-  ctx.fill()
-  ctx.fillStyle = accent
-  ctx.beginPath()
-  ctx.roundRect(-w / 2, -h, w, 13, [6, 6, 0, 0])
-  ctx.fill()
-  ctx.strokeStyle = '#fff'
-  ctx.lineWidth = 1.6
-  ctx.lineCap = 'round'
-  ctx.stroke(new Path2D(`M${w / 2 - 10} ${4 - h}l5 5m0-5l-5 5`))
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.font = '700 12px system-ui, sans-serif'
-  ctx.fillStyle = '#262736'
-  ctx.fillText(copy.value.ads[label], 0, h > 60 ? -h * 0.58 : -h * 0.36, w - 8)
-  if (h > 60) {
-    ctx.fillStyle = accent
-    ctx.beginPath()
-    ctx.roundRect(-w * 0.32, -24, w * 0.64, 14, 7)
-    ctx.fill()
-  }
-}
-
-// 弹窗墙一次有几十张，每种只画一遍存成贴图
-const sprites = new Map<string, HTMLCanvasElement>()
-function drawPopup(ctx: CanvasRenderingContext2D, w: number, h: number, label: number) {
-  const key = `${w}-${h}-${label}`
-  let sprite = sprites.get(key)
-  if (!sprite) {
-    sprite = document.createElement('canvas')
-    sprite.width = w * 3
-    sprite.height = h * 3
-    const brush = sprite.getContext('2d')!
-    brush.scale(3, 3)
-    brush.translate(w / 2, h)
-    paintPopup(brush, w, h, label)
-    sprites.set(key, sprite)
-  }
-  ctx.drawImage(sprite, -w / 2, -h, w, h)
-}
-
-function hills(ctx: CanvasRenderingContext2D, w: number, h: number, shift: number, base: number, size: number, color: string) {
-  ctx.fillStyle = color
-  ctx.beginPath()
-  ctx.moveTo(0, h)
-  for (let x = 0; x <= w + 12; x += 12) {
-    const p = (x + shift) / size
-    ctx.lineTo(x, base - size * (0.32 * Math.abs(Math.sin(p * 1.3)) + 0.2 * Math.abs(Math.sin(p * 2.9 + 1)) + 0.05 * Math.sin(p * 9)))
-  }
-  ctx.lineTo(w + 12, h)
-  ctx.fill()
-}
-
-function drawSkier(ctx: CanvasRenderingContext2D) {
-  const { state } = run
-  ctx.save()
-  ctx.translate(state.x, state.y - 30)
-  ctx.rotate(state.tumble > 0 ? state.angle - state.tumble * 9 : state.angle)
-  ctx.translate(0, 30)
-  // 滑雪板
-  ctx.strokeStyle = state.boost > 0 ? '#f0b4c0' : '#4a7fc8'
-  ctx.lineWidth = 4
-  ctx.lineCap = ctx.lineJoin = 'round'
-  ctx.stroke(skiPath)
-  for (const [y, r] of [
-    [-23, 21],
-    [-54, 15]
-  ]) {
-    // prettier-ignore
-    const shade = ctx.createRadialGradient(-r * 0.3, y - r * 0.4, r * 0.3, 0, y, r)
-    shade.addColorStop(0, '#ffffff')
-    shade.addColorStop(1, '#c6cde2')
-    if (r === 21) {
-      ctx.save()
-      ctx.translate(0, y)
-      drawArms(ctx, r)
-      ctx.restore()
-    }
-    ctx.fillStyle = shade
-    ctx.beginPath()
-    ctx.arc(0, y, r, 0, TAU)
-    ctx.fill()
-  }
-  ctx.translate(0, -54)
-  drawLook(ctx, props.look, 15)
-  ctx.restore()
-}
-
-/** 追在后面的弹窗墙：一堆翻滚的弹窗裹在雪雾里。 */
-function drawWall(ctx: CanvasRenderingContext2D, viewLeft: number) {
-  const front = run.state.chaser
-  if (front < viewLeft - 160) return
-  for (let i = 0; i < 34; i++) {
-    const back = hash(i + 7) ** 1.3 * 620
-    const x = front - 20 - back + Math.sin(clock * 3 + i) * 12
-    const lift = hash(i + 57) * Math.min(330, 60 + back * 0.9) + Math.abs(Math.sin(clock * (2 + hash(i)) + i)) * 34
-    ctx.save()
-    ctx.translate(x, ground(x) - lift)
-    ctx.rotate(Math.sin(clock * (1.5 + hash(i + 9) * 2) + i * 2) * 0.7)
-    drawPopup(ctx, 84, i % 3 ? 50 : 74, i % 6)
-    ctx.restore()
-  }
-  ctx.fillStyle = 'rgba(233, 235, 242, 0.85)'
-  for (let i = 0; i < 26; i++) {
-    const x = front + 14 - hash(i + 77) * 560
-    ctx.beginPath()
-    ctx.arc(x, ground(x) - 6 - Math.abs(Math.sin(clock * 4 + i * 1.7)) * 26, 24 + hash(i + 33) * 30, 0, TAU)
-    ctx.fill()
-  }
+  if (hud.tip && (tipLeft -= dt) <= 0) hud.tip = ''
+  const near = (x: number) => x > state.x && x < state.x + 1000
+  if (state.cliffs.some(cliff => near(cliff.from))) tell('cliff')
+  if (state.eagles.some(eagle => near(eagle.x))) tell('eagle', 5)
+  if (state.ledges.some(ledge => ledge.kind === 'wire' && near(ledge.x))) tell('wire')
+  if (state.closers.some(item => near(item.x))) tell('clear')
+  if (state.x > 6000 && !state.flips) tell('flip')
 }
 
 function draw() {
   const el = canvas.value!
-  const ctx = el.getContext('2d')!
   const ratio = Math.min(devicePixelRatio || 1, 2)
   const width = el.clientWidth
   const height = el.clientHeight
@@ -316,166 +321,37 @@ function draw() {
     el.width = Math.round(width * ratio)
     el.height = Math.round(height * ratio)
   }
-  const { state } = run
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-
-  const sky = ctx.createLinearGradient(0, 0, 0, height)
-  sky.addColorStop(0, '#0c0d16')
-  sky.addColorStop(0.45, '#27335f')
-  sky.addColorStop(0.75, '#8d7ba6')
-  sky.addColorStop(1, '#f0b4c0')
-  ctx.fillStyle = sky
-  ctx.fillRect(0, 0, width, height)
-  ctx.fillStyle = '#e4e8f2'
-  for (const [x, y, r] of stars) {
-    ctx.globalAlpha = 0.35 + 0.35 * Math.sin(clock * 1.5 + x * 40)
-    ctx.beginPath()
-    ctx.arc(x * width, y * height, r, 0, TAU)
-    ctx.fill()
-  }
-  ctx.globalAlpha = 1
-  hills(ctx, width, height, state.x * 0.06, height * 0.68, 420, '#3b4272')
-  hills(ctx, width, height, state.x * 0.16 + 900, height * 0.8, 300, '#262c52')
-
-  // 世界坐标：雪人固定在左侧三成处，窄屏拉远一点
-  const scale = Math.max(0.6, Math.min(1.35, width / 1000, height / 560))
-  const viewW = width / scale
-  const viewH = height / scale
-  const left = state.x - viewW * (viewW < 760 ? 0.3 : 0.34)
-  const jolt = shake > 0 ? Math.sin(clock * 90) * shake * 16 : 0
-  ctx.save()
-  ctx.scale(scale, scale)
-  ctx.translate(-left, viewH * 0.56 - camera + jolt)
-
-  // 坡后面的树
-  for (let i = Math.floor(left / 170) - 1; i < (left + viewW) / 170 + 1; i++) {
-    if (hash(i) < 0.3) continue
-    const x = i * 170 + hash(i + 11) * 90
-    const s = 0.7 + hash(i + 21) * 0.9
-    ctx.save()
-    ctx.translate(x, ground(x) + 6)
-    ctx.scale(s, s)
-    ctx.fillStyle = '#151a33'
-    ctx.fill(treePath)
-    ctx.fillStyle = 'rgba(233, 235, 242, 0.75)'
-    ctx.fill(treeSnow)
-    ctx.restore()
-  }
-
-  // 雪坡
-  const slope = ctx.createLinearGradient(0, camera - 40, 0, camera + viewH * 0.5)
-  slope.addColorStop(0, '#f1f3fa')
-  slope.addColorStop(1, '#a9b4d6')
-  ctx.beginPath()
-  ctx.moveTo(left - 10, camera + viewH)
-  for (let x = left - 10; x <= left + viewW + 12; x += 8) ctx.lineTo(x, ground(x))
-  ctx.lineTo(left + viewW + 12, camera + viewH)
-  ctx.fillStyle = slope
-  ctx.fill()
-
-  ctx.fillStyle = '#d9728c'
-  for (const leaf of state.leafItems) {
-    if (leaf.taken) continue
-    ctx.save()
-    ctx.translate(leaf.x, leaf.y + Math.sin(clock * 3 + leaf.x) * 4)
-    ctx.rotate(Math.sin(clock * 2 + leaf.x) * 0.3)
-    ctx.scale(0.4, 0.4)
-    ctx.translate(-52, -48)
-    ctx.fill(leafPath)
-    ctx.restore()
-  }
-
-  for (const popup of state.popups) {
-    if (popup.x < left - 120 || popup.x > left + viewW + 120) continue
-    if (popup.state !== 'up' && popup.t > 0.6) continue
-    ctx.save()
-    ctx.translate(popup.x, ground(popup.x) + 3)
-    ctx.rotate(Math.atan(slopeAt(popup.x)))
-    if (popup.state === 'flat') {
-      ctx.globalAlpha = 1 - popup.t / 0.6
-      ctx.scale(1 + popup.t * 0.4, Math.max(0.08, 1 - popup.t * 8))
-    } else if (popup.state === 'gone') {
-      ctx.globalAlpha = 1 - popup.t / 0.6
-      ctx.translate(popup.t * 520, -popup.t * 420)
-      ctx.rotate(popup.t * 9)
-    }
-    drawPopup(ctx, popup.w, popup.h, popup.label)
-    ctx.restore()
-  }
-
-  drawSkier(ctx)
-  drawWall(ctx, left)
-
-  for (const bit of bits) {
-    ctx.globalAlpha = Math.min(1, bit.life * 2.5)
-    ctx.fillStyle = bit.color
-    ctx.beginPath()
-    ctx.arc(bit.x, bit.y, bit.r, 0, TAU)
-    ctx.fill()
-  }
-  ctx.font = '700 17px system-ui, sans-serif'
-  ctx.textAlign = 'center'
-  ctx.fillStyle = '#fff'
-  for (const note of notes) {
-    ctx.globalAlpha = 1 - note.t
-    ctx.fillText(note.text, note.x + note.t * 120, note.y - note.t * 46)
-  }
-  // 弹窗墙还在画面外时，在左边标出它离得多近
-  if (state.chaser < left - 10 && !state.over) {
-    const gap = Math.round((state.x - state.chaser) / 40)
-    ctx.globalAlpha = 1
-    ctx.save()
-    ctx.translate(left + 40, camera - 96 + Math.sin(clock * 6) * 3)
-    ctx.fillStyle = gap < 12 ? '#c9435f' : 'rgba(12, 13, 22, 0.6)'
-    ctx.beginPath()
-    ctx.roundRect(-24, -15, 58, 30, 15)
-    ctx.moveTo(-22, -7)
-    ctx.lineTo(-31, 0)
-    ctx.lineTo(-22, 7)
-    ctx.fill()
-    ctx.fillStyle = '#fff'
-    ctx.font = '700 14px system-ui, sans-serif'
-    ctx.textBaseline = 'middle'
-    ctx.fillText(`${gap} m`, 5, 1)
-    ctx.restore()
-  }
-  ctx.restore()
-
-  ctx.globalAlpha = 0.7
-  ctx.fillStyle = '#fff'
-  for (const [x, y, r] of flakes) {
-    const fx = (((x * width - state.x * 0.5 * r - clock * 20) % width) + width) % width
-    ctx.beginPath()
-    ctx.arc(fx, (y * height + clock * 70 * r) % height, r * 1.5, 0, TAU)
-    ctx.fill()
-  }
-  ctx.globalAlpha = 1
+  scene.draw(run, width, height, ratio, far)
 }
 
 function tick(now: number) {
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
   last = now
-  update(dt)
-  draw()
+  clock += dt
+  if (!hud.paused) {
+    update(dt)
+    draw()
+  }
   frame = requestAnimationFrame(tick)
 }
 
 function wake() {
   cancelAnimationFrame(frame)
-  if (document.hidden) return
+  if (document.hidden) return pause()
   last = performance.now()
   frame = requestAnimationFrame(tick)
 }
 
 onMounted(() => {
-  try {
-    hud.best = Number(localStorage.getItem(bestKey)) || 0
-  } catch {}
+  hud.best = load(bestKey)
   document.documentElement.style.overflow = 'hidden'
   dialog.value!.showModal()
+  scene = new SkiScene(canvas.value!.getContext('2d')!, copy.value.ads, props.skier, copy.value.place)
+  // 滑过几次的人不用再看操作说明
+  if (hud.best > 1500) for (const tip of ['start', 'cliff', 'flip', 'eagle', 'wire'] as const) told.add(tip)
   restart()
   document.addEventListener('visibilitychange', wake)
-  addEventListener('blur', release)
+  addEventListener('blur', pause)
   wake()
 })
 
@@ -483,7 +359,7 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(frame)
   document.documentElement.style.overflow = ''
   document.removeEventListener('visibilitychange', wake)
-  removeEventListener('blur', release)
+  removeEventListener('blur', pause)
 })
 </script>
 
@@ -498,27 +374,60 @@ onBeforeUnmount(() => {
       @pointerleave="release"
       @contextmenu.prevent
     ></canvas>
-    <div class="hud" aria-hidden="true">
-      <b>{{ hud.metres }}<small>m</small></b>
-      <span>{{ copy.blocked }} {{ hud.blocked }}</span>
-      <span class="maple"
-        ><svg viewBox="22 16 64 66"><path :d="LEAF" /></svg>{{ hud.leaves }}</span
-      >
+
+    <div v-if="!hud.over" class="hud" aria-hidden="true">
+      <p class="far">{{ hud.metres }}<small>m</small></p>
+      <p class="points">{{ hud.points }}</p>
+      <!-- 枫叶外圈是攒了多少，攒满亮起来 -->
+      <svg class="maple" :class="{ full: hud.shield }" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="19" />
+        <circle class="fill" cx="22" cy="22" r="19" pathLength="1" :stroke-dasharray="`${hud.shield ? 1 : hud.charge / SHIELD_COST} 1`" />
+        <path :d="LEAF" transform="translate(10 10) scale(0.24)" />
+      </svg>
     </div>
-    <button class="quit" type="button" :aria-label="copy.close" :title="copy.close" @click="dialog?.close()">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18" /></svg>
-    </button>
-    <p v-if="hud.tip && !hud.over" class="tip">
-      <strong>{{ copy.title }}</strong
-      >{{ copy.tip }}
-    </p>
-    <div v-if="hud.over" class="result" role="status">
-      <h2>{{ copy.over }}</h2>
-      <p class="score">{{ hud.score }}</p>
+    <div v-if="hud.combo > 1 && !hud.over" class="combo" aria-hidden="true">
+      <b :key="hud.combo">×{{ hud.times }}</b>
+      <i><span :style="{ scale: `${Math.max(0, hud.comboLeft)} 1` }"></span></i>
+    </div>
+    <div class="tools">
+      <button
+        v-if="!hud.over"
+        type="button"
+        :aria-label="hud.paused ? copy.resume : copy.paused"
+        :title="hud.paused ? copy.resume : copy.paused"
+        @click="hud.paused ? resume() : pause()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="hud.paused ? 'M8 5v14l11-7Z' : 'M8.5 5.5v13M15.5 5.5v13'" /></svg>
+      </button>
+      <button type="button" :aria-label="copy.close" :title="copy.close" @click="dialog?.close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <Transition name="tip">
+      <p v-if="hud.tip && !hud.over && !hud.paused" :key="hud.tip" class="tip">{{ copy.tips[hud.tip] }}</p>
+    </Transition>
+
+    <div v-if="hud.paused && !hud.over" class="card">
+      <h2>{{ copy.paused }}</h2>
+      <div class="acts">
+        <button class="main" type="button" @click="resume">{{ copy.resume }}</button>
+        <button type="button" @click="dialog?.close()">{{ copy.close }}</button>
+      </div>
+    </div>
+    <div v-if="hud.over" class="card" role="status">
+      <p class="why">{{ copy.over }}</p>
+      <h2>{{ end.rank }}</h2>
+      <p class="score">{{ end.score }}</p>
       <p :class="{ record: hud.record }">{{ hud.record ? copy.record : `${copy.best} ${hud.best}` }}</p>
-      <p class="detail">{{ hud.metres }} m · {{ copy.blocked }} {{ hud.blocked }} · {{ copy.flips }} {{ hud.flips }}</p>
-      <div>
-        <button class="again" type="button" @click="restart">{{ copy.again }}</button>
+      <dl>
+        <div v-for="[name, value] in end.rows" :key="name">
+          <dt>{{ name }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      </dl>
+      <div class="acts">
+        <button class="main" type="button" @click="restart">{{ copy.again }}</button>
         <button type="button" @click="dialog?.close()">{{ copy.close }}</button>
       </div>
     </div>
@@ -538,7 +447,7 @@ onBeforeUnmount(() => {
   padding: 0;
   overflow: hidden;
   color: #fff;
-  background: #101418;
+  background: #1c78a4;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -565,140 +474,316 @@ canvas {
 
 .hud {
   position: absolute;
-  top: 12px;
-  left: 14px;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  border-radius: 4px;
-  padding: 8px 14px;
-  background: rgba(16, 20, 24, 0.66);
-  font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  top: 18px;
+  left: 24px;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 18px;
+  align-items: center;
   pointer-events: none;
 }
 
-.hud b {
-  color: #ffb977;
-  font: 36px/28px var(--awa-pixel);
+.hud p,
+.combo b {
+  font-family: var(--awa-pixel);
   -webkit-font-smoothing: none;
+  text-shadow: 0 2px 0 rgba(4, 32, 42, 0.6);
 }
 
-.hud small {
-  margin-left: 3px;
-  font-size: 15px;
+.far {
+  font-size: 48px;
+  line-height: 44px;
 }
 
-.maple svg {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 5px;
-  vertical-align: -2px;
-  fill: #f0b4c0;
+.far small {
+  margin-left: 4px;
+  font-size: 24px;
 }
 
-.quit {
+.points {
+  grid-row: 2;
+  color: #ffd23c;
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.maple {
+  grid-row: 1;
+  grid-column: 2;
+  width: 44px;
+  height: 44px;
+  fill: #f4f3f1;
+}
+
+.maple path {
+  opacity: 0.55;
+  transition:
+    opacity 0.3s,
+    fill 0.3s;
+}
+
+.maple circle {
+  fill: rgba(4, 32, 42, 0.5);
+  stroke: rgba(244, 243, 241, 0.25);
+  stroke-width: 3;
+}
+
+.maple .fill {
+  fill: none;
+  stroke: #f0a0b2;
+  rotate: -90deg;
+  transform-origin: center;
+  transition: stroke-dasharray 0.2s;
+}
+
+.maple.full path {
+  fill: #f0a0b2;
+  opacity: 1;
+}
+
+.combo {
   position: absolute;
-  top: 12px;
-  right: 14px;
+  top: 20px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.combo b {
+  color: #ffd23c;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 36px;
+  animation: hit 0.22s ease-out;
+}
+
+@keyframes hit {
+  from {
+    scale: 1.5;
+  }
+}
+
+.combo i {
+  width: 150px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(4, 32, 42, 0.55);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+.combo span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ffd23c, #ff7a2e 60%, #e2372e);
+  transform-origin: left;
+}
+
+.tools {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+}
+
+.tools button {
   display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
+  border-radius: 4px;
 }
 
-.quit svg {
+.tools button:hover {
+  background: rgba(4, 32, 42, 0.4);
+}
+
+.tools svg {
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: #fff;
+  stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .tip {
   position: absolute;
-  right: 24px;
-  bottom: 8%;
-  left: 24px;
-  margin: 0 auto;
+  inset: auto 24px 9%;
   width: fit-content;
-  max-width: 34em;
+  max-width: 40em;
+  margin: 0 auto;
   border-radius: 4px;
-  padding: 10px 18px;
-  background: rgba(16, 20, 24, 0.78);
-  font-size: 15px;
+  padding: 11px 20px;
+  background: rgba(4, 32, 42, 0.84);
+  font-weight: 600;
   line-height: 1.6;
   text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
   pointer-events: none;
 }
 
-.tip strong {
-  display: block;
-  color: #f0b4c0;
+.tip-enter-active,
+.tip-leave-active {
+  transition:
+    opacity 0.25s,
+    translate 0.25s;
 }
 
-.result {
+.tip-enter-from,
+.tip-leave-to {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+.card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(340px, calc(100% - 40px));
+  width: min(380px, calc(100% - 40px));
   border-radius: 4px;
-  padding: 26px 24px;
-  background: rgba(16, 20, 24, 0.94);
-  box-shadow: inset 0 0 0 1px rgba(176, 200, 222, 0.22);
+  padding: 30px 32px 28px;
+  background: #ece9e4;
+  color: #1b2338;
   text-align: center;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
+  animation: card-in 0.3s ease-out;
 }
 
-.result h2 {
-  font: 600 20px/1.5 var(--vp-font-family-base);
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: -50% -46%;
+  }
 }
 
-.result p {
+.card h2 {
+  font: 600 27px/1.4 var(--awa-serif);
+}
+
+.card p {
   margin: 0;
-  color: #a3b0be;
-  font-size: 14px;
-  line-height: 1.8;
+  color: #5b6378;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-.result .score {
-  margin: 12px 0 8px;
-  color: #ffb977;
-  font: 72px/60px var(--awa-pixel);
+.card .score {
+  margin: 10px 0 4px;
+  color: #b3403f;
+  font: 72px/66px var(--awa-pixel);
   -webkit-font-smoothing: none;
 }
 
-.result .record {
-  color: #f0b4c0;
+.card .record {
+  color: #b3403f;
   font-weight: 700;
 }
 
-.result div {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 18px;
+.card dl {
+  margin: 16px 0 0;
+  border-top: 1px solid rgba(27, 35, 56, 0.35);
 }
 
-.result button {
-  min-height: 44px;
-  border-radius: 3px;
-  padding: 0 20px;
-  box-shadow: inset 0 0 0 1px rgba(176, 200, 222, 0.4);
+.card dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(27, 35, 56, 0.14);
+  padding: 5px 2px;
   font-size: 15px;
+}
+
+.card dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.acts button {
+  min-height: 46px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(27, 35, 56, 0.45);
   font-weight: 600;
 }
 
-.result .again {
-  background: #ece9e4;
-  color: #141a20;
+.acts .main {
+  background: #1b2338;
+  color: #f4f3f1;
 }
 
 button:focus-visible {
-  outline: 2px solid #ffb977;
+  outline: 2px solid var(--awa-stamp);
   outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .hud {
+    top: 14px;
+    left: 16px;
+    gap: 0 12px;
+  }
+
+  .far {
+    font-size: 36px;
+    line-height: 34px;
+  }
+
+  .combo {
+    top: 74px;
+  }
+
+  .tools {
+    top: 8px;
+    right: 6px;
+  }
+}
+
+/* 横屏手机很矮：操作说明移到天上，免得盖住迎面来的弹窗；结算卡收紧一点 */
+@media (max-height: 520px) {
+  .tip {
+    inset: 14px 170px auto;
+  }
+
+  .combo {
+    top: 92px;
+  }
+
+  .card {
+    width: min(560px, calc(100% - 40px));
+    padding: 14px 24px;
+  }
+
+  .card .score {
+    margin: 0;
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  .card dl {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  .card dl div {
+    display: block;
+    border: 0;
+  }
+
+  .acts {
+    margin-top: 10px;
+  }
 }
 </style>

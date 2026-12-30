@@ -414,20 +414,29 @@ h2 {
     padding-inline-start: 0;
   }
 
+  /* 外层撑满正文这一行，里面的导航跟着滚。直接让外层 sticky 不行：浏览器按整个网格算边界，到页尾也不停 */
   .Layout > .VPSidebar {
     grid-column: 2 !important;
+    position: relative;
+    top: 0;
+    width: auto;
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+
+  .Layout > .VPSidebar > .nav {
     position: sticky;
     top: var(--vp-nav-height);
-    align-self: start;
-    width: auto;
     max-height: calc(100vh - var(--vp-nav-height));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
     padding: 36px 0 24px;
-    background: none;
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
   }
 
-  .Layout > .VPSidebar:hover {
+  .Layout > .VPSidebar > .nav:hover {
     scrollbar-color: var(--awa-line) transparent;
   }
 
@@ -452,7 +461,7 @@ h2 {
     margin-top: var(--vp-nav-height);
   }
 
-  .Layout > .VPSidebar {
+  .Layout > .VPSidebar > .nav {
     padding-top: 60px;
   }
 

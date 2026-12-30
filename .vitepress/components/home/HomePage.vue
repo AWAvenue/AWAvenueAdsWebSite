@@ -209,7 +209,8 @@ const [year, month, day] = stats.updated.split('-')
 }
 
 :global(.awa-snowing .stamp) {
-  translate: 0 -34px; /* 让开地上的积雪 */
+  translate: 0 calc(-1 * var(--awa-drift, 0px)); /* 站在地上的积雪上 */
+  transition: translate 0.6s;
 }
 
 .stamp small {
@@ -411,10 +412,6 @@ summary::after {
     bottom: 74px;
     left: auto;
     text-align: right;
-  }
-
-  :global(.awa-snowing .stamp) {
-    translate: 0 -20px;
   }
 
   #subscribe {

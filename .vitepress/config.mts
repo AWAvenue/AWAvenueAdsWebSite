@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 import locales from './locales'
 import { tokenizeSearch } from './search-tokenizer.mjs'
 import { describe, origin, shareTags, writeRobots } from './seo'
+import { earlyScript, night } from './theme/appearance'
 
 const component = (path: string) => fileURLToPath(new URL(`./components/${path}`, import.meta.url))
 
@@ -12,10 +13,12 @@ export default defineConfig({
   locales: locales.locales, // 国际化配置
   srcExclude: ['README.md'], // 排除 README.md 文件
   rewrites: { 'zh_CN/:page': ':page' }, // 简体的源文件在 zh_CN/，网址仍在根目录
+  appearance: false, // 深浅色自己管，默认深色、不看系统设置，见 theme/appearance.ts
   head: [
-    // 浏览器界面的颜色；手动切换深浅色时由 SiteHeader.vue 改。media 要写在最前面，VitePress 按第一个属性去重
-    ['meta', { media: '(prefers-color-scheme: light)', name: 'theme-color', content: '#f8f7f5' }],
-    ['meta', { media: '(prefers-color-scheme: dark)', name: 'theme-color', content: '#101418' }],
+    // 首次绘制前就定好深浅色，免得闪一下
+    ['script', { id: 'awa-appearance' }, earlyScript],
+    // 浏览器界面的颜色；切换深浅色时由 theme/appearance.ts 改
+    ['meta', { name: 'theme-color', content: night }],
     // 谷歌分析 (Google Analytics) 代码
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-N86HQ8Z06L' }],
     [
@@ -23,9 +26,9 @@ export default defineConfig({
       {},
       "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-N86HQ8Z06L');"
     ],
-    // 声明深色支持
+    // 自带深色，扩展不用再改；样式到位前也按深色铺底
     ['meta', { name: 'darkreader-lock' }],
-    ['meta', { name: 'color-scheme', content: 'dark light' }]
+    ['meta', { name: 'color-scheme', content: 'dark' }]
   ],
   themeConfig: {
     search: {

@@ -46,12 +46,7 @@ watch(
   }
 )
 
-// 手机浏览器地址栏跟着纸色或夜色走
-const tint = () => document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute('content', isDark.value ? '#101418' : '#f8f7f5'))
-watch(isDark, tint)
-
 onMounted(() => {
-  tint()
   onScroll()
   addEventListener('scroll', onScroll, { passive: true })
   addEventListener('pointerdown', onOutside)
