@@ -1,5 +1,5 @@
 <script setup>
-import DomainCheck from './.vitepress/components/rules/DomainCheck.vue'
+import DomainCheck from '../.vitepress/components/rules/DomainCheck.vue'
 </script>
 
 # 排障

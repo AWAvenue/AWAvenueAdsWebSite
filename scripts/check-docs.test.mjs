@@ -17,14 +17,14 @@ async function fixture(t) {
     await writeFile(target, text)
   }
   for (const prefix of ['', 'en/', 'zh_TW/']) {
-    await put(`${prefix}Guide.md`, '# Guide', true)
+    await put(`${prefix || 'zh_CN/'}Guide.md`, '# Guide', true)
     await put(`${prefix}Guide.html`, '<h1 id="guide">Guide</h1><h2 id="yaml">YAML</h2><a href="./">Home</a><a href="Guide.html#yaml">Format</a>')
     await put(`${prefix}index.html`, '<a href="Guide.html#guide">Guide</a><img src="/assets/logo.svg"><script src="/assets/app.js"></script>')
   }
   await put('assets/logo.svg', '<svg/>')
   await put('assets/app.js', 'export {}')
   await put('assets/site.css', 'body{background:url("./logo.svg")}')
-  await put('SubData.ts', "export const tools = [{ id: 'clash' }]\nexport const sources = []", true)
+  await put('.vitepress/SubData.ts', "export const tools = [{ id: 'clash' }]\nexport const sources = []", true)
   const options = { sourceDir, distDir, tutorialIds: ['Guide'], tutorialMap: { clash: '/Guide.html#yaml' } }
   return { put, sourceDir, distDir, options }
 }
@@ -77,7 +77,7 @@ test('checks dynamic generator routes against real output anchors in every langu
 
 test('requires a mapping for every generator tool instead of silent fallback', async t => {
   const f = await fixture(t)
-  await f.put('SubData.ts', "export const tools = [{ id: 'clash' }, { id: 'newTool' }]\nexport const sources = []", true)
+  await f.put('.vitepress/SubData.ts', "export const tools = [{ id: 'clash' }, { id: 'newTool' }]\nexport const sources = []", true)
   assert.match((await checkDocs(f.options)).errors.join('\n'), /newTool/)
 })
 

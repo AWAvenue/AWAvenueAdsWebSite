@@ -104,15 +104,6 @@ const [year, month, day] = stats.updated.split('-')
       <a class="more" :href="path('/Trouble.html')">{{ copy.trouble.more }}</a>
     </section>
 
-    <section class="donate awa-wrap">
-      <img src="/pixel/coffee.svg" alt="" width="80" height="80" loading="lazy" />
-      <div>
-        <h2>{{ copy.donate.title }}</h2>
-        <p>{{ copy.donate.body }}</p>
-      </div>
-      <a class="awa-btn solid" :href="path('/Donate.html')">{{ copy.donate.go }}</a>
-    </section>
-
     <EndScene :label="copy.end" />
   </main>
 </template>
@@ -381,24 +372,6 @@ summary::after {
   margin-top: 28px;
 }
 
-.donate {
-  display: grid;
-  grid-template-columns: 80px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px 28px;
-  padding-bottom: clamp(64px, 8vw, 110px);
-}
-
-.donate h2 {
-  font-size: clamp(24px, 2.4vw, 32px);
-}
-
-.donate p {
-  margin-top: 6px;
-  color: var(--awa-soft);
-  word-break: keep-all;
-}
-
 /* 窄屏上照片裁得只剩中间一条，日期章改放右下角并垫一块纸 */
 @media (max-aspect-ratio: 1/1) {
   .stamp {
@@ -481,19 +454,6 @@ summary::after {
   .rows li {
     grid-template-columns: 40px 5.4em minmax(0, 1fr);
     gap: 12px;
-  }
-
-  .donate {
-    grid-template-columns: 64px minmax(0, 1fr);
-  }
-
-  .donate img {
-    width: 64px;
-    height: 64px;
-  }
-
-  .donate .awa-btn {
-    grid-column: 1 / -1;
   }
 
   .fame {

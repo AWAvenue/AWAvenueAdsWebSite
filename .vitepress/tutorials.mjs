@@ -1,8 +1,8 @@
 // Shared by navigation, the subscription generator, and the built-site checker.
 export const tutorialLocales = [
-  { key: 'root', lang: 'zh-CN', prefix: '' },
-  { key: 'en', lang: 'en-US', prefix: '/en' },
-  { key: 'zh_TW', lang: 'zh-TW', prefix: '/zh_TW' }
+  { key: 'root', lang: 'zh-CN', prefix: '', folder: 'zh_CN' },
+  { key: 'en', lang: 'en-US', prefix: '/en', folder: 'en' },
+  { key: 'zh_TW', lang: 'zh-TW', prefix: '/zh_TW', folder: 'zh_TW' }
 ]
 
 export const tutorials = [

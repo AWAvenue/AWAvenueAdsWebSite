@@ -1,6 +1,6 @@
 import { computed, reactive } from 'vue'
 import { data as stats } from '../../rules.data'
-import { getSubscriptionLink, getTool, getVariantId, sources, type SourceId } from '../../../SubData'
+import { getSubscriptionLink, getTool, getVariantId, sources, type SourceId } from '../../SubData'
 import { cards } from './tools'
 
 // 访客选了什么：工具、格式、范围、线路。首页、订阅页和教程页共用一份，翻页不丢，刷新后从本机记录恢复。

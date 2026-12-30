@@ -5,7 +5,7 @@ title: 订阅规则
 ---
 
 <script setup>
-import SubscribeTool from './.vitepress/components/subscribe/SubscribeTool.vue'
+import SubscribeTool from '../.vitepress/components/subscribe/SubscribeTool.vue'
 </script>
 
 <main class="awa-wrap">

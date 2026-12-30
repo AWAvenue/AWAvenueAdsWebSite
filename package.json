@@ -12,5 +12,15 @@
     "check:docs": "node scripts/check-docs.mjs",
     "test:docs": "node --test scripts/check-docs.test.mjs",
     "lint": "prettier --write ."
+  },
+  "prettier": {
+    "printWidth": 165,
+    "tabWidth": 2,
+    "useTabs": false,
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "none",
+    "endOfLine": "crlf",
+    "arrowParens": "avoid"
   }
 }

@@ -689,6 +689,7 @@ h2 {
 .vp-doc li {
   position: relative;
   padding-left: 18px;
+  text-wrap: pretty;
 }
 
 .vp-doc li + li {
@@ -815,6 +816,12 @@ h2 {
 
 .vp-doc .custom-block code {
   background-color: var(--awa-wash);
+}
+
+/* 段落后面补的一句小字：{.fine} */
+.vp-doc .fine {
+  color: var(--awa-soft);
+  font-size: 14px;
 }
 
 .vp-doc .custom-block-title {

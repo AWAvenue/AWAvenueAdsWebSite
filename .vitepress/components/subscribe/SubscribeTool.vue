@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { sources } from '../../../SubData'
+import { sources } from '../../SubData'
 import { data as stats } from '../../rules.data'
 import { copyText } from '../shared/clipboard'
 import { LEAF } from '../shared/leaf'
@@ -8,6 +8,7 @@ import { useLocale } from '../shared/locale'
 import { calm } from '../shared/wire'
 import { choice, linkOf, pickCard, restoreChoice, saveChoice, shareChoice, total, variant } from './choice'
 import { copies, importOf } from './copy'
+import DonateNote from './DonateNote.vue'
 import { RequestLine } from './lines'
 import { cards, guideOf } from './tools'
 
@@ -239,6 +240,8 @@ onBeforeUnmount(() => {
         <a :href="guide">{{ copy.guideOf(cardName) }}</a>
       </div>
     </div>
+    <!-- 复制完链接，下一眼就是它 -->
+    <DonateNote />
   </div>
 </template>
 

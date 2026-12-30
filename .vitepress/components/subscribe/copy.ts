@@ -1,5 +1,5 @@
 import type { LocaleKey } from '../shared/locale'
-import type { SourceId, VariantId } from '../../../SubData'
+import type { SourceId, VariantId } from '../../SubData'
 
 type Import = { steps: string[]; tip?: string }
 
@@ -26,6 +26,7 @@ export type SubscribeCopy = {
   guideOf: (name: string) => string
   names?: Record<string, string>
   imports: Record<string, Import> // 先按格式找，再按工具找
+  donate: { title: string; body: string; go: string }
 }
 
 const sameFormats = { clashClassical: 'Classical', clashMrs: 'MRS', clash: 'YAML', surgeRuleSet: 'RULE-SET', surgeDomainSet: 'DOMAIN-SET', routerosAdlist: 'AdList' }
@@ -57,6 +58,7 @@ export const copies: Record<LocaleKey, SubscribeCopy> = {
     importTo: name => `导入 ${name}`,
     guideOf: name => `${name} 的完整教程`,
     names: { adguardReplenish: 'AdGuard 补充' },
+    donate: { title: '规则免费，捐赠随缘', body: '抓域名、测拦截、写教程，都要花时间。觉得好用，就请我们喝杯咖啡吧。', go: '前往捐赠' },
     imports: {
       adguard: {
         steps: ['打开「防护 → DNS 保护 → DNS 过滤器」。', '添加自定义过滤器，粘贴链接。', '保存并启用，规则数不为零即已生效。'],
@@ -113,6 +115,7 @@ export const copies: Record<LocaleKey, SubscribeCopy> = {
     importTo: name => `匯入 ${name}`,
     guideOf: name => `${name} 的完整教學`,
     names: { adguardReplenish: 'AdGuard 補充' },
+    donate: { title: '規則免費，捐贈隨緣', body: '抓網域、測攔截、寫教學，都要花時間。覺得好用，就請我們喝杯咖啡吧。', go: '前往捐贈' },
     imports: {
       adguard: {
         steps: ['開啟「防護 → DNS 防護 → DNS 過濾器」。', '新增自訂過濾器，貼上連結。', '儲存並啟用，規則數不為零就是生效了。'],
@@ -168,6 +171,7 @@ export const copies: Record<LocaleKey, SubscribeCopy> = {
     sources: { ghraw: 'GitHub (official)', uura: 'Uura · best in mainland China', cxplay: 'CXPLAY', jsdelivr: 'jsDelivr' },
     importTo: name => `Import into ${name}`,
     guideOf: name => `Full guide for ${name}`,
+    donate: { title: 'Free rules, optional coffee', body: 'Capturing domains, testing blocks and writing guides all take time. If the rules help you, buy us a coffee.', go: 'Donate' },
     imports: {
       adguard: {
         steps: ['Open Protection → DNS protection → DNS filters.', 'Add a custom filter and paste the link.', 'Save and enable it. A non-zero rule count means it works.'],

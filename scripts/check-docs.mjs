@@ -114,19 +114,19 @@ export async function checkDocs({
   }
   for (const locale of tutorialLocales) {
     for (const id of tutorialIds) {
-      const source = `${locale.prefix.slice(1)}${locale.prefix ? '/' : ''}${id}.md`
+      const source = `${locale.folder}/${id}.md`
       try {
         await readFile(join(sourceDir, source), 'utf8')
       } catch {
         errors.push(`Missing tutorial translation: ${source}`)
       }
-      const built = source.replace(/\.md$/, '.html')
+      const built = `${locale.prefix}/${id}.html`.slice(1)
       if (!htmlPages.has(built)) errors.push(`Missing built tutorial: ${built}`)
     }
   }
   let toolIds = []
   try {
-    const source = await readFile(join(sourceDir, 'SubData.ts'), 'utf8')
+    const source = await readFile(join(sourceDir, '.vitepress/SubData.ts'), 'utf8')
     const toolSection = source.split(/export const tools\b/)[1]?.split(/export const sources\b/)[0] ?? ''
     toolIds = [...toolSection.matchAll(/\bid\s*:\s*['"]([^'"]+)['"]/g)].map(match => match[1])
     if (!toolIds.length) errors.push('SubData.ts: no generator tool IDs found; update the checker if its data format changes')

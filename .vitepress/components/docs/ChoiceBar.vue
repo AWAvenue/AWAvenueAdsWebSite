@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watch } from 'vue'
-import { sources } from '../../../SubData'
+import { sources } from '../../SubData'
 import { useLocale } from '../shared/locale'
 import { choice, restoreChoice, saveChoice } from '../subscribe/choice'
 import { copies } from '../subscribe/copy'

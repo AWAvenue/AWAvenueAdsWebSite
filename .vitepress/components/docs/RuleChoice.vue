@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { getFilename, tools } from '../../../SubData'
+import { getFilename, tools } from '../../SubData'
 import { useLocale } from '../shared/locale'
 import { choice, linkOf, total, variant } from '../subscribe/choice'
 import { copies as subscribeCopies } from '../subscribe/copy'

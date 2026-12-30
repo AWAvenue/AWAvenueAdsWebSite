@@ -14,7 +14,6 @@ export type HomeCopy = {
   limits: { title: string; rows: Array<{ name: string; text: string }> }
   fame: string
   trouble: { title: string; body: string; more: string; problems: Problem[] }
-  donate: { title: string; body: string; go: string }
   end: string
 }
 
@@ -58,7 +57,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
     fame: '也是众多优秀广告规则与相关项目的上游。',
     trouble: {
       title: '出了问题，照着查',
-      body: '大多数情况两三步就能定位。仍未解决再提交反馈，附上域名与复现步骤。',
+      body: '大多数情况两三步就能定位。仍未解决再提交反馈，附上复现步骤与截图。',
       more: '完整的排障步骤',
       problems: [
         {
@@ -86,7 +85,6 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         }
       ]
     },
-    donate: { title: '规则免费，捐赠随缘', body: '抓域名、测拦截、写教程，都要花时间。觉得好用，就请我们喝杯咖啡吧。', go: '前往捐赠' },
     end: '山路尽头的积云，也就是 logo 里的那片天空'
   },
   zh_TW: {
@@ -128,7 +126,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
     fame: '也是眾多優秀廣告規則與相關專案的上游。',
     trouble: {
       title: '出了問題，照著查',
-      body: '大多數情況兩三步就能找到原因。仍未解決再回報，附上網域與重現步驟。',
+      body: '大多數情況兩三步就能找到原因。仍未解決再回報，附上重現步驟與截圖。',
       more: '完整的疑難排解步驟',
       problems: [
         {
@@ -156,7 +154,6 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         }
       ]
     },
-    donate: { title: '規則免費，捐贈隨緣', body: '抓網域、測攔截、寫教學，都要花時間。覺得好用，就請我們喝杯咖啡吧。', go: '前往捐贈' },
     end: '山路盡頭的積雲，也就是 logo 裡的那片天空'
   },
   en: {
@@ -201,7 +198,7 @@ export const copies: Record<LocaleKey, HomeCopy> = {
     fame: 'Also an upstream of many excellent ad-blocking lists and related projects.',
     trouble: {
       title: 'If something goes wrong',
-      body: 'Two or three steps usually find the cause. If not, send a report with the domain and how to reproduce it.',
+      body: 'Two or three steps usually find the cause. If not, send a report with screenshots and how to reproduce it.',
       more: 'All troubleshooting steps',
       problems: [
         {
@@ -229,7 +226,6 @@ export const copies: Record<LocaleKey, HomeCopy> = {
         }
       ]
     },
-    donate: { title: 'Free rules, optional coffee', body: 'Capturing domains, testing blocks and writing guides all take time. If the rules help you, buy us a coffee.', go: 'Donate' },
     end: 'Cumulus over the end of a mountain road, the sky in our logo'
   }
 }

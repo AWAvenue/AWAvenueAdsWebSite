@@ -11,6 +11,7 @@ export default defineConfig({
   title: '秋风广告规则', // 网站标题
   locales: locales.locales, // 国际化配置
   srcExclude: ['README.md'], // 排除 README.md 文件
+  rewrites: { 'zh_CN/:page': ':page' }, // 简体的源文件在 zh_CN/，网址仍在根目录
   head: [
     // 浏览器界面的颜色；手动切换深浅色时由 SiteHeader.vue 改。media 要写在最前面，VitePress 按第一个属性去重
     ['meta', { media: '(prefers-color-scheme: light)', name: 'theme-color', content: '#f8f7f5' }],
