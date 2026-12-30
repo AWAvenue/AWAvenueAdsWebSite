@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { copyText } from '../shared/clipboard'
 import { useLocale } from '../shared/locale'
+import { countCopy } from '../shared/track'
 import { linkOf, restoreChoice } from '../subscribe/choice'
 import { copies } from '../subscribe/copy'
 
@@ -18,6 +19,7 @@ async function take() {
   state.value = (await copyText(link.value)) ? 'copied' : 'failed'
   clearTimeout(timer)
   timer = setTimeout(() => (state.value = 'idle'), state.value === 'copied' ? 1800 : 6000)
+  if (state.value === 'copied') countCopy(props.tool)
 }
 
 onMounted(restoreChoice)

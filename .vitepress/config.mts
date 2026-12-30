@@ -19,6 +19,8 @@ export default defineConfig({
     ['script', { id: 'awa-appearance' }, earlyScript],
     // 浏览器界面的颜色；切换深浅色时由 theme/appearance.ts 改
     ['meta', { name: 'theme-color', content: night }],
+    // iPhone 加到主屏幕时的图标
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     // 谷歌分析 (Google Analytics) 代码
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-N86HQ8Z06L' }],
     [

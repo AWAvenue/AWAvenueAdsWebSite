@@ -69,9 +69,12 @@ export function saveChoice() {
   } catch {}
 }
 
+/** 当前工具的对外名称，和 ?tool= 认的一致。AdGuard Home 与 AdGuard 用同一种格式，按卡片区分。 */
+export const toolName = () => (choice.card === 'adguardHome' ? 'adguardHome' : choice.format)
+
 /** 写回地址栏，方便把选好的结果发给别人。只在订阅页用。 */
 export function shareChoice() {
-  const params = new URLSearchParams({ tool: choice.card === 'adguardHome' ? 'adguardHome' : choice.format })
+  const params = new URLSearchParams({ tool: toolName() })
   if (!choice.privacy) params.set('privacy', 'keep')
   if (!choice.unwelcome) params.set('unwelcome', 'keep')
   history.replaceState(history.state, '', `${location.pathname}?${params}${location.hash}`)

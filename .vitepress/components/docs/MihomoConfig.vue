@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { copyText } from '../shared/clipboard'
 import { useLocale } from '../shared/locale'
+import { countCopy } from '../shared/track'
 import { choice, linkOf, total, variant } from '../subscribe/choice'
 import { copies as subscribeCopies } from '../subscribe/copy'
 import ChoiceBar from './ChoiceBar.vue'
@@ -55,6 +56,7 @@ async function take() {
   state.value = (await copyText(lines.value.join('\n') + '\n')) ? 'copied' : 'failed'
   clearTimeout(stateTimer)
   stateTimer = setTimeout(() => (state.value = 'idle'), state.value === 'copied' ? 1800 : 6000)
+  if (state.value === 'copied') countCopy(formats[anchor.value])
 }
 
 onMounted(() => {

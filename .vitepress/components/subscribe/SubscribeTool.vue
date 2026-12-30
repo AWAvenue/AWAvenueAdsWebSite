@@ -5,8 +5,9 @@ import { data as stats } from '../../rules.data'
 import { copyText } from '../shared/clipboard'
 import { LEAF } from '../shared/leaf'
 import { useLocale } from '../shared/locale'
+import { countCopy } from '../shared/track'
 import { calm } from '../shared/wire'
-import { choice, linkOf, pickCard, restoreChoice, saveChoice, shareChoice, total, variant } from './choice'
+import { choice, linkOf, pickCard, restoreChoice, saveChoice, shareChoice, toolName, total, variant } from './choice'
 import { copies, importOf } from './copy'
 import DonateNote from './DonateNote.vue'
 import { RequestLine } from './lines'
@@ -83,7 +84,9 @@ async function take() {
   state.value = (await copyText(link.value)) ? 'copied' : 'failed'
   clearTimeout(stateTimer)
   stateTimer = setTimeout(() => (state.value = 'idle'), state.value === 'copied' ? 1800 : 6000)
-  if (state.value === 'copied' && !calm()) dropLeaves()
+  if (state.value !== 'copied') return
+  countCopy(toolName())
+  if (!calm()) dropLeaves()
 }
 
 /** 复制成功：几片枫叶从按钮上飘下来。 */
